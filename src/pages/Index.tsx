@@ -248,7 +248,7 @@ const Index = () => {
             ].map((sec) => (
               <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5 shadow-elegant-sm">
                 <div className="flex items-center gap-2 mb-5">
-                  <span className={`size-2.5 rounded-full bg-${sec.color}`} />
+                  <span className={`size-2.5 rounded-full ${DOT_COLORS[sec.color] ?? "bg-primary"}`} />
                   <h3 className="font-display text-xl font-bold">{sec.title}</h3>
                 </div>
                 <ul className="space-y-4">
