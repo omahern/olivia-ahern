@@ -26,9 +26,18 @@ const TAG_COLORS = [
 ];
 const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
 
+const DOT_COLORS: Record<string, string> = {
+  primary: "bg-primary",
+  accent: "bg-accent",
+  sun: "bg-sun",
+  grape: "bg-grape",
+  "sky-bright": "bg-sky-bright",
+  "lime-bright": "bg-lime-bright",
+};
+
 const SectionLabel = ({ children, color = "primary" }: { children: React.ReactNode; color?: string }) => (
   <div className="flex items-center gap-3 mb-6">
-    <span className={`inline-block size-3 rounded-full bg-${color}`} />
+    <span className={`inline-block size-3 rounded-full ${DOT_COLORS[color] ?? "bg-primary"}`} />
     <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{children}</p>
   </div>
 );
