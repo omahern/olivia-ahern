@@ -1,0 +1,45 @@
+---
+pdfUrl: "/cv.pdf"
+education:
+  - degree: "Ph.D. in Computer Science"
+    institution: "Example University"
+    year: "2020 – 2024"
+    note: "Thesis: Geometry of learned linguistic representations."
+  - degree: "B.Sc. in Mathematics & CS"
+    institution: "Another University"
+    year: "2016 – 2020"
+    note: "Summa cum laude."
+positions:
+  - title: "Postdoctoral Researcher"
+    institution: "Example University"
+    year: "2024 – present"
+  - title: "Research Intern"
+    institution: "Big Lab"
+    year: "Summer 2023"
+awards:
+  - title: "Outstanding Dissertation Award"
+    year: "2024"
+  - title: "NSF Graduate Research Fellowship"
+    year: "2021"
+talks:
+  - title: "What language models know about syntax"
+    venue: "Invited talk, NeurIPS Workshop on Interpretability"
+    year: "2024"
+  - title: "Probing representations across scales"
+    venue: "Cognitive Science Colloquium"
+    year: "2023"
+teaching:
+  - title: "Introduction to Machine Learning (TA)"
+    venue: "Example University"
+    year: "Spring 2023"
+  - title: "Computational Linguistics (Guest lecturer)"
+    venue: "Example University"
+    year: "Fall 2022"
+service:
+  - title: "Reviewer"
+    venue: "ACL, EMNLP, NeurIPS, ICLR"
+    year: "2022 – present"
+  - title: "Co-organizer"
+    venue: "Workshop on Representation Geometry"
+    year: "2024"
+---
