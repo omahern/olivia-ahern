@@ -111,7 +111,12 @@ export const getPublications = (): Publication[] =>
         abstract: content.trim(),
       } as Publication;
     })
-    .sort((a, b) => b.year - a.year || a.title.localeCompare(b.title));
+    .sort((a, b) => {
+      if (b.year !== a.year) return b.year - a.year;
+      const isPreprint = (t: string) => /preprint/i.test(t);
+      if (isPreprint(a.type) !== isPreprint(b.type)) return isPreprint(a.type) ? 1 : -1;
+      return a.title.localeCompare(b.title);
+    });
 
 export const getProjects = (): Project[] =>
   Object.entries(projFiles).map(([path, raw]) => {
