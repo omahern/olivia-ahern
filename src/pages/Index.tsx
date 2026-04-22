@@ -54,7 +54,6 @@ const Index = () => {
             <div>
               <div className="flex flex-col items-start gap-2 mb-8">
                 <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
-                  <Sparkles className="size-4 text-primary mr-2" />
                   {about.role} | {about.affiliation}
                 </span>
                 <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
