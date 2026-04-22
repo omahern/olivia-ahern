@@ -12,7 +12,7 @@ positions:
   - title: "Postdoctoral Scientist"
     institution: "Ecosystems Center, Marine Biological Laboratory (Advisors: Joseph Vallino, Julie Huber)"
     year: "2021 – present"
-  - title: "Guest Scientist"
+  - title: "Guest Investigator"
     institution: "Marine Chemistry & Geochemistry, Woods Hole Oceanographic Institution"
     year: "2021 – present"
   - title: "Assistant Environmental Analyst"
