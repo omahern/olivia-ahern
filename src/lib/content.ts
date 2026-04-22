@@ -35,17 +35,6 @@ export interface Project {
   papers?: { label: string; url: string }[];
   body: string;
 }
-
-export interface Post {
-  slug: string;
-  title: string;
-  date: string;
-  tags: string[];
-  excerpt: string;
-  body: string;
-  readingTime: number;
-}
-
 export interface About {
   name: string;
   role: string;
@@ -89,12 +78,6 @@ const pubFiles = import.meta.glob("/src/content/publications/*.md", {
 }) as Record<string, string>;
 
 const projFiles = import.meta.glob("/src/content/projects/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const writingFiles = import.meta.glob("/src/content/writing/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
