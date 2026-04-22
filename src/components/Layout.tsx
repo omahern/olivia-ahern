@@ -89,7 +89,7 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t-2 border-foreground/5 mt-24 bg-secondary/40">
+      <footer className="border-t-2 border-foreground/5 mt-8 bg-secondary/40">
         <div className="container py-10 text-sm text-muted-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
           <p className="flex items-center gap-2">
             <span className="inline-block size-2 rounded-full bg-primary" />
