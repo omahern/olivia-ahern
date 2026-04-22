@@ -55,7 +55,7 @@ const Index = () => {
                 <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
               </div>
             </div>
-            <div className="flex flex-col items-start gap-2 mb-8">
+            <div className="flex flex-col items-center gap-2 mb-8">
               <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
                 {about.role} | {about.affiliation}
               </span>
