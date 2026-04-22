@@ -1,6 +1,6 @@
 ---
 title: "Diatom-bacteria interactions"
-summary: "An interactive atlas of learned representations across model families."
+summary: "Understanding the structure and function of the T. rotula microbiome"
 cover: "/trotula.png"
 tags: ["interpretability", "visualization"]
 status: "Active"
