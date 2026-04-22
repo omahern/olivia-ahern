@@ -52,10 +52,16 @@ const Index = () => {
         <div className="container py-24 md:py-36">
           <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center max-w-5xl">
             <div>
-              <span className="sticker bg-card mb-8 shadow-elegant-sm font-sans text-center">
-                <Sparkles className="size-4 text-primary mr-2" />
-                {about.role} | {about.affiliation}
-              </span>
+              <div className="flex flex-col items-start gap-2 mb-8">
+                <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+                  <Sparkles className="size-4 text-primary mr-2" />
+                  {about.role} | {about.affiliation}
+                </span>
+                <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+                  <Sparkles className="size-4 text-primary mr-2" />
+                  Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
+                </span>
+              </div>
               <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
                 {about.tagline}
               </p>
