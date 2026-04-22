@@ -12,7 +12,7 @@ interests:
   
 links:
   scholar: "https://scholar.google.com/"
-  github: "https://github.com/"
+  github: "https://github.com/omahern"
   orcid: "https://orcid.org/"
   twitter: "https://x.com/"
   linkedin: "https://linkedin.com/in/"
