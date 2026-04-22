@@ -6,7 +6,7 @@ year: 2021
 type: "Journal"
 tags: ["phytoplankton", "microbiome", "Thalassiosira"]
 links:
-  doi: "https://doi.org/10.1073/pnas.2105207118"
+  doi: "https://www.pnas.org/doi/10.1073/pnas.2105207118"
 ---
 
 We show that host genotype shapes the associated microbiome of a globally distributed marine diatom.
