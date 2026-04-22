@@ -1,7 +1,7 @@
 ---
 name: "Dr. Your Name"
-role: "Postdoctoral Researcher"
-affiliation: "Department of Computer Science, Example University"
+role: "Postdoctoral Scientist"
+affiliation: "The Ecosystems Center | Marine Biological Laboratory"
 tagline: "Studying the intersection of machine learning, cognition, and language."
 email: "you@example.edu"
 location: "Cambridge, MA"
