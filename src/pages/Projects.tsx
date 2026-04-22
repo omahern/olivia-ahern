@@ -48,8 +48,6 @@ const Projects = () => {
 
               {(p.papers?.length || p.links.website || p.links.github) && (
                 <div className="flex flex-wrap gap-2 mb-6">
-              {(p.papers?.length || p.links.website || p.links.github) && (
-                <div className="flex flex-wrap gap-2 mb-6">
                   {(() => {
                     const items: { label: string; url: string }[] = [];
                     if (p.links.website) items.push({ label: "Website", url: p.links.website });
