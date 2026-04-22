@@ -17,7 +17,7 @@ const Section = ({ title, items }: { title: string; items: CVEntry[] }) => {
   return (
     <section className="mb-10">
       <h2 className="text-2xl font-display font-semibold mb-4 text-accent">{title}</h2>
-      <ul className="space-y-4">
+      <ul className="space-y-2">
         {items.map((item, i) => (
           <li key={i} className="grid grid-cols-[7rem_1fr] gap-4 md:gap-6">
             <span className="text-sm text-muted-foreground pt-0.5">{item.year}</span>
