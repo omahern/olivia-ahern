@@ -11,12 +11,12 @@ const Section = ({ title, items }: { title: string; items: CVEntry[] }) => {
         {items.map((item, i) => (
           <li key={i} className="grid grid-cols-[7rem_1fr] gap-4 md:gap-6">
             <span className="text-sm text-muted-foreground pt-0.5">{item.year}</span>
-            <div>
+            <div className="text-sm">
               <p className="font-medium">{item.degree || item.title}</p>
               {(item.institution || item.venue) && (
-                <p className="text-sm text-muted-foreground">{item.institution || item.venue}</p>
+                <p className="text-muted-foreground">{item.institution || item.venue}</p>
               )}
-              {item.note && <p className="text-sm text-muted-foreground mt-1 italic">{item.note}</p>}
+              {item.note && <p className="text-muted-foreground mt-1 italic">{item.note}</p>}
             </div>
           </li>
         ))}
