@@ -8,7 +8,7 @@ location: "Cambridge, MA"
 interests:
   - "Microbial Ecology"
   - "Biological Oceanography"
-  - "Cognitive science"
+  - "Molecular Ecology"
   - "AI alignment"
 links:
   scholar: "https://scholar.google.com/"
