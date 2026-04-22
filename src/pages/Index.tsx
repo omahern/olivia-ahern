@@ -83,9 +83,9 @@ const Index = () => {
                 ))}
               </div>
             </div>
-            <div className="order-first md:order-last">
-              <div className="relative w-56 md:w-72 aspect-square rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md">
-                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-full object-cover" />
+            <div className="order-first md:order-last flex justify-center">
+              <div className="relative w-56 md:w-72 rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md bg-muted">
+                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
               </div>
             </div>
           </div>
