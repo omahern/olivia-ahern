@@ -2,7 +2,7 @@
 title: "Trophic Cascades"
 summary: "Learning syntactic structure from raw text without labeled trees."
 cover: ""
-tags: ["syntax", "unsupervised"]
+tags: []
 status: "Completed"
 collaborators: ["C. Mentor"]
 links:
