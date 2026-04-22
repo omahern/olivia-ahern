@@ -54,6 +54,7 @@ export interface CVEntry {
   venue?: string;
   year: string;
   note?: string;
+  authors?: string;
 }
 
 export interface CV {
