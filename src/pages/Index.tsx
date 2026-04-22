@@ -49,41 +49,39 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about">
         <div className="container py-24 md:py-36">
-          <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center max-w-5xl">
-            <div>
-              <div className="flex flex-col items-start gap-2 mb-8">
-                <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
-                  {about.role} | {about.affiliation}
-                </span>
-                <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
-                  Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
-                </span>
-              </div>
-              <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
-                {about.tagline}
-              </p>
-              <div className="flex flex-wrap gap-2 mb-10">
-                {about.interests.map((i, idx) => (
-                  <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
-                ))}
-              </div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
-                  <a href={`mailto:${about.email}`}>
-                    <Mail /> Say hello
-                  </a>
-                </Button>
-                {Object.entries(about.links).map(([k, v]) => (
-                  <Button key={k} variant="outline" size="icon" asChild aria-label={k} className="rounded-full size-12 border-2 squish">
-                    <a href={v} target="_blank" rel="noopener noreferrer">{linkIcon(k)}</a>
-                  </Button>
-                ))}
-              </div>
+          <div className="max-w-5xl">
+            <div className="flex flex-col items-start gap-2 mb-8">
+              <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+                {about.role} | {about.affiliation}
+              </span>
+              <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+                Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
+              </span>
             </div>
-            <div className="order-first md:order-last flex justify-center">
+            <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
+              {about.tagline}
+            </p>
+            <div className="flex flex-wrap gap-2 mb-10">
+              {about.interests.map((i, idx) => (
+                <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
+              ))}
+            </div>
+            <div className="flex justify-center mb-8">
               <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md bg-muted">
                 <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
               </div>
+            </div>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
+                <a href={`mailto:${about.email}`}>
+                  <Mail /> Say hello
+                </a>
+              </Button>
+              {Object.entries(about.links).map(([k, v]) => (
+                <Button key={k} variant="outline" size="icon" asChild aria-label={k} className="rounded-full size-12 border-2 squish">
+                  <a href={v} target="_blank" rel="noopener noreferrer">{linkIcon(k)}</a>
+                </Button>
+              ))}
             </div>
           </div>
         </div>
