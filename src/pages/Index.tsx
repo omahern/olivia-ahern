@@ -160,7 +160,23 @@ const Index = () => {
                   </div>
                   <div className="p-7 flex flex-col flex-1">
                     <h3 className="font-display text-2xl font-bold mb-3 group-hover:text-primary transition-colors leading-tight">{p.title}</h3>
-                    <p className="text-muted-foreground">{p.summary}</p>
+                    <p className="text-muted-foreground mb-4">{p.summary}</p>
+                    {p.papers && p.papers.length > 0 && (
+                      <div className="flex flex-wrap gap-2 mt-auto">
+                        {p.papers.map((paper) => (
+                          <a
+                            key={paper.url}
+                            href={paper.url}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={(e) => e.stopPropagation()}
+                            className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                          >
+                            {paper.label}
+                          </a>
+                        ))}
+                      </div>
+                    )}
                   </div>
                 </div>
               </Link>

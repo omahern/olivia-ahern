@@ -32,6 +32,7 @@ export interface Project {
   status: string;
   collaborators?: string[];
   links: { website?: string; github?: string };
+  papers?: { label: string; url: string }[];
   body: string;
 }
 
@@ -141,6 +142,7 @@ export const getProjects = (): Project[] =>
       status: data.status,
       collaborators: data.collaborators,
       links: data.links || {},
+      papers: data.papers || [],
       body: content,
     } as Project;
   });
