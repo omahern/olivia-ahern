@@ -17,6 +17,7 @@ links:
   github: "https://github.com/omahern"
   orcid: "https://orcid.org/0000-0003-4787-7582"
   linkedin: "https://www.linkedin.com/in/olivia-ahern-2142b254/"
+  researchgate: "https://www.researchgate.net/profile/Olivia-Ahern"
 ---
 
 I am a biological oceanographer studying the microscale interactions that shape life in the sea. My research uses molecular tools and modeling to understand
