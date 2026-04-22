@@ -57,7 +57,6 @@ const Index = () => {
                   {about.role} | {about.affiliation}
                 </span>
                 <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
-                  <Sparkles className="size-4 text-primary mr-2" />
                   Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
                 </span>
               </div>
