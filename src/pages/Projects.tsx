@@ -67,7 +67,7 @@ const Projects = () => {
                       href={paper.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                      className="sticker text-xs bg-accent/15 text-foreground hover:bg-accent/25 transition-colors"
                     >
                       {paper.label}
                     </a>
