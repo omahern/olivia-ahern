@@ -3,6 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/Markdown";
 import { getProjects } from "@/lib/content";
 
+const TAG_COLORS = [
+  "bg-primary/15 text-primary border-primary/30",
+  "bg-accent/15 text-accent border-accent/30",
+  "bg-muted text-foreground border-border",
+];
+const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
+
 const Projects = () => {
   const projects = getProjects();
 
