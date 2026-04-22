@@ -48,7 +48,7 @@ const Index = () => {
     <>
       {/* HERO / ABOUT */}
       <section id="about">
-        <div className="container py-12 md:py-16">
+        <div className="container py-6 md:py-8">
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-center mb-10">
               <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden bg-muted">
@@ -97,8 +97,8 @@ const Index = () => {
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
-        <div className="container py-12 md:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
+        <div className="container py-6 md:py-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               
               <h2 className="text-5xl md:text-6xl font-display font-bold">Research</h2>
@@ -145,8 +145,8 @@ const Index = () => {
       </section>
 
       {/* PUBLICATIONS */}
-      <section id="publications" className="container py-12 md:py-16 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
+      <section id="publications" className="container py-6 md:py-8 scroll-mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-5xl">
           <div>
             
             <h2 className="text-5xl md:text-6xl font-display font-bold">Publications</h2>
@@ -184,8 +184,8 @@ const Index = () => {
 
       {/* CV */}
       <section id="cv" className="scroll-mt-20">
-        <div className="container py-12 md:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-4xl">
+        <div className="container py-6 md:py-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-4xl">
             <div>
               
               <h2 className="text-5xl md:text-6xl font-display font-bold">CV</h2>
@@ -233,7 +233,7 @@ const Index = () => {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="container py-12 md:py-16 scroll-mt-20">
+      <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
         <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 border-2 border-foreground/5">
           <SectionLabel color="primary">Get in touch</SectionLabel>
           <p className="text-xl md:text-2xl mb-10 text-muted-foreground font-display max-w-2xl">
