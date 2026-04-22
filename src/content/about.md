@@ -15,7 +15,7 @@ links:
   github: "https://github.com/omahern"
   orcid: "https://orcid.org/"
   twitter: "https://x.com/"
-  linkedin: "https://linkedin.com/in/"
+  linkedin: "https://www.linkedin.com/in/olivia-ahern-2142b254/"
 ---
 
 I am a researcher working on understanding how machines and minds build representations of the world. My recent work focuses on probing the geometry of learned representations in large language models and connecting them to theories from cognitive science.
