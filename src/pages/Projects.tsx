@@ -21,13 +21,8 @@ const Projects = () => {
             className="group"
           >
             <Card className="h-full shadow-elegant-sm group-hover:shadow-elegant-lg group-hover:-translate-y-1 transition-all duration-300 overflow-hidden">
-              <div className="aspect-[16/9] bg-gradient-hero relative">
-                {p.cover && <img src={p.cover} alt="" className="w-full h-full object-cover" />}
-                <span className={`absolute top-3 right-3 text-xs font-medium px-2 py-1 rounded-full backdrop-blur ${
-                  p.status === "Active" ? "bg-accent/90 text-accent-foreground" : "bg-background/90 text-foreground"
-                }`}>
-                  {p.status}
-                </span>
+              <div className="bg-gradient-hero">
+                {p.cover && <img src={p.cover} alt={p.title} className="w-full h-auto object-contain" />}
               </div>
               <CardContent className="p-6">
                 <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{p.title}</h3>
