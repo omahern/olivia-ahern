@@ -48,7 +48,7 @@ const Index = () => {
     <>
       {/* HERO / ABOUT */}
       <section id="about">
-        <div className="container py-24 md:py-36">
+        <div className="container py-12 md:py-16">
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-center mb-10">
               <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden bg-muted">
