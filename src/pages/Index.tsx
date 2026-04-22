@@ -97,7 +97,7 @@ const Index = () => {
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
-        <div className="container py-24 md:py-32">
+        <div className="container py-12 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
             <div>
               
