@@ -87,8 +87,8 @@ const Index = () => {
         </div>
 
         {/* About body */}
-        <div className="container pb-12 md:pb-16">
-          <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 border-2 border-foreground/5">
+        <div className="container pb-6 md:pb-8">
+          <div className="max-w-3xl mx-auto bg-card rounded-3xl p-6 md:p-8 border-2 border-foreground/5">
             
             <Markdown>{about.body}</Markdown>
           </div>
