@@ -71,7 +71,7 @@ const Index = () => {
                 <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
                 <a href={`mailto:${about.email}`}>
                   <Mail /> Say hello
