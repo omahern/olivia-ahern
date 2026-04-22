@@ -155,18 +155,18 @@ const Index = () => {
             See all <ArrowRight className="size-4" />
           </Link>
         </div>
-        <div className="space-y-6 max-w-5xl">
+        <div className="space-y-3 max-w-5xl">
           {publications.map((p, i) => (
             <article
               key={p.slug}
-              className="bg-card rounded-3xl p-6 md:p-8 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
+              className="bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
             >
-              <div className="flex flex-wrap items-start gap-4 mb-3">
+              <div className="flex flex-wrap items-center gap-3 mb-2">
                 <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
                 <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
               </div>
-              <h3 className="font-display text-sm font-bold leading-tight mb-3">{p.title}</h3>
-              <p className="text-sm text-muted-foreground mb-2">
+              <h3 className="font-display text-sm font-bold leading-tight mb-1">{p.title}</h3>
+              <p className="text-sm text-muted-foreground mb-1">
                 {p.authors.map((a, idx) => {
                   const me = a.includes(about.name.split(" ").pop()!);
                   return (
