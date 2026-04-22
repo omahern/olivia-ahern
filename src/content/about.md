@@ -14,7 +14,7 @@ links:
   scholar: "https://scholar.google.com/citations?user=yvp2M1EAAAAJ&hl=en"
   github: "https://github.com/omahern"
   orcid: "https://orcid.org/0000-0003-4787-7582"
-  twitter: "https://x.com/"
+  
   linkedin: "https://www.linkedin.com/in/olivia-ahern-2142b254/"
 ---
 
