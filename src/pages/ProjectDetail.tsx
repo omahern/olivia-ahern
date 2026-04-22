@@ -12,8 +12,8 @@ const ProjectDetail = () => {
   if (!project) {
     return (
       <div className="container py-20 text-center">
-        <h1 className="text-3xl font-display font-semibold mb-4">Project not found</h1>
-        <Button asChild variant="outline"><Link to="/projects"><ArrowLeft />Back to projects</Link></Button>
+        <h1 className="text-3xl font-display font-semibold mb-4">Not found</h1>
+        <Button asChild variant="outline"><Link to="/projects"><ArrowLeft />Back to research</Link></Button>
       </div>
     );
   }
@@ -21,7 +21,7 @@ const ProjectDetail = () => {
   return (
     <article className="container py-12 md:py-16 max-w-3xl">
       <Link to="/projects" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
-        <ArrowLeft className="size-4" /> All projects
+        <ArrowLeft className="size-4" /> All research
       </Link>
       {project.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-3">
