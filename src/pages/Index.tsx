@@ -3,6 +3,7 @@ import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, S
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getPublications, getProjects, getCV } from "@/lib/content";
+import portrait from "@/assets/portrait.jpg";
 
 const linkIcon = (key: string) => {
   switch (key) {
