@@ -23,7 +23,7 @@ const Projects = () => {
             )}
             <CardContent className="p-6 md:p-8">
               <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3">{p.title}</h2>
-              <p className="text-muted-foreground mb-4">{p.summary}</p>
+              <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
 
               {p.collaborators && p.collaborators.length > 0 && (
                 <p className="text-sm text-muted-foreground mb-4">

@@ -1,6 +1,6 @@
 ---
 title: "Diatom-bacteria interactions"
-summary: "Understanding the structure and function of the T. rotula microbiome"
+summary: "Understanding the structure and function of the <em>T. rotula</em> microbiome"
 cover: "/trotula.png"
 tags: []
 status: "Active"

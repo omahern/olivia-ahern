@@ -160,7 +160,7 @@ const Index = () => {
                   </div>
                   <div className="p-7 flex flex-col flex-1">
                     <h3 className="font-display text-2xl font-bold mb-3 leading-tight">{p.title}</h3>
-                    <p className="text-muted-foreground mb-4">{p.summary}</p>
+                    <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
                     {p.papers && p.papers.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-auto">
                         {p.papers.map((paper) => (
