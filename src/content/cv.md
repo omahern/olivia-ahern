@@ -108,9 +108,6 @@ talks:
     venue: "Oral, Ocean Sciences Meeting"
     year: "2016"
 teaching:
-  - title: "Graduate Teaching Assistant, OCG 561 Biological Oceanography (lecture & lab)"
-    venue: "GSO, University of Rhode Island"
-    year: "2015 – 2017"
   - title: "Appointed Student Representative, Educational Policy Committee"
     venue: "GSO, University of Rhode Island"
     year: "2016 – 2018"
