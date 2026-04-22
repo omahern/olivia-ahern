@@ -52,7 +52,7 @@ const Index = () => {
           <div className="max-w-4xl">
             <span className="sticker bg-card mb-8 shadow-elegant-sm font-sans text-center">
               <Sparkles className="size-4 text-primary mr-2" />
-              {about.role} · {about.affiliation}
+              {about.role} | {about.affiliation}
             </span>
             <h1 className="text-6xl md:text-8xl font-display font-bold leading-[0.95] mb-8">
               Hi, I'm <br className="md:hidden" />
