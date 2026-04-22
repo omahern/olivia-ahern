@@ -166,7 +166,7 @@ const Index = () => {
                 <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
               </div>
               <h3 className="font-display text-sm font-bold leading-tight mb-1">{p.title}</h3>
-              <p className="text-sm text-muted-foreground mb-2">
+              <p className="text-sm text-muted-foreground mb-1">
                 {p.authors.map((a, idx) => {
                   const me = a.includes(about.name.split(" ").pop()!);
                   return (
