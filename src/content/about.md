@@ -9,7 +9,7 @@ interests:
   - "Microbial Ecology"
   - "Biological Oceanography"
   - "Molecular Ecology"
-  - "AI alignment"
+  
 links:
   scholar: "https://scholar.google.com/"
   github: "https://github.com/"
