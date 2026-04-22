@@ -1,7 +1,7 @@
 ---
 title: "Representation Atlas"
 summary: "An interactive atlas of learned representations across model families."
-cover: ""
+cover: "/trotula.png"
 tags: ["interpretability", "visualization"]
 status: "Active"
 collaborators: ["A. Collaborator", "B. Researcher"]
