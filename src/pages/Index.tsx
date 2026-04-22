@@ -72,7 +72,7 @@ const Index = () => {
               ))}
             </div>
             <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
+              <Button asChild size="lg" className="rounded-full font-semibold squish">
                 <a href={`mailto:${about.email}`}>
                   <Mail /> Say hello
                 </a>
