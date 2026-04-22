@@ -9,14 +9,12 @@ const sectionAnchors = [
   { id: "projects", label: "Research" },
   { id: "publications", label: "Publications" },
   { id: "cv", label: "CV" },
-  { id: "contact", label: "Contact" },
 ];
 
 const pageLinks = [
   { to: "/projects", label: "Research" },
   { to: "/publications", label: "Publications" },
   { to: "/cv", label: "CV" },
-  { to: "/contact", label: "Contact" },
 ];
 
 export const Layout = () => {
