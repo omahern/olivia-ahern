@@ -32,6 +32,7 @@ export interface Project {
   status: string;
   collaborators?: string[];
   links: { website?: string; github?: string };
+  papers?: { label: string; url: string }[];
   body: string;
 }
 
