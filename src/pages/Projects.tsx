@@ -1,6 +1,6 @@
-import { Link } from "react-router-dom";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Markdown } from "@/components/Markdown";
 import { getProjects } from "@/lib/content";
 
 const Projects = () => {
@@ -13,28 +13,75 @@ const Projects = () => {
         <p className="text-muted-foreground">Selected ongoing and completed research projects.</p>
       </div>
 
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+      <div className="space-y-10 max-w-4xl">
         {projects.map((p) => (
-          <Link
-            key={p.slug}
-            to={`/projects/${p.slug}`}
-            className="group"
-          >
-            <Card className="h-full shadow-elegant-sm group-hover:shadow-elegant-lg group-hover:-translate-y-1 transition-all duration-300 overflow-hidden">
+          <Card key={p.slug} className="shadow-elegant-sm overflow-hidden">
+            {p.cover && (
               <div className="bg-gradient-hero">
-                {p.cover && <img src={p.cover} alt={p.title} className="w-full h-auto object-contain" />}
+                <img src={p.cover} alt={p.title} className="w-full h-auto object-contain" />
               </div>
-              <CardContent className="p-6">
-                <h3 className="font-display text-xl font-semibold mb-2 group-hover:text-primary transition-colors">{p.title}</h3>
-                <p className="text-sm text-muted-foreground mb-4 line-clamp-2">{p.summary}</p>
-                <div className="flex flex-wrap gap-1.5">
+            )}
+            <CardContent className="p-6 md:p-8">
+              <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3">{p.title}</h2>
+              <p className="text-muted-foreground mb-4">{p.summary}</p>
+
+              {p.collaborators && p.collaborators.length > 0 && (
+                <p className="text-sm text-muted-foreground mb-4">
+                  With {p.collaborators.join(", ")}
+                </p>
+              )}
+
+              {p.tags.length > 0 && (
+                <div className="flex flex-wrap gap-1.5 mb-4">
                   {p.tags.map((t) => (
                     <Badge key={t} variant="secondary" className="text-xs">{t}</Badge>
                   ))}
                 </div>
-              </CardContent>
-            </Card>
-          </Link>
+              )}
+
+              {(p.papers?.length || p.links.website || p.links.github) && (
+                <div className="flex flex-wrap gap-2 mb-6">
+                  {p.links.website && (
+                    <a
+                      href={p.links.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                    >
+                      Website
+                    </a>
+                  )}
+                  {p.links.github && (
+                    <a
+                      href={p.links.github}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                    >
+                      Code
+                    </a>
+                  )}
+                  {p.papers?.map((paper) => (
+                    <a
+                      key={paper.url}
+                      href={paper.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                    >
+                      {paper.label}
+                    </a>
+                  ))}
+                </div>
+              )}
+
+              {p.body.trim() && (
+                <div className="prose-content">
+                  <Markdown>{p.body}</Markdown>
+                </div>
+              )}
+            </CardContent>
+          </Card>
         ))}
       </div>
     </div>
