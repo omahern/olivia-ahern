@@ -49,7 +49,12 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about">
         <div className="container py-24 md:py-36">
-          <div className="max-w-5xl">
+          <div className="max-w-5xl mx-auto">
+            <div className="flex justify-center mb-10">
+              <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md bg-muted">
+                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
+              </div>
+            </div>
             <div className="flex flex-col items-start gap-2 mb-8">
               <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
                 {about.role} | {about.affiliation}
@@ -66,12 +71,7 @@ const Index = () => {
                 <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
               ))}
             </div>
-            <div className="flex justify-center mb-8">
-              <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md bg-muted">
-                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
-              </div>
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
+            <div className="flex flex-wrap items-center gap-3">
               <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
                 <a href={`mailto:${about.email}`}>
                   <Mail /> Say hello
