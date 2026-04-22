@@ -13,6 +13,9 @@ const Section = ({ title, items }: { title: string; items: CVEntry[] }) => {
             <span className="text-sm text-muted-foreground pt-0.5">{item.year}</span>
             <div className="text-sm">
               <p className="font-medium">{item.degree || item.title}</p>
+              {item.authors && (
+                <p className="text-muted-foreground">{item.authors}</p>
+              )}
               {(item.institution || item.venue) && (
                 <p className="text-muted-foreground">{item.institution || item.venue}</p>
               )}
