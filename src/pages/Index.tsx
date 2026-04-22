@@ -156,29 +156,37 @@ const Index = () => {
           </Link>
         </div>
         <div className="space-y-3 max-w-5xl">
-          {publications.map((p, i) => (
-            <article
-              key={p.slug}
-              className="bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 hover:-translate-y-0.5 transition-all"
-            >
-              <div className="flex flex-wrap items-center gap-3 mb-2">
-                <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
-                <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
-              </div>
-              <h3 className="font-display text-sm font-bold leading-tight mb-1">{p.title}</h3>
-              <p className="text-sm text-muted-foreground mb-1">
-                {p.authors.map((a, idx) => {
-                  const me = a.includes(about.name.split(" ").pop()!);
-                  return (
-                    <span key={idx} className={me ? "text-foreground font-semibold" : ""}>
-                      {a}{idx < p.authors.length - 1 ? ", " : ""}
-                    </span>
-                  );
-                })}
-              </p>
-              <p className="text-sm italic text-muted-foreground">{p.venue}</p>
-            </article>
-          ))}
+          {publications.map((p, i) => {
+            const href = p.links?.doi || p.links?.pdf || p.links?.arxiv;
+            const Wrapper: any = href ? "a" : "article";
+            const wrapperProps = href
+              ? { href, target: "_blank", rel: "noopener noreferrer" }
+              : {};
+            return (
+              <Wrapper
+                key={p.slug}
+                {...wrapperProps}
+                className="block bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 hover:-translate-y-0.5 hover:border-accent/40 transition-all"
+              >
+                <div className="flex flex-wrap items-center gap-3 mb-2">
+                  <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
+                  <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
+                </div>
+                <h3 className="font-display text-sm font-bold leading-tight mb-1">{p.title}</h3>
+                <p className="text-sm text-muted-foreground mb-1">
+                  {p.authors.map((a, idx) => {
+                    const me = a.includes(about.name.split(" ").pop()!);
+                    return (
+                      <span key={idx} className={me ? "text-foreground font-semibold" : ""}>
+                        {a}{idx < p.authors.length - 1 ? ", " : ""}
+                      </span>
+                    );
+                  })}
+                </p>
+                <p className="text-sm italic text-muted-foreground">{p.venue}</p>
+              </Wrapper>
+            );
+          })}
         </div>
       </section>
 

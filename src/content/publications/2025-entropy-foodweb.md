@@ -6,7 +6,7 @@ year: 2025
 type: "Journal"
 tags: ["microbial ecology", "food webs", "thermodynamics"]
 links:
-  doi: "https://doi.org/10.1098/rsfs.2025.0023"
+  doi: "https://royalsocietypublishing.org/rsfs/article/15/6/20250023/366159/Deriving-microbial-food-web-structure-by"
 ---
 
 A study deriving microbial food web structure by maximizing entropy production over variable timescales.
