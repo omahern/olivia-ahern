@@ -97,44 +97,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* PUBLICATIONS */}
-      <section id="publications" className="container py-24 md:py-32 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
-          <div>
-            
-            <h2 className="text-5xl md:text-6xl font-display font-bold">Publications</h2>
-          </div>
-          <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
-            See all <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="space-y-6 max-w-5xl">
-          {publications.map((p, i) => (
-            <article
-              key={p.slug}
-              className="bg-card rounded-3xl p-6 md:p-8 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
-            >
-              <div className="flex flex-wrap items-start gap-4 mb-3">
-                <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
-                <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
-              </div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3">{p.title}</h3>
-              <p className="text-sm text-muted-foreground mb-2">
-                {p.authors.map((a, idx) => {
-                  const me = a.includes(about.name.split(" ").pop()!);
-                  return (
-                    <span key={idx} className={me ? "text-foreground font-semibold" : ""}>
-                      {a}{idx < p.authors.length - 1 ? ", " : ""}
-                    </span>
-                  );
-                })}
-              </p>
-              <p className="text-sm italic text-muted-foreground">{p.venue}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
         <div className="container py-24 md:py-32">
@@ -181,6 +143,44 @@ const Index = () => {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* PUBLICATIONS */}
+      <section id="publications" className="container py-24 md:py-32 scroll-mt-20">
+        <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
+          <div>
+            
+            <h2 className="text-5xl md:text-6xl font-display font-bold">Publications</h2>
+          </div>
+          <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
+            See all <ArrowRight className="size-4" />
+          </Link>
+        </div>
+        <div className="space-y-6 max-w-5xl">
+          {publications.map((p, i) => (
+            <article
+              key={p.slug}
+              className="bg-card rounded-3xl p-6 md:p-8 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
+            >
+              <div className="flex flex-wrap items-start gap-4 mb-3">
+                <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
+                <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
+              </div>
+              <h3 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3">{p.title}</h3>
+              <p className="text-sm text-muted-foreground mb-2">
+                {p.authors.map((a, idx) => {
+                  const me = a.includes(about.name.split(" ").pop()!);
+                  return (
+                    <span key={idx} className={me ? "text-foreground font-semibold" : ""}>
+                      {a}{idx < p.authors.length - 1 ? ", " : ""}
+                    </span>
+                  );
+                })}
+              </p>
+              <p className="text-sm italic text-muted-foreground">{p.venue}</p>
+            </article>
+          ))}
         </div>
       </section>
 
