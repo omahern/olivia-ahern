@@ -44,6 +44,13 @@ const ProjectDetail = () => {
         {project.links.github && (
           <Button asChild variant="outline"><a href={project.links.github} target="_blank" rel="noopener noreferrer"><Github />Code</a></Button>
         )}
+        {project.papers?.map((paper) => (
+          <Button key={paper.url} asChild variant="outline">
+            <a href={paper.url} target="_blank" rel="noopener noreferrer">
+              <ExternalLink />{paper.label}
+            </a>
+          </Button>
+        ))}
       </div>
 
       {project.cover && <img src={project.cover} alt="" className="w-full rounded-lg shadow-elegant-md mb-8" />}
