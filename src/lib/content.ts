@@ -142,6 +142,7 @@ export const getProjects = (): Project[] =>
       status: data.status,
       collaborators: data.collaborators,
       links: data.links || {},
+      papers: data.papers || [],
       body: content,
     } as Project;
   });

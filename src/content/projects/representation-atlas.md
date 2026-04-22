@@ -8,6 +8,9 @@ collaborators: ["A. Collaborator", "B. Researcher"]
 links:
   website: "https://example.com/atlas"
   github: "https://github.com/example/atlas"
+papers:
+  - label: "Paper 1"
+    url: "https://www.pnas.org/doi/10.1073/pnas.2105207118"
 ---
 
 The Representation Atlas is an open-source tool for exploring the internal geometry of neural networks. It supports side-by-side comparisons across model scales and training objectives.
