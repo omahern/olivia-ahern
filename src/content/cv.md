@@ -25,7 +25,7 @@ positions:
     institution: "Sheldon Whitehouse for United States Senate"
     year: "2012"
 awards:
-  - title: "JGI Community Science Program (CSP) Award"
+  - title: "Joint Genome Institute Community Science Program (CSP) Award"
     year: "2024"
   - title: "Best Student Poster Award — IMBeR IMBIZO V"
     year: "2017"
