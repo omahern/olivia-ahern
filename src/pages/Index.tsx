@@ -12,6 +12,7 @@ const linkIcon = (key: string) => {
     case "twitter": return <Twitter className="size-4" />;
     case "linkedin": return <Linkedin className="size-4" />;
     case "orcid": return <span className="text-xs font-bold">iD</span>;
+    case "researchgate": return <span className="text-xs font-bold">RG</span>;
     default: return null;
   }
 };
