@@ -233,7 +233,7 @@ const Index = () => {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="container py-24 md:py-32 scroll-mt-20">
+      <section id="contact" className="container py-12 md:py-16 scroll-mt-20">
         <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 shadow-elegant-sm border-2 border-foreground/5">
           <SectionLabel color="primary">Get in touch</SectionLabel>
           <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-[0.95]">
