@@ -101,7 +101,7 @@ const Index = () => {
       <section id="publications" className="container py-24 md:py-32 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
           <div>
-            <SectionLabel color="accent">Research</SectionLabel>
+            
             <h2 className="text-5xl md:text-6xl font-display font-bold">Publications</h2>
           </div>
           <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
