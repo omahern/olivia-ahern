@@ -63,15 +63,15 @@ const Index = () => {
                 Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
               </span>
             </div>
-            <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
+            <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl mx-auto text-center">
               {about.tagline}
             </p>
-            <div className="flex flex-wrap gap-2 mb-10">
+            <div className="flex flex-wrap justify-center gap-2 mb-10">
               {about.interests.map((i, idx) => (
                 <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
               ))}
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center justify-center gap-3">
               <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
                 <a href={`mailto:${about.email}`}>
                   <Mail /> Say hello
