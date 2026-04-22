@@ -11,7 +11,7 @@ interests:
   - "Molecular Ecology"
   
 links:
-  scholar: "https://scholar.google.com/"
+  scholar: "https://scholar.google.com/citations?user=yvp2M1EAAAAJ&hl=en"
   github: "https://github.com/omahern"
   orcid: "https://orcid.org/"
   twitter: "https://x.com/"
