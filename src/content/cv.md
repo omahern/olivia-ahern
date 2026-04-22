@@ -18,6 +18,9 @@ positions:
   - title: "Graduate Teaching Assistant, OCG 561 Biological Oceanography (lecture & lab)"
     institution: "Graduate School of Oceanography, University of Rhode Island"
     year: "2015 – 2017"
+  - title: "Outreach Scientist"
+    institution: "Office of Marine Programs, University of Rhode Island"
+    year: "2015 – 2016"
   - title: "Assistant Environmental Analyst"
     institution: "Narragansett Bay Estuary Program"
     year: "2014 – 2015"
@@ -107,10 +110,6 @@ talks:
     presenter: "Ahern"
     venue: "Oral, Ocean Sciences Meeting"
     year: "2016"
-teaching:
-  - title: "Outreach Scientist"
-    venue: "Office of Marine Programs, University of Rhode Island"
-    year: "2015 – 2016"
 service:
   - title: "Member, CBIOMES (Simons Collaboration on Computational Biogeochemical Modeling of Marine Ecosystems)"
     venue: "Simons Foundation"
