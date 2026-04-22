@@ -23,10 +23,11 @@ const ProjectDetail = () => {
       <Link to="/projects" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-primary mb-6 transition-colors">
         <ArrowLeft className="size-4" /> All projects
       </Link>
-      <div className="flex flex-wrap gap-1.5 mb-3">
-        <Badge variant="secondary">{project.status}</Badge>
-        {project.tags.map((t) => <Badge key={t} variant="outline">{t}</Badge>)}
-      </div>
+      {project.tags.length > 0 && (
+        <div className="flex flex-wrap gap-1.5 mb-3">
+          {project.tags.map((t) => <Badge key={t} variant="outline">{t}</Badge>)}
+        </div>
+      )}
       <h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">{project.title}</h1>
       <p className="text-xl text-muted-foreground mb-6 font-display">{project.summary}</p>
 
