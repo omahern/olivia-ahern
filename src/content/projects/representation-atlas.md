@@ -12,10 +12,3 @@ papers:
   - label: "Media Article"
     url: "https://web.uri.edu/gso/news/investigating-the-secret-life-of-diatoms/"
 ---
-
-The Representation Atlas is an open-source tool for exploring the internal geometry of neural networks. It supports side-by-side comparisons across model scales and training objectives.
-
-## Features
-- Dimensionality reduction with UMAP and PCA
-- Layer-wise comparisons
-- Probing classifier overlays

@@ -10,7 +10,7 @@ const Projects = () => {
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mb-10">
         <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Projects</h1>
-        <p className="text-muted-foreground">Selected ongoing and completed research projects.</p>
+        
       </div>
 
       <div className="space-y-10 max-w-4xl">
