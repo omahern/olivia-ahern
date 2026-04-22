@@ -13,4 +13,6 @@ papers:
     url: "http://ecosystems.mbl.edu/MEP-FoodWeb/"
   - label: "JGI Grant"
     url: "https://www.mbl.edu/news/mbls-olivia-ahern-receives-joint-genome-institute-award-investigate-microbial-food-webs"
+  - label: "RNA-SIP Protocol"
+    url: "https://github.com/omahern/RNA_SIP_Protocol"
 ---
