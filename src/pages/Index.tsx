@@ -151,11 +151,11 @@ const Index = () => {
             {projects.map((p) => (
               <Link key={p.slug} to={`/projects/${p.slug}`} className="group block">
                 <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm group-hover:shadow-elegant-md group-hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                  <div className="aspect-[16/10] bg-muted">
+                  <div className="bg-muted">
                     <img
                       src={p.cover || "/placeholder.svg"}
                       alt={p.title}
-                      className="w-full h-full object-cover"
+                      className="w-full h-auto object-contain"
                     />
                   </div>
                   <div className="p-7 flex flex-col flex-1">
