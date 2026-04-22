@@ -69,48 +69,47 @@
   }
 
   .dark {
-    --background: 30 12% 10%;
-    --foreground: 36 20% 92%;
+    --background: 327 32% 12%;
+    --foreground: 0 0% 100%;
 
-    --card: 30 10% 14%;
-    --card-foreground: 36 20% 92%;
+    --card: 327 28% 16%;
+    --card-foreground: 0 0% 100%;
 
-    --popover: 30 10% 14%;
-    --popover-foreground: 36 20% 92%;
+    --popover: 327 28% 16%;
+    --popover-foreground: 0 0% 100%;
 
-    --primary: 14 50% 60%;
-    --primary-foreground: 30 12% 10%;
-    --primary-glow: 14 55% 70%;
+    --primary: 41 100% 67%;
+    --primary-foreground: 327 32% 12%;
+    --primary-glow: 41 100% 75%;
 
-    --secondary: 30 8% 18%;
-    --secondary-foreground: 36 20% 92%;
+    --secondary: 211 28% 25%;
+    --secondary-foreground: 0 0% 100%;
 
-    --muted: 30 8% 16%;
-    --muted-foreground: 36 10% 65%;
+    --muted: 327 22% 20%;
+    --muted-foreground: 125 20% 78%;
 
-    --accent: 150 20% 55%;
-    --accent-foreground: 30 12% 10%;
+    --accent: 125 25% 75%;
+    --accent-foreground: 327 32% 12%;
 
-    --sun: 38 35% 60%;
-    --grape: 260 15% 60%;
-    --sky: 210 25% 60%;
-    --lime: 120 18% 55%;
+    --sun: 41 100% 67%;
+    --grape: 327 32% 30%;
+    --sky: 211 28% 45%;
+    --lime: 125 25% 70%;
 
-    --destructive: 0 60% 55%;
+    --destructive: 0 65% 55%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 30 10% 22%;
-    --input: 30 10% 22%;
-    --ring: 14 50% 60%;
+    --border: 327 22% 24%;
+    --input: 327 22% 24%;
+    --ring: 41 100% 67%;
 
     --shadow-sm: 0 2px 0 0 hsl(0 0% 0% / 0.3);
     --shadow-md: 0 6px 0 0 hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 10px 0 0 hsl(14 50% 60% / 0.2);
+    --shadow-lg: 0 10px 0 0 hsl(41 100% 67% / 0.25);
 
-    --gradient-hero: linear-gradient(135deg, hsl(14 50% 50%) 0%, hsl(30 15% 30%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(30 12% 10%) 0%, hsl(30 10% 14%) 100%);
-    --gradient-confetti: radial-gradient(circle at 20% 20%, hsl(14 50% 60% / 0.10), transparent 50%),
-                         radial-gradient(circle at 80% 80%, hsl(150 20% 55% / 0.10), transparent 50%);
+    --gradient-hero: linear-gradient(135deg, hsl(211 28% 25%) 0%, hsl(327 32% 19%) 100%);
+    --gradient-subtle: linear-gradient(180deg, hsl(327 32% 12%) 0%, hsl(327 28% 16%) 100%);
+    --gradient-confetti: none;
   }
 }
 
