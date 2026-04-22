@@ -65,14 +65,9 @@ export const Layout = () => {
                     {item.label}
                   </NavLink>
                 ))}
-            <div className="ml-2">
-              <ThemeToggle />
-            </div>
           </nav>
 
-          <div className="md:hidden flex items-center gap-1">
-            <ThemeToggle />
-          </div>
+          <div className="md:hidden" />
         </div>
 
         <nav className="md:hidden border-t border-foreground/5 overflow-x-auto">
