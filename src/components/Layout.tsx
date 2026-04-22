@@ -8,7 +8,6 @@ const sectionAnchors = [
   { id: "about", label: "About" },
   { id: "publications", label: "Publications" },
   { id: "projects", label: "Projects" },
-  { id: "writing", label: "Writing" },
   { id: "cv", label: "CV" },
   { id: "contact", label: "Contact" },
 ];

@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
 import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, Sparkles, MapPin } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
-import { getAbout, getPublications, getProjects, getPosts, getCV } from "@/lib/content";
+import { getAbout, getPublications, getProjects, getCV } from "@/lib/content";
 
 const linkIcon = (key: string) => {
   switch (key) {
@@ -19,10 +18,7 @@ const linkIcon = (key: string) => {
 const TAG_COLORS = [
   "bg-primary/15 text-primary border-primary/30",
   "bg-accent/15 text-accent border-accent/30",
-  "bg-sun/20 text-foreground border-sun/40",
-  "bg-grape/15 text-grape border-grape/30",
-  "bg-sky-bright/15 text-sky-bright border-sky-bright/30",
-  "bg-lime-bright/20 text-foreground border-lime-bright/40",
+  "bg-muted text-foreground border-border",
 ];
 const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
 
@@ -46,20 +42,13 @@ const Index = () => {
   const about = getAbout();
   const publications = getPublications().slice(0, 4);
   const projects = getProjects().slice(0, 3);
-  const posts = getPosts().slice(0, 3);
   const cv = getCV();
 
   return (
     <>
       {/* HERO / ABOUT */}
-      <section id="about" className="relative overflow-hidden">
-        <div className="absolute inset-0 bg-confetti" aria-hidden />
-        {/* floating blobs */}
-        <div className="absolute top-20 right-[8%] size-32 blob bg-sun/40 animate-float hidden md:block" aria-hidden />
-        <div className="absolute bottom-10 left-[5%] size-24 blob bg-accent/30 animate-float hidden md:block" style={{ animationDelay: "1s" }} aria-hidden />
-        <div className="absolute top-40 left-[40%] size-16 blob bg-grape/30 animate-float hidden lg:block" style={{ animationDelay: "2s" }} aria-hidden />
-
-        <div className="container relative py-24 md:py-36">
+      <section id="about">
+        <div className="container py-24 md:py-36">
           <div className="max-w-4xl">
             <span className="sticker bg-card mb-8 shadow-elegant-sm">
               <Sparkles className="size-4 text-primary mr-2" />
@@ -67,7 +56,7 @@ const Index = () => {
             </span>
             <h1 className="text-6xl md:text-8xl font-display font-bold leading-[0.95] mb-8">
               Hi, I'm <br className="md:hidden" />
-              <span className="bg-gradient-hero bg-clip-text text-transparent">{about.name.replace(/^Dr\.\s*/, "")}</span>
+              <span className="text-primary">{about.name.replace(/^Dr\.\s*/, "")}</span>
               <span className="text-primary">.</span>
             </h1>
             <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
@@ -94,8 +83,8 @@ const Index = () => {
         </div>
 
         {/* About body */}
-        <div className="container pb-24 md:pb-32 relative">
-          <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 shadow-elegant-md border-2 border-foreground/5">
+        <div className="container pb-24 md:pb-32">
+          <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 shadow-elegant-sm border-2 border-foreground/5">
             <SectionLabel>About me</SectionLabel>
             <Markdown>{about.body}</Markdown>
           </div>
@@ -141,12 +130,11 @@ const Index = () => {
       </section>
 
       {/* PROJECTS */}
-      <section id="projects" className="relative scroll-mt-20">
-        <div className="absolute inset-0 bg-secondary/50" aria-hidden />
-        <div className="container relative py-24 md:py-32">
+      <section id="projects" className="scroll-mt-20">
+        <div className="container py-24 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
             <div>
-              <SectionLabel color="sun">Building</SectionLabel>
+              <SectionLabel color="primary">Building</SectionLabel>
               <h2 className="text-5xl md:text-6xl font-display font-bold">Projects</h2>
             </div>
             <Link to="/projects" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
@@ -155,21 +143,18 @@ const Index = () => {
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p, i) => (
-              <Link
-                key={p.slug}
-                to={`/projects/${p.slug}`}
-                className="group block"
-              >
-                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm group-hover:shadow-elegant-lg group-hover:-translate-y-2 transition-all duration-300 h-full flex flex-col">
-                  <div className="aspect-[16/10] bg-gradient-hero relative">
-                    {p.cover && <img src={p.cover} alt="" className="w-full h-full object-cover" />}
-                    <span className={`absolute top-4 right-4 sticker text-xs ${
-                      p.status === "Active" ? "bg-lime-bright text-foreground" : "bg-card text-foreground"
-                    }`}>
-                      {p.status}
-                    </span>
-                  </div>
+              <Link key={p.slug} to={`/projects/${p.slug}`} className="group block">
+                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm group-hover:shadow-elegant-md group-hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+                  {p.cover && (
+                    <div className="aspect-[16/10] bg-muted relative">
+                      <img src={p.cover} alt="" className="w-full h-full object-cover" />
+                      <span className="absolute top-4 right-4 sticker text-xs bg-card text-foreground">{p.status}</span>
+                    </div>
+                  )}
                   <div className="p-7 flex flex-col flex-1">
+                    {!p.cover && (
+                      <span className="sticker text-xs bg-muted text-foreground self-start mb-3">{p.status}</span>
+                    )}
                     <h3 className="font-display text-2xl font-bold mb-3 group-hover:text-primary transition-colors leading-tight">{p.title}</h3>
                     <p className="text-muted-foreground mb-5 flex-1">{p.summary}</p>
                     <div className="flex flex-wrap gap-1.5">
@@ -185,46 +170,12 @@ const Index = () => {
         </div>
       </section>
 
-      {/* WRITING */}
-      <section id="writing" className="container py-24 md:py-32 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-4xl">
-          <div>
-            <SectionLabel color="grape">Notes</SectionLabel>
-            <h2 className="text-5xl md:text-6xl font-display font-bold">Writing</h2>
-          </div>
-          <Link to="/writing" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
-            All posts <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="space-y-4 max-w-4xl">
-          {posts.map((p, i) => (
-            <Link
-              key={p.slug}
-              to={`/writing/${p.slug}`}
-              className="block group bg-card rounded-3xl p-6 md:p-8 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
-            >
-              <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground mb-3">
-                {new Date(p.date).toLocaleDateString(undefined, { year: "numeric", month: "long", day: "numeric" })} · {p.readingTime} min read
-              </p>
-              <h3 className="font-display text-2xl md:text-3xl font-bold mb-3 group-hover:text-primary transition-colors leading-tight">{p.title}</h3>
-              <p className="text-muted-foreground mb-4 text-lg">{p.excerpt}</p>
-              <div className="flex flex-wrap gap-1.5">
-                {p.tags.map((t, idx) => (
-                  <span key={t} className={`text-xs px-2.5 py-1 rounded-full border ${tagColor(idx + i + 2)}`}>{t}</span>
-                ))}
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
       {/* CV */}
-      <section id="cv" className="relative scroll-mt-20">
-        <div className="absolute inset-0 bg-confetti opacity-60" aria-hidden />
-        <div className="container relative py-24 md:py-32">
+      <section id="cv" className="scroll-mt-20">
+        <div className="container py-24 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-4xl">
             <div>
-              <SectionLabel color="sky-bright">Background</SectionLabel>
+              <SectionLabel color="accent">Background</SectionLabel>
               <h2 className="text-5xl md:text-6xl font-display font-bold">CV</h2>
             </div>
             <div className="flex gap-3">
@@ -243,8 +194,8 @@ const Index = () => {
             {[
               { title: "Education", items: cv.education, color: "primary" },
               { title: "Positions", items: cv.positions, color: "accent" },
-              { title: "Awards", items: cv.awards, color: "sun" },
-              { title: "Recent talks", items: cv.talks, color: "grape" },
+              { title: "Awards", items: cv.awards, color: "primary" },
+              { title: "Recent talks", items: cv.talks, color: "accent" },
             ].map((sec) => (
               <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5 shadow-elegant-sm">
                 <div className="flex items-center gap-2 mb-5">
@@ -271,30 +222,25 @@ const Index = () => {
 
       {/* CONTACT */}
       <section id="contact" className="container py-24 md:py-32 scroll-mt-20">
-        <div className="max-w-4xl bg-gradient-hero rounded-[2.5rem] p-10 md:p-16 text-primary-foreground shadow-elegant-lg relative overflow-hidden">
-          <div className="absolute -top-10 -right-10 size-48 blob bg-sun/40 animate-float" aria-hidden />
-          <div className="absolute -bottom-10 -left-10 size-40 blob bg-accent/30 animate-float" style={{ animationDelay: "1.5s" }} aria-hidden />
-
-          <div className="relative">
-            <SectionLabel color="sun">Get in touch</SectionLabel>
-            <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-[0.95]">
-              Let's talk research.
-            </h2>
-            <p className="text-xl md:text-2xl mb-10 opacity-90 font-display max-w-2xl">
-              Always open to collaborations, questions, and a good chat about ideas.
-            </p>
-            <div className="flex flex-wrap gap-3 items-center">
-              <Button asChild size="lg" variant="secondary" className="rounded-full font-bold squish shadow-elegant-md">
-                <a href={`mailto:${about.email}`}>
-                  <Mail /> {about.email}
-                </a>
-              </Button>
-              {about.location && (
-                <span className="sticker bg-card/20 text-primary-foreground border-primary-foreground/20 backdrop-blur">
-                  <MapPin className="size-4 mr-2" /> {about.location}
-                </span>
-              )}
-            </div>
+        <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 shadow-elegant-sm border-2 border-foreground/5">
+          <SectionLabel color="primary">Get in touch</SectionLabel>
+          <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-[0.95]">
+            Let's talk research.
+          </h2>
+          <p className="text-xl md:text-2xl mb-10 text-muted-foreground font-display max-w-2xl">
+            Always open to collaborations, questions, and a good chat about ideas.
+          </p>
+          <div className="flex flex-wrap gap-3 items-center">
+            <Button asChild size="lg" className="rounded-full font-bold squish shadow-elegant-md">
+              <a href={`mailto:${about.email}`}>
+                <Mail /> {about.email}
+              </a>
+            </Button>
+            {about.location && (
+              <span className="sticker bg-muted text-foreground">
+                <MapPin className="size-4 mr-2" /> {about.location}
+              </span>
+            )}
           </div>
         </div>
       </section>
