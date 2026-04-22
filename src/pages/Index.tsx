@@ -207,7 +207,7 @@ const Index = () => {
           <div className="grid gap-6 md:grid-cols-2 max-w-5xl">
             {[
               { title: "Education", items: cv.education, color: "primary" },
-              { title: "Positions", items: cv.positions, color: "accent" },
+              { title: "Experience", items: cv.positions, color: "accent" },
               { title: "Honors and Awards", items: cv.awards, color: "primary" },
               { title: "Recent talks", items: cv.talks, color: "accent" },
             ].map((sec) => (
