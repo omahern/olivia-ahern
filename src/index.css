@@ -129,8 +129,7 @@
   }
 
   h1, h2, h3, h4 {
-    font-family: 'Fraunces', Georgia, serif;
-    font-feature-settings: 'ss01';
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.025em;
   }
 }
