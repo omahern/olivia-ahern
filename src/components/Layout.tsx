@@ -1,6 +1,6 @@
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
-import { ThemeToggle } from "./ThemeToggle";
+
 import { getAbout } from "@/lib/content";
 import { cn } from "@/lib/utils";
 
