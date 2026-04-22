@@ -1,7 +1,7 @@
 ---
 title: "Trophic Cascades"
 summary: "Investigating the connectivity of microbial food webs using thermodynamic models, stable isotope probing and genomics"
-cover: ""
+cover: "/bioreactors.jpg"
 tags: []
 status: "Completed"
 collaborators: ["C. Mentor"]
