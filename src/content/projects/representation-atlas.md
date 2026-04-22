@@ -4,7 +4,7 @@ summary: "Understanding the structure and function of the T. rotula microbiome"
 cover: "/trotula.png"
 tags: []
 status: "Active"
-collaborators: ["A. Collaborator", "B. Researcher"]
+collaborators: ["Tatiana Rynearson", "Dana Hunt"]
 links: {}
 papers:
   - label: "Journal article on diatom phycosphere and host genetics"

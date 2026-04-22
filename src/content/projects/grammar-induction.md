@@ -4,7 +4,7 @@ summary: "Investigating the connectivity of microbial food webs using thermodyna
 cover: "/bioreactors.jpg"
 tags: []
 status: "Completed"
-collaborators: ["C. Mentor"]
+collaborators: ["Julie Huber", "Joseph Vallino"]
 links: {}
 papers:
   - label: "Modeling Paper"
