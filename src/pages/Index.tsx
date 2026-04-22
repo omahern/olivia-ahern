@@ -123,13 +123,13 @@ const Index = () => {
                     <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
                     {p.papers && p.papers.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-auto">
-                        {p.papers.map((paper) => (
+                        {p.papers.map((paper, pi) => (
                           <a
                             key={paper.url}
                             href={paper.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
+                            className={`sticker text-xs hover:opacity-80 transition-opacity ${tagColor(pi)}`}
                           >
                             {paper.label}
                           </a>

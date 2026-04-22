@@ -3,6 +3,13 @@ import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/Markdown";
 import { getProjects } from "@/lib/content";
 
+const TAG_COLORS = [
+  "bg-primary/15 text-primary border-primary/30",
+  "bg-accent/15 text-accent border-accent/30",
+  "bg-muted text-foreground border-border",
+];
+const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
+
 const Projects = () => {
   const projects = getProjects();
 
@@ -41,37 +48,23 @@ const Projects = () => {
 
               {(p.papers?.length || p.links.website || p.links.github) && (
                 <div className="flex flex-wrap gap-2 mb-6">
-                  {p.links.website && (
-                    <a
-                      href={p.links.website}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
-                    >
-                      Website
-                    </a>
-                  )}
-                  {p.links.github && (
-                    <a
-                      href={p.links.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
-                    >
-                      Code
-                    </a>
-                  )}
-                  {p.papers?.map((paper) => (
-                    <a
-                      key={paper.url}
-                      href={paper.url}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="sticker text-xs bg-accent/15 text-foreground hover:bg-accent/25 transition-colors"
-                    >
-                      {paper.label}
-                    </a>
-                  ))}
+                  {(() => {
+                    const items: { label: string; url: string }[] = [];
+                    if (p.links.website) items.push({ label: "Website", url: p.links.website });
+                    if (p.links.github) items.push({ label: "Code", url: p.links.github });
+                    if (p.papers) items.push(...p.papers);
+                    return items.map((it, i) => (
+                      <a
+                        key={it.url}
+                        href={it.url}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className={`sticker text-xs hover:opacity-80 transition-opacity ${tagColor(i)}`}
+                      >
+                        {it.label}
+                      </a>
+                    ));
+                  })()}
                 </div>
               )}
 
