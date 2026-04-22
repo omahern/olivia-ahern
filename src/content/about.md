@@ -2,7 +2,7 @@
 name: "Dr. Olivia Ahern"
 role: "Postdoctoral Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
-tagline: "Studying the intersection of machine learning, cognition, and language."
+tagline: "Understanding organism interactions in the ocean"
 email: "you@example.edu"
 location: "Cambridge, MA"
 interests:
