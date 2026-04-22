@@ -8,8 +8,6 @@ import Index from "./pages/Index";
 import Publications from "./pages/Publications";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
-import Writing from "./pages/Writing";
-import Post from "./pages/Post";
 import CV from "./pages/CV";
 import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
@@ -28,8 +26,6 @@ const App = () => (
             <Route path="/publications" element={<Publications />} />
             <Route path="/projects" element={<Projects />} />
             <Route path="/projects/:slug" element={<ProjectDetail />} />
-            <Route path="/writing" element={<Writing />} />
-            <Route path="/writing/:slug" element={<Post />} />
             <Route path="/cv" element={<CV />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="*" element={<NotFound />} />

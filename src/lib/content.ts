@@ -35,17 +35,6 @@ export interface Project {
   papers?: { label: string; url: string }[];
   body: string;
 }
-
-export interface Post {
-  slug: string;
-  title: string;
-  date: string;
-  tags: string[];
-  excerpt: string;
-  body: string;
-  readingTime: number;
-}
-
 export interface About {
   name: string;
   role: string;
@@ -89,12 +78,6 @@ const pubFiles = import.meta.glob("/src/content/publications/*.md", {
 }) as Record<string, string>;
 
 const projFiles = import.meta.glob("/src/content/projects/*.md", {
-  query: "?raw",
-  import: "default",
-  eager: true,
-}) as Record<string, string>;
-
-const writingFiles = import.meta.glob("/src/content/writing/*.md", {
   query: "?raw",
   import: "default",
   eager: true,
@@ -149,26 +132,6 @@ export const getProjects = (): Project[] =>
 
 export const getProject = (slug: string) =>
   getProjects().find((p) => p.slug === slug);
-
-export const getPosts = (): Post[] =>
-  Object.entries(writingFiles)
-    .map(([path, raw]) => {
-      const { data, content } = parse(raw);
-      const words = content.split(/\s+/).length;
-      return {
-        slug: slugFromPath(path),
-        title: data.title,
-        date: data.date,
-        tags: data.tags || [],
-        excerpt: data.excerpt || "",
-        body: content,
-        readingTime: Math.max(1, Math.round(words / 220)),
-      } as Post;
-    })
-    .sort((a, b) => (a.date < b.date ? 1 : -1));
-
-export const getPost = (slug: string) =>
-  getPosts().find((p) => p.slug === slug);
 
 export const getAbout = (): About => {
   const raw = Object.values(aboutRaw)[0];
