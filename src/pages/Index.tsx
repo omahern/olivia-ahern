@@ -3,6 +3,7 @@ import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, S
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getPublications, getProjects, getCV } from "@/lib/content";
+import portrait from "@/assets/portrait.jpg";
 
 const linkIcon = (key: string) => {
   switch (key) {
@@ -49,35 +50,42 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about">
         <div className="container py-24 md:py-36">
-          <div className="max-w-4xl">
-            <span className="sticker bg-card mb-8 shadow-elegant-sm font-sans text-center">
-              <Sparkles className="size-4 text-primary mr-2" />
-              {about.role} | {about.affiliation}
-            </span>
-            <h1 className="text-6xl md:text-8xl font-display font-bold leading-[0.95] mb-8">
-              Hi, I'm <br className="md:hidden" />
-              <span className="text-primary">{about.name.replace(/^Dr\.\s*/, "")}</span>
-              <span className="text-primary">.</span>
-            </h1>
-            <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
-              {about.tagline}
-            </p>
-            <div className="flex flex-wrap gap-2 mb-10">
-              {about.interests.map((i, idx) => (
-                <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
-              <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
-                <a href={`mailto:${about.email}`}>
-                  <Mail /> Say hello
-                </a>
-              </Button>
-              {Object.entries(about.links).map(([k, v]) => (
-                <Button key={k} variant="outline" size="icon" asChild aria-label={k} className="rounded-full size-12 border-2 squish">
-                  <a href={v} target="_blank" rel="noopener noreferrer">{linkIcon(k)}</a>
+          <div className="grid md:grid-cols-[1fr_auto] gap-12 md:gap-16 items-center max-w-5xl">
+            <div>
+              <span className="sticker bg-card mb-8 shadow-elegant-sm font-sans text-center">
+                <Sparkles className="size-4 text-primary mr-2" />
+                {about.role} | {about.affiliation}
+              </span>
+              <h1 className="text-6xl md:text-8xl font-display font-bold leading-[0.95] mb-8">
+                Hi, I'm <br className="md:hidden" />
+                <span className="text-primary">{about.name.replace(/^Dr\.\s*/, "")}</span>
+                <span className="text-primary">.</span>
+              </h1>
+              <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
+                {about.tagline}
+              </p>
+              <div className="flex flex-wrap gap-2 mb-10">
+                {about.interests.map((i, idx) => (
+                  <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
+                ))}
+              </div>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button asChild size="lg" className="rounded-full font-semibold shadow-elegant-md squish">
+                  <a href={`mailto:${about.email}`}>
+                    <Mail /> Say hello
+                  </a>
                 </Button>
-              ))}
+                {Object.entries(about.links).map(([k, v]) => (
+                  <Button key={k} variant="outline" size="icon" asChild aria-label={k} className="rounded-full size-12 border-2 squish">
+                    <a href={v} target="_blank" rel="noopener noreferrer">{linkIcon(k)}</a>
+                  </Button>
+                ))}
+              </div>
+            </div>
+            <div className="order-first md:order-last">
+              <div className="relative w-56 md:w-72 aspect-square rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md">
+                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-full object-cover" />
+              </div>
             </div>
           </div>
         </div>
