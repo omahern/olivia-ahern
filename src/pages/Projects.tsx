@@ -9,7 +9,7 @@ const Projects = () => {
   return (
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mb-10">
-        <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Projects</h1>
+        <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Research</h1>
         
       </div>
 

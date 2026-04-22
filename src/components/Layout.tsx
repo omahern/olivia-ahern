@@ -7,14 +7,14 @@ import { cn } from "@/lib/utils";
 const sectionAnchors = [
   { id: "about", label: "About" },
   { id: "publications", label: "Publications" },
-  { id: "projects", label: "Projects" },
+  { id: "projects", label: "Research" },
   { id: "cv", label: "CV" },
   { id: "contact", label: "Contact" },
 ];
 
 const pageLinks = [
   { to: "/publications", label: "Publications" },
-  { to: "/projects", label: "Projects" },
+  { to: "/projects", label: "Research" },
   { to: "/writing", label: "Writing" },
   { to: "/cv", label: "CV" },
   { to: "/contact", label: "Contact" },
