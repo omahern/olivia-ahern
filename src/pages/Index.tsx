@@ -140,7 +140,7 @@ const Index = () => {
         <div className="container py-24 md:py-32">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
             <div>
-              <SectionLabel color="primary">Building</SectionLabel>
+              
               <h2 className="text-5xl md:text-6xl font-display font-bold">Research</h2>
             </div>
             <Link to="/projects" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
