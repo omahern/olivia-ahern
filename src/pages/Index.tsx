@@ -55,11 +55,11 @@ const Index = () => {
                 <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
               </div>
             </div>
-            <div className="flex flex-col items-center gap-2 mb-8">
-              <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+            <div className="flex flex-col items-stretch gap-2 mb-8 max-w-2xl mx-auto">
+              <span className="sticker bg-card shadow-elegant-sm font-sans justify-center text-center">
                 {about.role} | {about.affiliation}
               </span>
-              <span className="sticker bg-card shadow-elegant-sm font-sans text-center">
+              <span className="sticker bg-card shadow-elegant-sm font-sans justify-center text-center">
                 Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
               </span>
             </div>
