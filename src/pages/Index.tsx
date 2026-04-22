@@ -48,7 +48,7 @@ const Index = () => {
     <>
       {/* HERO / ABOUT */}
       <section id="about">
-        <div className="container py-24 md:py-36">
+        <div className="container py-12 md:py-16">
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-center mb-10">
               <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden bg-muted">
@@ -87,7 +87,7 @@ const Index = () => {
         </div>
 
         {/* About body */}
-        <div className="container pb-24 md:pb-32">
+        <div className="container pb-12 md:pb-16">
           <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 shadow-elegant-sm border-2 border-foreground/5">
             
             <Markdown>{about.body}</Markdown>
@@ -97,7 +97,7 @@ const Index = () => {
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
-        <div className="container py-24 md:py-32">
+        <div className="container py-12 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12">
             <div>
               
@@ -145,7 +145,7 @@ const Index = () => {
       </section>
 
       {/* PUBLICATIONS */}
-      <section id="publications" className="container py-24 md:py-32 scroll-mt-20">
+      <section id="publications" className="container py-12 md:py-16 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
           <div>
             
@@ -184,7 +184,7 @@ const Index = () => {
 
       {/* CV */}
       <section id="cv" className="scroll-mt-20">
-        <div className="container py-24 md:py-32">
+        <div className="container py-12 md:py-16">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-4xl">
             <div>
               
@@ -233,7 +233,7 @@ const Index = () => {
       </section>
 
       {/* CONTACT */}
-      <section id="contact" className="container py-24 md:py-32 scroll-mt-20">
+      <section id="contact" className="container py-12 md:py-16 scroll-mt-20">
         <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 shadow-elegant-sm border-2 border-foreground/5">
           <SectionLabel color="primary">Get in touch</SectionLabel>
           <h2 className="text-5xl md:text-7xl font-display font-bold mb-6 leading-[0.95]">
