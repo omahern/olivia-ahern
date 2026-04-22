@@ -88,7 +88,7 @@ const Index = () => {
 
         {/* About body */}
         <div className="container pb-12 md:pb-16">
-          <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 shadow-elegant-sm border-2 border-foreground/5">
+          <div className="max-w-3xl bg-card rounded-3xl p-8 md:p-12 border-2 border-foreground/5">
             
             <Markdown>{about.body}</Markdown>
           </div>
@@ -110,7 +110,7 @@ const Index = () => {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
               <div key={p.slug} className="group block">
-                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md transition-all duration-300 h-full flex flex-col">
+                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 transition-all duration-300 h-full flex flex-col">
                   <div className="bg-muted">
                     <img
                       src={p.cover || "/placeholder.svg"}
@@ -159,7 +159,7 @@ const Index = () => {
           {publications.map((p, i) => (
             <article
               key={p.slug}
-              className="bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md hover:-translate-y-0.5 transition-all"
+              className="bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 hover:-translate-y-0.5 transition-all"
             >
               <div className="flex flex-wrap items-center gap-3 mb-2">
                 <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
@@ -209,7 +209,7 @@ const Index = () => {
               { title: "Honors and Awards", items: cv.awards, color: "primary" },
               { title: "Recent talks", items: cv.talks, color: "accent" },
             ].map((sec) => (
-              <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5 shadow-elegant-sm">
+              <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5">
                 <div className="flex items-center gap-2 mb-5">
                   <span className={`size-2.5 rounded-full ${DOT_COLORS[sec.color] ?? "bg-primary"}`} />
                   <h3 className="font-display text-xl font-bold">{sec.title}</h3>
@@ -234,13 +234,13 @@ const Index = () => {
 
       {/* CONTACT */}
       <section id="contact" className="container py-12 md:py-16 scroll-mt-20">
-        <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 shadow-elegant-sm border-2 border-foreground/5">
+        <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 border-2 border-foreground/5">
           <SectionLabel color="primary">Get in touch</SectionLabel>
           <p className="text-xl md:text-2xl mb-10 text-muted-foreground font-display max-w-2xl">
             Always open to collaborations, questions, and a good chat about ideas.
           </p>
           <div className="flex flex-wrap gap-3 items-center">
-            <Button asChild size="lg" className="rounded-full font-bold squish shadow-elegant-md">
+            <Button asChild size="lg" className="rounded-full font-bold squish">
               <a href={`mailto:${about.email}`}>
                 <Mail /> {about.email}
               </a>
