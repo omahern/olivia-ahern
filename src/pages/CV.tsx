@@ -2,6 +2,16 @@ import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { getCV, type CVEntry } from "@/lib/content";
 
+const renderAuthors = (authors: string, presenter?: string) => {
+  if (!presenter) return authors;
+  const parts = authors.split(/(,\s*)/);
+  return parts.map((part, idx) =>
+    part.trim() === presenter
+      ? <strong key={idx} className="font-semibold text-foreground">{part}</strong>
+      : <span key={idx}>{part}</span>
+  );
+};
+
 const Section = ({ title, items }: { title: string; items: CVEntry[] }) => {
   if (!items || items.length === 0) return null;
   return (
@@ -14,7 +24,7 @@ const Section = ({ title, items }: { title: string; items: CVEntry[] }) => {
             <div className="text-sm">
               <p className="font-medium">{item.degree || item.title}</p>
               {item.authors && (
-                <p className="text-muted-foreground">{item.authors}</p>
+                <p className="text-muted-foreground">{renderAuthors(item.authors, item.presenter)}</p>
               )}
               {(item.institution || item.venue) && (
                 <p className="text-muted-foreground">{item.institution || item.venue}</p>
