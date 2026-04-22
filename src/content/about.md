@@ -6,7 +6,7 @@ tagline: "Studying the intersection of machine learning, cognition, and language
 email: "you@example.edu"
 location: "Cambridge, MA"
 interests:
-  - "Representation learning"
+  - "Microbial Ecology"
   - "Computational linguistics"
   - "Cognitive science"
   - "AI alignment"
