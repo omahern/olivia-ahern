@@ -7,7 +7,7 @@ email: "you@example.edu"
 location: "Cambridge, MA"
 interests:
   - "Microbial Ecology"
-  - "Computational linguistics"
+  - "Biological Oceanography"
   - "Cognitive science"
   - "AI alignment"
 links:
