@@ -2,7 +2,7 @@
 name: "Dr. Olivia Ahern"
 role: "Postdoctoral Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
-tagline: "Understanding organism interactions in the ocean"
+tagline: "Understanding marine microbial interactions"
 email: "you@example.edu"
 location: "Cambridge, MA"
 interests:
