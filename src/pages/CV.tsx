@@ -35,7 +35,6 @@ const CV = () => {
       <div className="flex flex-wrap items-start justify-between gap-4 mb-10">
         <div>
           <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Curriculum Vitae</h1>
-          <p className="text-muted-foreground">A condensed academic CV. The full PDF is always up to date.</p>
         </div>
         {cv.pdfUrl && (
           <Button asChild>
