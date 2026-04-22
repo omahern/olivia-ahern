@@ -56,11 +56,6 @@ const Index = () => {
                 <Sparkles className="size-4 text-primary mr-2" />
                 {about.role} | {about.affiliation}
               </span>
-              <h1 className="text-6xl md:text-8xl font-display font-bold leading-[0.95] mb-8">
-                Hi, I'm <br className="md:hidden" />
-                <span className="text-primary">{about.name.replace(/^Dr\.\s*/, "")}</span>
-                <span className="text-primary">.</span>
-              </h1>
               <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl">
                 {about.tagline}
               </p>
