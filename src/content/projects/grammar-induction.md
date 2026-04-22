@@ -5,8 +5,7 @@ cover: "/bioreactors.jpg"
 tags: []
 status: "Completed"
 collaborators: ["C. Mentor"]
-links:
-  github: "https://github.com/example/grammar"
+links: {}
 papers:
   - label: "Modeling Paper"
     url: "https://royalsocietypublishing.org/rsfs/article/15/6/20250023/366159/Deriving-microbial-food-web-structure-by"

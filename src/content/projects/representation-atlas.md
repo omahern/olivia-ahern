@@ -5,9 +5,7 @@ cover: "/trotula.png"
 tags: []
 status: "Active"
 collaborators: ["A. Collaborator", "B. Researcher"]
-links:
-  website: "https://example.com/atlas"
-  github: "https://github.com/example/atlas"
+links: {}
 papers:
   - label: "Journal article on diatom phycosphere and host genetics"
     url: "https://www.pnas.org/doi/10.1073/pnas.2105207118"
