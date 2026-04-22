@@ -110,10 +110,6 @@ talks:
     presenter: "Ahern"
     venue: "Oral, Ocean Sciences Meeting"
     year: "2016"
-teaching:
-  - title: "Outreach Scientist"
-    venue: "Office of Marine Programs, University of Rhode Island"
-    year: "2015 – 2016"
 service:
   - title: "Member, CBIOMES (Simons Collaboration on Computational Biogeochemical Modeling of Marine Ecosystems)"
     venue: "Simons Foundation"
