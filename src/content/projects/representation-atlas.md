@@ -1,5 +1,5 @@
 ---
-title: "Representation Atlas"
+title: "Diatom-bacteria interactions"
 summary: "An interactive atlas of learned representations across model families."
 cover: "/trotula.png"
 tags: ["interpretability", "visualization"]
