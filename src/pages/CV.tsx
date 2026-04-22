@@ -43,7 +43,7 @@ const CV = () => {
 
       <Section title="Education" items={cv.education} />
       <Section title="Positions" items={cv.positions} />
-      <Section title="Awards" items={cv.awards} />
+      <Section title="Honors and Awards" items={cv.awards} />
       <Section title="Talks" items={cv.talks} />
       <Section title="Teaching" items={cv.teaching} />
       <Section title="Service" items={cv.service} />

@@ -208,7 +208,7 @@ const Index = () => {
             {[
               { title: "Education", items: cv.education, color: "primary" },
               { title: "Positions", items: cv.positions, color: "accent" },
-              { title: "Awards", items: cv.awards, color: "primary" },
+              { title: "Honors and Awards", items: cv.awards, color: "primary" },
               { title: "Recent talks", items: cv.talks, color: "accent" },
             ].map((sec) => (
               <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5 shadow-elegant-sm">
