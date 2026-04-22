@@ -51,7 +51,7 @@ const Index = () => {
         <div className="container py-24 md:py-36">
           <div className="max-w-5xl mx-auto">
             <div className="flex justify-center mb-10">
-              <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-md bg-muted">
+              <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden bg-muted">
                 <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
               </div>
             </div>
