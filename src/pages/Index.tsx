@@ -50,7 +50,7 @@ const Index = () => {
       <section id="about">
         <div className="container py-24 md:py-36">
           <div className="max-w-4xl">
-            <span className="sticker bg-card mb-8 shadow-elegant-sm">
+            <span className="sticker bg-card mb-8 shadow-elegant-sm font-sans text-center">
               <Sparkles className="size-4 text-primary mr-2" />
               {about.role} · {about.affiliation}
             </span>
