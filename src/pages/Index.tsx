@@ -148,26 +148,19 @@ const Index = () => {
             </Link>
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
-            {projects.map((p, i) => (
+            {projects.map((p) => (
               <Link key={p.slug} to={`/projects/${p.slug}`} className="group block">
                 <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm group-hover:shadow-elegant-md group-hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
-                  {p.cover && (
-                    <div className="aspect-[16/10] bg-muted relative">
-                      <img src={p.cover} alt="" className="w-full h-full object-cover" />
-                      <span className="absolute top-4 right-4 sticker text-xs bg-card text-foreground">{p.status}</span>
-                    </div>
-                  )}
+                  <div className="aspect-[16/10] bg-muted">
+                    <img
+                      src={p.cover || "/placeholder.svg"}
+                      alt={p.title}
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
                   <div className="p-7 flex flex-col flex-1">
-                    {!p.cover && (
-                      <span className="sticker text-xs bg-muted text-foreground self-start mb-3">{p.status}</span>
-                    )}
                     <h3 className="font-display text-2xl font-bold mb-3 group-hover:text-primary transition-colors leading-tight">{p.title}</h3>
-                    <p className="text-muted-foreground mb-5 flex-1">{p.summary}</p>
-                    <div className="flex flex-wrap gap-1.5">
-                      {p.tags.map((t, idx) => (
-                        <span key={t} className={`text-xs px-2.5 py-1 rounded-full border ${tagColor(idx + i)}`}>{t}</span>
-                      ))}
-                    </div>
+                    <p className="text-muted-foreground">{p.summary}</p>
                   </div>
                 </div>
               </Link>
