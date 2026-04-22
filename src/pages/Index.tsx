@@ -167,7 +167,7 @@ const Index = () => {
                 <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
                 <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
               </div>
-              <h3 className="font-display text-2xl md:text-3xl font-bold leading-tight mb-3">{p.title}</h3>
+              <h3 className="font-display text-lg md:text-xl font-bold leading-tight mb-3">{p.title}</h3>
               <p className="text-sm text-muted-foreground mb-2">
                 {p.authors.map((a, idx) => {
                   const me = a.includes(about.name.split(" ").pop()!);
