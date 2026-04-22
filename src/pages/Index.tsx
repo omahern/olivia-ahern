@@ -145,7 +145,7 @@ const Index = () => {
       </section>
 
       {/* PUBLICATIONS */}
-      <section id="publications" className="container py-24 md:py-32 scroll-mt-20">
+      <section id="publications" className="container py-12 md:py-16 scroll-mt-20">
         <div className="flex flex-wrap items-end justify-between gap-4 mb-12 max-w-5xl">
           <div>
             
