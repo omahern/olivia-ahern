@@ -25,6 +25,6 @@ I am a biological oceanographer studying the microscale interactions that shape 
 - how those interactions structure microbial food webs, and
 - how they ultimately influence carbon and nutrient cycling in the ocean.
 
-As a postdoctoral scientist at the Ecosystems Center of the Marine Biological Laboratory — working with [Joseph Vallino](http://eco37.mbl.edu/) and [Julie Huber](https://www2.whoi.edu/staff/jhuber/lab-group/) — and a Guest Investigator in Marine Chemistry & Geochemistry at the Woods Hole Oceanographic Institution, I combine RNA stable isotope probing, metagenomics, and thermodynamic-based modeling to untangle predator–prey connectivity and substrate preferences in marine microbial communities.
+As a postdoctoral scientist working with both [Joseph Vallino](http://eco37.mbl.edu/) at the MBL and [Julie Huber](https://www2.whoi.edu/staff/jhuber/lab-group/) at WHOI, I combine RNA stable isotope probing, metagenomics, and thermodynamic-based modeling to untangle predator–prey connectivity, consumer-resource dynamics, and substrate preferences in marine microbial communities.
 
 During my PhD at the University of Rhode Island's Graduate School of Oceanography, I worked with [Tatiana Rynearson](https://web.uri.edu/rynearson-lab/) on the structure and function of a diatom's microbiome and how the microbiome was impacted by host genotype.
