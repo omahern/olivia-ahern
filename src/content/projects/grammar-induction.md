@@ -1,5 +1,5 @@
 ---
-title: "Unsupervised Grammar Induction"
+title: "Trophic Cascades"
 summary: "Learning syntactic structure from raw text without labeled trees."
 cover: ""
 tags: ["syntax", "unsupervised"]
