@@ -1,5 +1,5 @@
 ---
-name: "Dr. Your Name"
+name: "Dr. Olivia Ahern"
 role: "Postdoctoral Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
 tagline: "Studying the intersection of machine learning, cognition, and language."
