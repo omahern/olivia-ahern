@@ -56,10 +56,10 @@ const Index = () => {
               </div>
             </div>
             <div className="flex flex-col items-stretch gap-2 mb-8 max-w-2xl mx-auto">
-              <span className="sticker bg-card shadow-elegant-sm font-sans justify-center text-center">
+              <span className="sticker bg-card font-sans justify-center text-center">
                 {about.role} | {about.affiliation}
               </span>
-              <span className="sticker bg-card shadow-elegant-sm font-sans justify-center text-center">
+              <span className="sticker bg-card font-sans justify-center text-center">
                 Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
               </span>
             </div>
