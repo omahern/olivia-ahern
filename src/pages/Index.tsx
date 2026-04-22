@@ -149,8 +149,8 @@ const Index = () => {
           </div>
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
-              <Link key={p.slug} to={`/projects/${p.slug}`} className="group block">
-                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm group-hover:shadow-elegant-md group-hover:-translate-y-1 transition-all duration-300 h-full flex flex-col">
+              <div key={p.slug} className="group block">
+                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 shadow-elegant-sm hover:shadow-elegant-md transition-all duration-300 h-full flex flex-col">
                   <div className="bg-muted">
                     <img
                       src={p.cover || "/placeholder.svg"}
@@ -159,7 +159,7 @@ const Index = () => {
                     />
                   </div>
                   <div className="p-7 flex flex-col flex-1">
-                    <h3 className="font-display text-2xl font-bold mb-3 group-hover:text-primary transition-colors leading-tight">{p.title}</h3>
+                    <h3 className="font-display text-2xl font-bold mb-3 leading-tight">{p.title}</h3>
                     <p className="text-muted-foreground mb-4">{p.summary}</p>
                     {p.papers && p.papers.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-auto">
@@ -169,7 +169,6 @@ const Index = () => {
                             href={paper.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            onClick={(e) => e.stopPropagation()}
                             className="sticker text-xs bg-accent/15 text-accent-foreground hover:bg-accent/25 transition-colors"
                           >
                             {paper.label}
@@ -179,7 +178,7 @@ const Index = () => {
                     )}
                   </div>
                 </div>
-              </Link>
+              </div>
             ))}
           </div>
         </div>
