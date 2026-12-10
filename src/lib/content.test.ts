@@ -20,3 +20,10 @@ describe("publication versions", () => {
     }
   });
 });
+import { publicUrl } from "./content";
+describe("publicUrl", () => {
+  it("prefixes root-relative public files with the base URL", () => {
+    expect(publicUrl("/trotula.png")).toBe(`${import.meta.env.BASE_URL}trotula.png`);
+    expect(publicUrl("https://x.org/a.png")).toBe("https://x.org/a.png");
+  });
+});

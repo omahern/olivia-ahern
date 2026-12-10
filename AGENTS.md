@@ -7,3 +7,4 @@
 
 - Keep Inter and shared heading/text classes; global paragraphs and list items use text-base/leading-relaxed, with a text-lg tagline exception and text-sm items in the compact Interests/Education row to preserve its requested hierarchy. Constrain prose to 70ch and keep shared links/buttons small to ensure consistent presentation.
 - Render research media through `ResearchMedia` on all research views, so the Trophic Cascades movie stays consistent; use `ResourceLinks` for Code/Data, hiding placeholder destinations until real URLs are supplied.
+- Load files from `public/` through `publicUrl()` in `src/lib/content.ts` (BASE_URL prefix), so the GitHub Pages `/olivia-ahern/` build finds them; Vite `base` is set only in production so the Lovable preview keeps serving at `/`.

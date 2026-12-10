@@ -1,5 +1,9 @@
 import { parseFrontmatter } from "./frontmatter";
 
+/** Prefix root-relative public/ files with the deploy base (e.g. /olivia-ahern/). */
+export const publicUrl = (path?: string) =>
+  path && path.startsWith("/") && !path.startsWith("//") ? `${import.meta.env.BASE_URL}${path.slice(1)}` : path;
+
 export interface Publication {
   slug: string;
   title: string;
@@ -130,7 +134,7 @@ export const getProjects = (): Project[] =>
       slug: slugFromPath(path),
       title: data.title,
       summary: data.summary,
-      cover: data.cover,
+      cover: publicUrl(data.cover),
       video: data.video,
       order: data.order,
       tags: data.tags || [],
