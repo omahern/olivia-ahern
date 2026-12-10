@@ -1,6 +1,6 @@
 ---
 name: "Dr. Olivia M. Ahern"
-publicationName: "Publishes as Olivia M. Ahern · also Olivia Ahern Schmidt"
+publicationName: "Publishes as Olivia M. Ahern · Married name: Olivia Ahern Schmidt"
 role: "Postdoctoral Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
 tagline: "Linking marine microbes to the rates that drive ocean carbon cycling."
