@@ -30,8 +30,8 @@ const Index = () => {
       <section id="about">
         <div className="container py-6 md:py-8">
           <div className="max-w-5xl">
-            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center justify-items-center md:justify-items-start gap-5 md:gap-10">
-              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl mx-auto" />
+            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center gap-5 md:gap-10">
+              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
               <div>
                 <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
                 <p className="text-base leading-relaxed text-slate-600 mb-3">{about.publicationName}</p>
@@ -75,9 +75,9 @@ const Index = () => {
         <h2 id="questions-title" className="section-heading mb-4">Research questions</h2>
         <ol className="grid md:grid-cols-3 gap-6" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
-            <li key={question} className="flex flex-col items-center gap-2 border-t border-border pt-4">
-              <span className="site-name text-primary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
-              <p>{question}</p>
+            <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
+              <span className="text-base font-semibold text-primary shrink-0 w-8" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <p className="text-lg leading-relaxed flex-1">{question}</p>
             </li>
           ))}
         </ol>

@@ -4,3 +4,4 @@
 - [x] Verify section order and compact list styling on desktop and mobile.
 - [x] Add four research projects with media and links
 - [x] Center all page content
+- [x] Revert site-wide centering; enlarge Research question text and shrink its numerals
