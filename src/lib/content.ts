@@ -1,9 +1,4 @@
-import matter from "gray-matter";
-// Polyfill Buffer for gray-matter in the browser
-import { Buffer } from "buffer";
-if (typeof window !== "undefined" && !(window as any).Buffer) {
-  (window as any).Buffer = Buffer;
-}
+import { parseFrontmatter } from "./frontmatter";
 
 export interface Publication {
   slug: string;
@@ -68,7 +63,7 @@ export interface CV {
   service: CVEntry[];
 }
 
-const parse = (raw: string) => matter(raw);
+const parse = parseFrontmatter;
 
 const slugFromPath = (path: string) =>
   path.split("/").pop()!.replace(/\.md$/, "");
