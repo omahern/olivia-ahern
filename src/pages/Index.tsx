@@ -2,8 +2,7 @@ import { Link } from "react-router-dom";
 import { Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
-import { getAbout, getPublications, getProjects } from "@/lib/content";
-import { PublicationLinks } from "@/components/PublicationLinks";
+import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import portrait from "@/assets/portrait.jpg";
 
@@ -21,7 +20,6 @@ const linkIcon = (key: string) => {
 
 const Index = () => {
   const about = getAbout();
-  const publications = getPublications().slice(0, 4);
   const projects = getProjects().slice(0, 3);
 
   return (
@@ -114,45 +112,16 @@ const Index = () => {
         </div>
       </section>
 
-      {/* PUBLICATIONS */}
-      <section id="publications" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-5xl">
-          <div>
-            
-            <h2 className="section-heading">Publications</h2>
-          </div>
-          <Link to="/publications" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
-            See all <ArrowRight className="size-4" />
-          </Link>
-        </div>
-        <div className="space-y-3 max-w-5xl">
-          {publications.map((p) => {
-            return (
-              <article
-                key={p.slug}
-                className="block bg-card rounded-2xl p-4 md:p-5 border border-border hover:-translate-y-0.5 hover:border-accent/40 transition-all"
-              >
-                <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="sticker ">{p.type}</span>
-                  <span className="small-text text-muted-foreground">{p.year}</span>
-                </div>
-                <h3 className="publication-title mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
-                <p className="text-muted-foreground mb-1">
-                  {p.authors.map((a, idx) => {
-                    const me = a.includes(about.name.split(" ").pop()!);
-                    return (
-                      <span key={idx} className={me ? "text-foreground" : ""}>
-                        {a}{idx < p.authors.length - 1 ? ", " : ""}
-                      </span>
-                    );
-                  })}
-                </p>
-                <p className="small-text text-muted-foreground">{p.venue}</p>
-              <PublicationLinks publication={p} />
-              </article>
-            );
-          })}
-        </div>
+      {/* GOOGLE SCHOLAR */}
+      <section id="scholar" className="container py-6 md:py-8 scroll-mt-20">
+        <a
+          href={about.links.scholar}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="small-text text-primary inline-flex items-center gap-2 underline underline-offset-4"
+        >
+          <GraduationCap className="size-4" />View publications on Google Scholar
+        </a>
       </section>
 
       {/* CV */}
