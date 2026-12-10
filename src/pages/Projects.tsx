@@ -3,26 +3,19 @@ import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/Markdown";
 import { getProjects } from "@/lib/content";
 
-const TAG_COLORS = [
-  "bg-primary/15 text-primary border-primary/30",
-  "bg-accent/15 text-accent border-accent/30",
-  "bg-muted text-foreground border-border",
-];
-const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
-
 const Projects = () => {
   const projects = getProjects();
 
   return (
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mb-10">
-        <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Research</h1>
+        <h1 className="text-2xl md:text-3xl font-display font-semibold mb-3">Research</h1>
         
       </div>
 
       <div className="space-y-10 max-w-4xl">
         {projects.map((p) => (
-          <Card key={p.slug} className="shadow-elegant-sm overflow-hidden">
+          <Card key={p.slug} className="shadow-none overflow-hidden">
             {p.cover && (
               <div className="bg-gradient-hero">
                 <img src={p.cover} alt={p.title} className="w-full h-auto object-contain" />
@@ -41,7 +34,7 @@ const Projects = () => {
               {p.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {p.tags.map((t) => (
-                    <Badge key={t} variant="secondary" className="text-xs">{t}</Badge>
+                    <Badge key={t} variant="secondary" className="sticker text-xs">{t}</Badge>
                   ))}
                 </div>
               )}
@@ -59,7 +52,7 @@ const Projects = () => {
                         href={it.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className={`sticker text-xs hover:opacity-80 transition-opacity ${tagColor(i)}`}
+                        className="sticker text-xs hover:opacity-80 transition-opacity"
                       >
                         {it.label}
                       </a>

@@ -10,6 +10,8 @@ export interface Publication {
   tags: string[];
   links: {
     pdf?: string;
+    pdfLabel?: string;
+    preprint?: string;
     doi?: string;
     arxiv?: string;
     code?: string;

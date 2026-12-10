@@ -1,8 +1,9 @@
 import { useMemo, useState } from "react";
-import { Search, FileText, Link as LinkIcon, Code, Copy, Check, ChevronDown } from "lucide-react";
+import { Search, Link as LinkIcon, Code, Copy, Check, ChevronDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { getAbout, getPublications, type Publication } from "@/lib/content";
+import { PublicationLinks } from "@/components/PublicationLinks";
 import { toast } from "sonner";
 
 const TYPES = ["All", "Journal", "Conference", "Preprint", "Workshop"];
@@ -34,10 +35,9 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
       <p className="text-sm text-muted-foreground mb-3">
         <em>{pub.venue}</em> · {pub.year} · <span className="text-accent">{pub.type}</span>
       </p>
-      <div className="flex flex-wrap items-center gap-2">
-        {pub.links.pdf && <Button size="sm" variant="outline" asChild><a href={pub.links.pdf} target="_blank" rel="noopener noreferrer"><FileText />PDF</a></Button>}
+      <PublicationLinks publication={pub} />
+      <div className="flex flex-wrap items-center gap-2 mt-3">
         {pub.links.arxiv && <Button size="sm" variant="outline" asChild><a href={pub.links.arxiv} target="_blank" rel="noopener noreferrer"><LinkIcon />arXiv</a></Button>}
-        {pub.links.doi && <Button size="sm" variant="outline" asChild><a href={pub.links.doi} target="_blank" rel="noopener noreferrer"><LinkIcon />DOI</a></Button>}
         {pub.links.code && <Button size="sm" variant="outline" asChild><a href={pub.links.code} target="_blank" rel="noopener noreferrer"><Code />Code</a></Button>}
         {pub.links.bibtex && (
           <Button size="sm" variant="outline" onClick={copyBibtex}>
@@ -93,7 +93,7 @@ const Publications = () => {
 
   return (
     <div className="container py-12 md:py-16 max-w-4xl">
-      <h1 className="text-4xl md:text-5xl font-display font-semibold mb-3">Publications</h1>
+      <h1 className="text-2xl md:text-3xl font-display font-semibold mb-3">Publications</h1>
       <p className="text-muted-foreground mb-8">{all.length} entries</p>
 
       <div className="space-y-4 mb-8">
@@ -112,7 +112,7 @@ const Publications = () => {
               key={t}
               onClick={() => setType(t)}
               className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                type === t ? "bg-primary text-primary-foreground border-primary" : "bg-background border-border hover:bg-secondary"
+                type === t ? "bg-primary text-primary-foreground border-primary" : "bg-secondary text-primary border-border hover:border-primary"
               }`}
             >
               {t}
@@ -124,7 +124,7 @@ const Publications = () => {
             <button
               onClick={() => setTag(null)}
               className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                !tag ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border hover:bg-secondary"
+                !tag ? "bg-secondary text-primary border-primary" : "bg-secondary text-primary border-border hover:border-primary"
               }`}
             >
               All tags
@@ -134,7 +134,7 @@ const Publications = () => {
                 key={t}
                 onClick={() => setTag(t === tag ? null : t)}
                 className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
-                  tag === t ? "bg-accent text-accent-foreground border-accent" : "bg-background border-border hover:bg-secondary"
+                  tag === t ? "bg-secondary text-primary border-primary" : "bg-secondary text-primary border-border hover:border-primary"
                 }`}
               >
                 {t}

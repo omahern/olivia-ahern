@@ -2,6 +2,7 @@ import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 import { getAbout } from "@/lib/content";
+import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import { cn } from "@/lib/utils";
 
 const sectionAnchors = [
@@ -28,7 +29,7 @@ export const Layout = () => {
 
   return (
     <div className="min-h-screen flex flex-col bg-background">
-      <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b-2 border-foreground/5">
+      <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b border-border">
         <div className="container flex h-16 items-center justify-between gap-4">
           <Link
             to="/"
@@ -43,13 +44,17 @@ export const Layout = () => {
               ? sectionAnchors.map((item) => (
                   <a
                     key={item.id}
-                    href={`#${item.id}`}
+                    href={item.id === "cv" ? cvAsset.url : `#${item.id}`}
+                    target={item.id === "cv" ? "_blank" : undefined}
+                    rel={item.id === "cv" ? "noopener noreferrer" : undefined}
                     className="px-3 py-2 text-sm font-semibold rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary squish"
                   >
                     {item.label}
                   </a>
                 ))
-              : pageLinks.map((item) => (
+              : pageLinks.map((item) => item.to === "/cv" ? (
+                  <a key={item.to} href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="px-3 py-2 text-sm font-semibold text-primary">CV</a>
+                ) : (
                   <NavLink
                     key={item.to}
                     to={item.to}
@@ -70,12 +75,14 @@ export const Layout = () => {
           <div className="md:hidden" />
         </div>
 
-        <nav className="md:hidden border-t border-foreground/5 overflow-x-auto">
+        <nav className="md:hidden border-t border-border overflow-x-auto">
           <div className="container flex gap-1 py-2">
             {(onHome ? sectionAnchors.map(s => ({ to: `#${s.id}`, label: s.label })) : pageLinks.map(p => ({ to: p.to, label: p.label }))).map((item) => (
               <a
                 key={item.to}
-                href={item.to}
+                href={item.to === "#cv" || item.to === "/cv" ? cvAsset.url : item.to}
+                target={item.label === "CV" ? "_blank" : undefined}
+                rel={item.label === "CV" ? "noopener noreferrer" : undefined}
                 className="px-3 py-1.5 text-sm font-semibold rounded-full whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-secondary"
               >
                 {item.label}
@@ -89,7 +96,7 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t-2 border-foreground/5 mt-8 bg-secondary/40">
+      <footer className="border-t border-border mt-8 bg-secondary/40">
         <div className="container py-10 text-sm text-muted-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
           <p className="flex items-center gap-2">
             <span className="inline-block size-2 rounded-full bg-primary" />

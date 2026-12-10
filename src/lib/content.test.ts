@@ -1,0 +1,22 @@
+import { describe, expect, it } from "vitest";
+import { getPublications } from "./content";
+
+describe("publication versions", () => {
+  it("lists Interface Focus and its bioRxiv version as one entry", () => {
+    const papers = getPublications();
+    const versions = papers.filter((paper) => paper.title === "Deriving microbial food web structure by maximizing entropy production over variable timescales");
+    expect(versions).toHaveLength(1);
+    expect(versions[0].venue).toBe("Interface Focus");
+    expect(versions[0].links.preprint).toBe("https://www.biorxiv.org/content/10.1101/2025.04.30.651452v1");
+    expect(versions[0].links.pdfLabel).toBe("PDF (preprint)");
+  });
+
+  it("provides DOI and PDF links for every listed paper", () => {
+    const papers = getPublications();
+    expect(papers).toHaveLength(4);
+    for (const paper of papers) {
+      expect(paper.links.doi).toMatch(/^https:\/\//);
+      expect(paper.links.pdf).toMatch(/^https:\/\//);
+    }
+  });
+});

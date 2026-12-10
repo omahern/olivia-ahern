@@ -1,8 +1,8 @@
 ---
 name: "Dr. Olivia Ahern"
-role: "Postdoctoral Scientist"
+role: "Research Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
-tagline: "Exploring how marine microbes shape ocean ecosystems and biogeochemical cycles."
+tagline: "Linking marine microbes to the rates that drive ocean carbon cycling."
 email: "oahern@mbl.edu"
 location: "Woods Hole, MA"
 interests:
@@ -20,12 +20,8 @@ links:
   researchgate: "https://www.researchgate.net/profile/Olivia-Ahern"
 ---
 
-I am a biological oceanographer studying the microscale interactions that shape life in the sea. My research uses molecular tools and modeling to understand
+I'm a microbial ecologist studying how interactions among marine microbes decide the fate of carbon: whether it's respired in hours, held in biomass, or stored for millennia. I use DNA- and RNA-stable isotope probing (qSIP) to link who is in a community to what they're doing, meaning which substrates each taxon uses and how fast it grows.
 
-- How do organisms interact, and how specific are these interactions? 
-- What drives these interactions and how do they evolve? 
-- Can we link these processes to biogeochemical rates?
+As a Research Scientist at the MBL Ecosystems Center (with Joseph Vallino) and Guest Investigator at WHOI (with Julie Huber), I found that the most abundant bacteria in blooms are genomic generalists that act as specialists, the reverse of what bulk 'omics predicts. I also apply SIP to plastic biodegradation and coral reef exudates, and my results feed into thermodynamic ecosystem models.
 
-As a postdoctoral scientist working with both [Joseph Vallino](http://eco37.mbl.edu/) at the [MBL](https://www.mbl.edu/) and [Julie Huber](https://www2.whoi.edu/staff/jhuber/lab-group/) at [WHOI](https://www.whoi.edu/), I combine RNA stable isotope probing, metagenomics, and thermodynamic-based modeling to untangle predator–prey connectivity, consumer-resource dynamics, and substrate preferences in marine microbial communities.
-
-During my PhD at the [University of Rhode Island's Graduate School of Oceanography](https://web.uri.edu/gso/), I worked with [Tatiana Rynearson](https://web.uri.edu/rynearson-lab/) on the structure and function of a diatom's microbiome and how the microbiome is impacted by host genotype.
+During my PhD at URI's Graduate School of Oceanography with Tatiana Rynearson, I showed that a diatom's genotype shapes its microbiome.

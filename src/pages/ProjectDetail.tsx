@@ -25,10 +25,10 @@ const ProjectDetail = () => {
       </Link>
       {project.tags.length > 0 && (
         <div className="flex flex-wrap gap-1.5 mb-3">
-          {project.tags.map((t) => <Badge key={t} variant="outline">{t}</Badge>)}
+          {project.tags.map((t) => <Badge key={t} variant="outline" className="sticker">{t}</Badge>)}
         </div>
       )}
-      <h1 className="text-4xl md:text-5xl font-display font-semibold mb-4">{project.title}</h1>
+      <h1 className="text-2xl md:text-3xl font-display font-semibold mb-4">{project.title}</h1>
       <p className="text-xl text-muted-foreground mb-6 font-display">{project.summary}</p>
 
       {project.collaborators && project.collaborators.length > 0 && (
@@ -53,7 +53,7 @@ const ProjectDetail = () => {
         ))}
       </div>
 
-      {project.cover && <img src={project.cover} alt="" className="w-full rounded-lg shadow-elegant-md mb-8" />}
+      {project.cover && <img src={project.cover} alt="" className="w-full rounded-lg  mb-8" />}
 
       <Markdown>{project.body}</Markdown>
     </article>

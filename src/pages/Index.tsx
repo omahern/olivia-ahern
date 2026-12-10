@@ -1,8 +1,10 @@
 import { Link } from "react-router-dom";
-import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, Sparkles, MapPin } from "lucide-react";
+import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
-import { getAbout, getPublications, getProjects, getCV } from "@/lib/content";
+import { getAbout, getPublications, getProjects } from "@/lib/content";
+import { PublicationLinks } from "@/components/PublicationLinks";
+import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import portrait from "@/assets/portrait.jpg";
 
 const linkIcon = (key: string) => {
@@ -17,23 +19,7 @@ const linkIcon = (key: string) => {
   }
 };
 
-const TAG_COLORS = [
-  "bg-primary/15 text-primary border-primary/30",
-  "bg-accent/15 text-accent border-accent/30",
-  "bg-muted text-foreground border-border",
-];
-const tagColor = (i: number) => TAG_COLORS[i % TAG_COLORS.length];
-
-const DOT_COLORS: Record<string, string> = {
-  primary: "bg-primary",
-  accent: "bg-accent",
-  sun: "bg-sun",
-  grape: "bg-grape",
-  "sky-bright": "bg-sky-bright",
-  "lime-bright": "bg-lime-bright",
-};
-
-const SectionLabel = ({ children, color = "primary" }: { children: React.ReactNode; color?: string }) => (
+const SectionLabel = ({ children }: { children: React.ReactNode }) => (
   <div className="flex items-center gap-3 mb-6">
     <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{children}</p>
   </div>
@@ -43,7 +29,6 @@ const Index = () => {
   const about = getAbout();
   const publications = getPublications().slice(0, 4);
   const projects = getProjects().slice(0, 3);
-  const cv = getCV();
 
   return (
     <>
@@ -51,36 +36,27 @@ const Index = () => {
       <section id="about">
         <div className="container py-6 md:py-8">
           <div className="max-w-5xl mx-auto">
-            <div className="flex justify-center mb-10">
-              <div className="relative w-96 md:w-[32rem] lg:w-[40rem] rounded-3xl overflow-hidden bg-muted">
-                <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full h-auto object-contain" />
+            <div className="grid grid-cols-[7rem_1fr] md:grid-cols-[16rem_1fr] items-center gap-5 md:gap-10">
+              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full rounded-2xl object-cover" />
+              <div>
+                <h1 className="text-2xl md:text-4xl font-bold mb-3">{about.name}</h1>
+                <div className="text-sm text-muted-foreground space-y-1 mb-4">
+                  <p>{about.role} | {about.affiliation}</p>
+                  <p>Guest Investigator | Marine Chemistry &amp; Geochemistry | Woods Hole Oceanographic Institution</p>
+                </div>
+                <p className="text-lg md:text-2xl leading-snug font-medium text-foreground">{about.tagline}</p>
               </div>
             </div>
-            <div className="flex flex-col items-stretch gap-2 mb-8 max-w-2xl mx-auto">
-              <span className="sticker bg-card font-sans justify-center text-center">
-                {about.role} | {about.affiliation}
-              </span>
-              <span className="sticker bg-card font-sans justify-center text-center">
-                Guest Investigator | Marine Chemistry & Geochemistry | Woods Hole Oceanographic Institution
-              </span>
+            <div className="flex flex-wrap gap-2 mt-6 mb-5">
+              {about.interests.map((interest) => <span key={interest} className="sticker">{interest}</span>)}
             </div>
-            <p className="text-2xl md:text-3xl text-muted-foreground leading-relaxed mb-10 font-display max-w-3xl mx-auto text-center">
-              {about.tagline}
-            </p>
-            <div className="flex flex-wrap justify-center gap-2 mb-10">
-              {about.interests.map((i, idx) => (
-                <span key={i} className={`sticker ${tagColor(idx)}`}>{i}</span>
-              ))}
-            </div>
-            <div className="flex flex-wrap items-center justify-center gap-3">
-              <Button asChild size="lg" className="rounded-full font-semibold squish">
-                <a href={`mailto:${about.email}`}>
-                  <Mail /> Say hello
-                </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <Button asChild className="rounded-full font-semibold">
+                <a href={`mailto:${about.email}`}><Mail />{about.email}</a>
               </Button>
-              {Object.entries(about.links).map(([k, v]) => (
-                <Button key={k} variant="outline" size="icon" asChild aria-label={k} className="rounded-full size-12 border-2 squish">
-                  <a href={v} target="_blank" rel="noopener noreferrer">{linkIcon(k)}</a>
+              {Object.entries(about.links).map(([key, url]) => (
+                <Button key={key} variant="outline" size="icon" asChild aria-label={key} className="rounded-full text-primary">
+                  <a href={url} target="_blank" rel="noopener noreferrer">{linkIcon(key)}</a>
                 </Button>
               ))}
             </div>
@@ -89,7 +65,7 @@ const Index = () => {
 
         {/* About body */}
         <div className="container pb-4">
-          <div className="max-w-3xl mx-auto bg-card rounded-3xl p-4 md:p-6 border-2 border-foreground/5 text-sm [&_p]:my-2 [&_ul]:my-2 [&_li]:my-0">
+          <div className="max-w-5xl mx-auto bg-card rounded-3xl p-4 md:p-6 border border-border text-sm [&_p]:my-2 [&_ul]:my-2 [&_li]:my-0">
             
             <Markdown>{about.body}</Markdown>
           </div>
@@ -102,7 +78,7 @@ const Index = () => {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               
-              <h2 className="text-5xl md:text-6xl font-display font-bold">Research</h2>
+              <h2 className="text-2xl md:text-3xl font-display font-bold">Research</h2>
             </div>
             <Link to="/projects" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
@@ -111,7 +87,7 @@ const Index = () => {
           <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
             {projects.map((p) => (
               <div key={p.slug} className="group block">
-                <div className="bg-card rounded-3xl overflow-hidden border-2 border-foreground/5 transition-all duration-300 h-full flex flex-col">
+                <div className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 h-full flex flex-col">
                   <div className="bg-muted">
                     <img
                       src={p.cover || "/placeholder.svg"}
@@ -124,13 +100,13 @@ const Index = () => {
                     <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
                     {p.papers && p.papers.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-auto">
-                        {p.papers.map((paper, pi) => (
+                        {p.papers.map((paper) => (
                           <a
                             key={paper.url}
                             href={paper.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className={`sticker text-xs hover:opacity-80 transition-opacity ${tagColor(pi)}`}
+                            className="sticker text-xs hover:opacity-80 transition-opacity"
                           >
                             {paper.label}
                           </a>
@@ -150,30 +126,24 @@ const Index = () => {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-5xl">
           <div>
             
-            <h2 className="text-5xl md:text-6xl font-display font-bold">Publications</h2>
+            <h2 className="text-2xl md:text-3xl font-display font-bold">Publications</h2>
           </div>
           <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
             See all <ArrowRight className="size-4" />
           </Link>
         </div>
         <div className="space-y-3 max-w-5xl">
-          {publications.map((p, i) => {
-            const href = p.links?.doi || p.links?.pdf || p.links?.arxiv;
-            const Wrapper: any = href ? "a" : "article";
-            const wrapperProps = href
-              ? { href, target: "_blank", rel: "noopener noreferrer" }
-              : {};
+          {publications.map((p) => {
             return (
-              <Wrapper
+              <article
                 key={p.slug}
-                {...wrapperProps}
-                className="block bg-card rounded-2xl p-4 md:p-5 border-2 border-foreground/5 hover:-translate-y-0.5 hover:border-accent/40 transition-all"
+                className="block bg-card rounded-2xl p-4 md:p-5 border border-border hover:-translate-y-0.5 hover:border-accent/40 transition-all"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className={`sticker text-xs ${tagColor(i + 1)}`}>{p.type}</span>
+                  <span className="sticker text-xs">{p.type}</span>
                   <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
                 </div>
-                <h3 className="font-display text-sm font-bold leading-tight mb-1">{p.title}</h3>
+                <h3 className="font-display text-sm font-bold leading-tight mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
                 <p className="text-sm text-muted-foreground mb-1">
                   {p.authors.map((a, idx) => {
                     const me = a.includes(about.name.split(" ").pop()!);
@@ -185,67 +155,32 @@ const Index = () => {
                   })}
                 </p>
                 <p className="text-sm italic text-muted-foreground">{p.venue}</p>
-              </Wrapper>
+              <PublicationLinks publication={p} />
+              </article>
             );
           })}
         </div>
       </section>
 
       {/* CV */}
-      <section id="cv" className="scroll-mt-20">
-        <div className="container py-6 md:py-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-4xl">
-            <div>
-              
-              <h2 className="text-5xl md:text-6xl font-display font-bold">CV</h2>
-            </div>
-            <div className="flex gap-3">
-              {cv.pdfUrl && (
-                <Button asChild variant="outline" className="rounded-full border-2 squish">
-                  <a href={cv.pdfUrl} target="_blank" rel="noopener noreferrer"><Download />PDF</a>
-                </Button>
-              )}
-              <Link to="/cv" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
-                Full CV <ArrowRight className="size-4" />
-              </Link>
-            </div>
+      <section id="cv" className="container py-6 md:py-8 scroll-mt-20">
+        <div className="max-w-5xl bg-card rounded-2xl p-5 border border-border flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <h2 className="text-2xl md:text-3xl font-bold mb-1">CV</h2>
+            <p className="text-sm text-muted-foreground">Curriculum vitae · December 9, 2026</p>
           </div>
-
-          <div className="grid gap-6 md:grid-cols-2 max-w-5xl">
-            {[
-              { title: "Education", items: cv.education, color: "primary" },
-              { title: "Experience", items: cv.positions, color: "accent" },
-              { title: "Honors and Awards", items: cv.awards, color: "primary" },
-              { title: "Recent talks", items: cv.talks, color: "accent" },
-            ].map((sec) => (
-              <div key={sec.title} className="bg-card rounded-3xl p-7 border-2 border-foreground/5">
-                <div className="flex items-center gap-2 mb-5">
-                  <span className={`size-2.5 rounded-full ${DOT_COLORS[sec.color] ?? "bg-primary"}`} />
-                  <h3 className="font-display text-xl font-bold">{sec.title}</h3>
-                </div>
-                <ul className="space-y-4">
-                  {sec.items?.slice(0, 3).map((item, i) => (
-                    <li key={i}>
-                      <p className="font-semibold leading-snug">{item.degree || item.title}</p>
-                      <p className="text-sm text-muted-foreground">
-                        {(item.institution || item.venue) ?? ""}
-                        {(item.institution || item.venue) && " · "}
-                        <span className="font-medium">{item.year}</span>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
+          <div className="flex flex-wrap gap-3">
+            <Button asChild><a href={cvAsset.url} target="_blank" rel="noopener noreferrer">View CV (PDF)</a></Button>
+            <Button asChild variant="outline" className="text-primary"><a href={cvAsset.url} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
           </div>
         </div>
       </section>
 
       {/* CONTACT */}
       <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="max-w-4xl bg-card rounded-[2.5rem] p-10 md:p-16 border-2 border-foreground/5">
-          <SectionLabel color="primary">Get in touch</SectionLabel>
-          <p className="text-xl md:text-2xl mb-10 text-muted-foreground font-display max-w-2xl">
+        <div className="max-w-5xl bg-card rounded-2xl p-6 border border-border">
+          <SectionLabel>Get in touch</SectionLabel>
+          <p className="text-base mb-4 text-muted-foreground font-display max-w-2xl">
             Always open to collaborations, questions, and a good chat about ideas.
           </p>
           <div className="flex flex-wrap gap-3 items-center">
@@ -255,7 +190,7 @@ const Index = () => {
               </a>
             </Button>
             {about.location && (
-              <span className="sticker bg-muted text-foreground">
+              <span className="sticker">
                 <MapPin className="size-4 mr-2" /> {about.location}
               </span>
             )}

@@ -1,115 +1,55 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700;9..144,900&display=swap');
 @import 'katex/dist/katex.min.css';
 @import 'highlight.js/styles/github.css';
 
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
 @layer base {
-  :root {
-    /* Palette: #ED6A5A coral, #F4F1BB cream, #9BC1BC sage, #5D576B plum, #E6EBE0 off-white */
-    --background: 90 13% 96%;
-    --foreground: 255 10% 25%;
-
-    --card: 0 0% 100%;
-    --card-foreground: 255 10% 25%;
-
-    --popover: 0 0% 100%;
-    --popover-foreground: 255 10% 25%;
-
-    /* Plum primary */
-    --primary: 255 10% 38%; /* #5D576B */
-    --primary-foreground: 0 0% 100%;
-    --primary-glow: 255 10% 50%;
-
-    --secondary: 56 70% 84%; /* #F4F1BB */
-    --secondary-foreground: 255 10% 25%;
-
-    --muted: 90 13% 90%; /* #E6EBE0 */
-    --muted-foreground: 255 10% 45%;
-
-    /* Coral accent */
-    --accent: 6 79% 64%; /* #ED6A5A */
-    --accent-foreground: 0 0% 100%;
-
-    /* Compatibility tokens mapped to palette */
-    --sun: 56 70% 84%;
-    --grape: 255 10% 38%;
-    --sky: 175 22% 68%;
-    --lime: 90 13% 90%;
-
-    --destructive: 6 79% 50%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 90 13% 82%;
-    --input: 90 13% 82%;
-    --ring: 6 79% 64%;
-
-    --radius: 1.25rem;
-
-    --shadow-sm: 0 2px 0 0 hsl(255 10% 25% / 0.06);
-    --shadow-md: 0 6px 0 0 hsl(255 10% 25% / 0.10);
-    --shadow-lg: 0 10px 0 0 hsl(6 79% 64% / 0.18);
-
-    --gradient-hero: linear-gradient(135deg, hsl(255 10% 38%) 0%, hsl(6 79% 64%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(90 13% 96%) 0%, hsl(175 22% 88%) 100%);
+  :root, .dark {
+    --background: 60.0000 23.0769% 97.4510%; /* #FAFAF7 */
+    --foreground: 210.0000 24.3902% 16.0784%; /* #1F2933 */
+    --heading: 213.1034 72.5000% 15.6863%; /* #0B2545 */
+    --card: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --card-foreground: 210.0000 24.3902% 16.0784%; /* #1F2933 */
+    --popover: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --popover-foreground: 210.0000 24.3902% 16.0784%; /* #1F2933 */
+    --primary: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --primary-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --primary-glow: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --secondary: 184.2857 33.3333% 91.7647%; /* #E3F0F1 */
+    --secondary-foreground: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --muted: 184.2857 33.3333% 91.7647%; /* #E3F0F1 */
+    --muted-foreground: 208.8889 14.1361% 37.4510%; /* #52606D */
+    --accent: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --accent-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --sun: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --grape: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --sky: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --lime: 184.2857 33.3333% 91.7647%; /* #E3F0F1 */
+    --destructive: 4.2308 76.4706% 40.0000%; /* #B42318 */
+    --destructive-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --border: 214.2857 14.8936% 90.7843%; /* #E4E7EB */
+    --input: 214.2857 14.8936% 90.7843%; /* #E4E7EB */
+    --ring: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --sidebar-background: 60.0000 23.0769% 97.4510%; /* #FAFAF7 */
+    --sidebar-foreground: 210.0000 24.3902% 16.0784%; /* #1F2933 */
+    --sidebar-primary: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --sidebar-primary-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --sidebar-accent: 184.2857 33.3333% 91.7647%; /* #E3F0F1 */
+    --sidebar-accent-foreground: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --sidebar-border: 214.2857 14.8936% 90.7843%; /* #E4E7EB */
+    --sidebar-ring: 189.1837 77.7778% 24.7059%; /* #0E6170 */
+    --radius: 1rem;
+    --shadow-sm: none;
+    --shadow-md: none;
+    --shadow-lg: none;
+    --gradient-hero: none;
+    --gradient-subtle: none;
     --gradient-confetti: none;
-
     --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
-
-    --sidebar-background: 90 13% 96%;
-    --sidebar-foreground: 255 10% 25%;
-    --sidebar-primary: 255 10% 38%;
-    --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 56 70% 84%;
-    --sidebar-accent-foreground: 255 10% 25%;
-    --sidebar-border: 90 13% 82%;
-    --sidebar-ring: 6 79% 64%;
-  }
-
-  .dark {
-    --background: 255 10% 14%;
-    --foreground: 90 13% 96%;
-
-    --card: 255 10% 18%;
-    --card-foreground: 90 13% 96%;
-
-    --popover: 255 10% 18%;
-    --popover-foreground: 90 13% 96%;
-
-    --primary: 6 79% 64%;
-    --primary-foreground: 255 10% 14%;
-    --primary-glow: 6 79% 72%;
-
-    --secondary: 255 10% 28%;
-    --secondary-foreground: 90 13% 96%;
-
-    --muted: 255 10% 22%;
-    --muted-foreground: 175 22% 75%;
-
-    --accent: 175 22% 68%;
-    --accent-foreground: 255 10% 14%;
-
-    --sun: 56 70% 84%;
-    --grape: 255 10% 50%;
-    --sky: 175 22% 68%;
-    --lime: 90 13% 90%;
-
-    --destructive: 6 79% 55%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 255 10% 26%;
-    --input: 255 10% 26%;
-    --ring: 6 79% 64%;
-
-    --shadow-sm: 0 2px 0 0 hsl(0 0% 0% / 0.3);
-    --shadow-md: 0 6px 0 0 hsl(0 0% 0% / 0.4);
-    --shadow-lg: 0 10px 0 0 hsl(6 79% 64% / 0.25);
-
-    --gradient-hero: linear-gradient(135deg, hsl(255 10% 38%) 0%, hsl(6 79% 64%) 100%);
-    --gradient-subtle: linear-gradient(180deg, hsl(255 10% 14%) 0%, hsl(255 10% 18%) 100%);
-    --gradient-confetti: none;
   }
 }
 
@@ -131,6 +71,7 @@
   h1, h2, h3, h4 {
     font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
     letter-spacing: -0.025em;
+    color: hsl(var(--heading));
   }
 }
 
@@ -156,7 +97,7 @@
   .prose-content th { @apply bg-muted font-semibold; }
 
   .sticker {
-    @apply inline-flex items-center rounded-full px-4 py-1.5 text-sm font-semibold border-2 border-foreground/10;
+    @apply inline-flex items-center rounded-full px-4 py-1.5 text-sm font-semibold border border-border bg-secondary text-primary;
   }
   .squish {
     @apply transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0;

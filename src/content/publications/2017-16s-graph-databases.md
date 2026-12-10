@@ -7,6 +7,7 @@ type: "Conference"
 tags: ["16S rRNA", "graph databases", "bioinformatics"]
 links:
   doi: "https://dl.acm.org/doi/abs/10.1145/3107411.3108208"
+  pdf: "https://www.rebeccastevick.com/files/p599-ahern.pdf"
 ---
 
 Conference paper exploring the use of graph databases for analyzing 16S rRNA genomic data.
