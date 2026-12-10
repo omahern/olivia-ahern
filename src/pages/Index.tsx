@@ -20,11 +20,6 @@ const linkIcon = (key: string) => {
   }
 };
 
-const twoSentences = (html: string) => {
-  const parts = html.match(/[^.!?]+[.!?]+(\s|$)/g);
-  return parts && parts.length > 2 ? parts.slice(0, 2).join("").trim() : html;
-};
-
 const Index = () => {
   const about = getAbout();
   const projects = getProjects();
@@ -99,37 +94,26 @@ const Index = () => {
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
-          <div className="grid md:grid-cols-2 gap-6 items-stretch">
+          <div className="space-y-12">
             {projects.map((p) => (
-              <div key={p.slug} className="flex flex-col h-full">
-                <div className="bg-card rounded-3xl border border-border h-full flex flex-col overflow-hidden">
-                  <div className="bg-muted">
-                    <ResearchMedia project={p} />
-                  </div>
-                  <div className="p-6 flex flex-col flex-1">
-                    <h3 className="card-title mb-3">{p.title}</h3>
-                    <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: twoSentences(p.summary) }} />
-                    <div className="mt-auto pt-2">
-                    {p.papers && p.papers.length > 0 && (
-                      <div className="flex flex-wrap gap-2">
-                        {p.papers.map((paper) => (
-                          <a
-                            key={paper.url}
-                            href={paper.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="sticker hover:opacity-80 transition-opacity"
-                          >
-                            {paper.label}
-                          </a>
-                        ))}
-                      </div>
-                    )}
-                    <ResourceLinks code={p.links.github} data={p.links.data} />
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <article key={p.slug} className="flow-root">
+                <figure className="md:float-right md:ml-8 mb-4 md:w-[38%]">
+                  <ResearchMedia project={p} natural />
+                </figure>
+                <h3 className="card-title mb-3">{p.title}</h3>
+                <p className="text-muted-foreground mb-3 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
+                {p.papers && p.papers.length > 0 && (
+                  <p className="small-text">
+                    {p.papers.map((paper, i) => (
+                      <span key={paper.url}>
+                        {i > 0 && <span className="text-muted-foreground mx-2">·</span>}
+                        <a href={paper.url} target="_blank" rel="noopener noreferrer" className="text-primary underline underline-offset-4">{paper.label}</a>
+                      </span>
+                    ))}
+                  </p>
+                )}
+                <ResourceLinks code={p.links.github} data={p.links.data} />
+              </article>
             ))}
           </div>
         </div>
