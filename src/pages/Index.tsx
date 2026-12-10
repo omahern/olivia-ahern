@@ -135,7 +135,7 @@ const Index = () => {
 
       {/* CV */}
       <section id="cv" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="max-w-5xl bg-card rounded-2xl p-5 border border-border flex flex-wrap items-center justify-between gap-4">
+        <div className="max-w-5xl flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="section-heading mb-1">CV</h2>
             <p className="text-muted-foreground">Curriculum vitae · December 9, 2026</p>
@@ -149,7 +149,7 @@ const Index = () => {
 
       {/* CONTACT */}
       <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="max-w-5xl bg-card rounded-2xl py-6 border-y border-border">
+        <div className="max-w-5xl">
           <h2 className="section-heading mb-3">Get in touch</h2>
           <p className="mb-4 text-muted-foreground max-w-2xl">
             Always open to collaborations, questions, and a good chat about ideas.
