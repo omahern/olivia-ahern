@@ -19,12 +19,6 @@ const linkIcon = (key: string) => {
   }
 };
 
-const SectionLabel = ({ children }: { children: React.ReactNode }) => (
-  <div className="flex items-center gap-3 mb-6">
-    <p className="text-sm font-bold uppercase tracking-[0.2em] text-muted-foreground">{children}</p>
-  </div>
-);
-
 const Index = () => {
   const about = getAbout();
   const publications = getPublications().slice(0, 4);
@@ -39,7 +33,8 @@ const Index = () => {
             <div className="grid grid-cols-[7rem_1fr] md:grid-cols-[16rem_1fr] items-center gap-5 md:gap-10">
               <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full rounded-2xl object-cover" />
               <div>
-                <h1 className="text-2xl md:text-4xl font-bold mb-3">{about.name}</h1>
+                <h1 className="site-name mb-2">{about.name}</h1>
+                <p className="text-xs text-muted-foreground mb-3">{about.publicationName}</p>
                 <div className="text-sm text-muted-foreground space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
                   <p>Guest Investigator | Marine Chemistry &amp; Geochemistry | Woods Hole Oceanographic Institution</p>
@@ -65,7 +60,7 @@ const Index = () => {
 
         {/* About body */}
         <div className="container pb-4">
-          <div className="max-w-5xl mx-auto bg-card rounded-3xl p-4 md:p-6 border border-border text-sm [&_p]:my-2 [&_ul]:my-2 [&_li]:my-0">
+          <div className="max-w-[calc(70ch+3rem)] mx-auto bg-card rounded-3xl p-4 md:p-6 border border-border [&_p]:my-2 [&_ul]:my-2 [&_li]:my-0">
             
             <Markdown>{about.body}</Markdown>
           </div>
@@ -78,7 +73,7 @@ const Index = () => {
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               
-              <h2 className="text-2xl md:text-3xl font-display font-bold">Research</h2>
+              <h2 className="section-heading">Research</h2>
             </div>
             <Link to="/projects" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
@@ -96,8 +91,8 @@ const Index = () => {
                     />
                   </div>
                   <div className="p-7 flex flex-col flex-1">
-                    <h3 className="font-display text-2xl font-bold mb-3 leading-tight">{p.title}</h3>
-                    <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
+                    <h3 className="card-title mb-3">{p.title}</h3>
+                    <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
                     {p.papers && p.papers.length > 0 && (
                       <div className="flex flex-wrap gap-2 mt-auto">
                         {p.papers.map((paper) => (
@@ -126,7 +121,7 @@ const Index = () => {
         <div className="flex flex-wrap items-end justify-between gap-4 mb-6 max-w-5xl">
           <div>
             
-            <h2 className="text-2xl md:text-3xl font-display font-bold">Publications</h2>
+            <h2 className="section-heading">Publications</h2>
           </div>
           <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
             See all <ArrowRight className="size-4" />
@@ -143,8 +138,8 @@ const Index = () => {
                   <span className="sticker text-xs">{p.type}</span>
                   <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
                 </div>
-                <h3 className="font-display text-sm font-bold leading-tight mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
-                <p className="text-sm text-muted-foreground mb-1">
+                <h3 className="card-title mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
+                <p className="text-muted-foreground mb-1">
                   {p.authors.map((a, idx) => {
                     const me = a.includes(about.name.split(" ").pop()!);
                     return (
@@ -154,7 +149,7 @@ const Index = () => {
                     );
                   })}
                 </p>
-                <p className="text-sm italic text-muted-foreground">{p.venue}</p>
+                <p className="italic text-muted-foreground">{p.venue}</p>
               <PublicationLinks publication={p} />
               </article>
             );
@@ -166,7 +161,7 @@ const Index = () => {
       <section id="cv" className="container py-6 md:py-8 scroll-mt-20">
         <div className="max-w-5xl bg-card rounded-2xl p-5 border border-border flex flex-wrap items-center justify-between gap-4">
           <div>
-            <h2 className="text-2xl md:text-3xl font-bold mb-1">CV</h2>
+            <h2 className="section-heading mb-1">CV</h2>
             <p className="text-sm text-muted-foreground">Curriculum vitae · December 9, 2026</p>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -179,7 +174,7 @@ const Index = () => {
       {/* CONTACT */}
       <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
         <div className="max-w-5xl bg-card rounded-2xl p-6 border border-border">
-          <SectionLabel>Get in touch</SectionLabel>
+          <h2 className="section-heading mb-3">Get in touch</h2>
           <p className="text-base mb-4 text-muted-foreground font-display max-w-2xl">
             Always open to collaborations, questions, and a good chat about ideas.
           </p>

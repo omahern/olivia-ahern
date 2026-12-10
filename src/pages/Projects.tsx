@@ -9,7 +9,7 @@ const Projects = () => {
   return (
     <div className="container py-12 md:py-16">
       <div className="max-w-4xl mb-10">
-        <h1 className="text-2xl md:text-3xl font-display font-semibold mb-3">Research</h1>
+        <h1 className="section-heading mb-3">Research</h1>
         
       </div>
 
@@ -22,8 +22,8 @@ const Projects = () => {
               </div>
             )}
             <CardContent className="p-6 md:p-8">
-              <h2 className="font-display text-2xl md:text-3xl font-semibold mb-3">{p.title}</h2>
-              <p className="text-muted-foreground mb-4" dangerouslySetInnerHTML={{ __html: p.summary }} />
+              <h2 className="card-title mb-3">{p.title}</h2>
+              <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
 
               {p.collaborators && p.collaborators.length > 0 && (
                 <p className="text-sm text-muted-foreground mb-4">

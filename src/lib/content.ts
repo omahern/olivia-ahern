@@ -34,6 +34,7 @@ export interface Project {
 }
 export interface About {
   name: string;
+  publicationName: string;
   role: string;
   affiliation: string;
   tagline: string;

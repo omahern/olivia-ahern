@@ -23,8 +23,8 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
 
   return (
     <article className="py-6 border-b border-border last:border-0">
-      <h3 className="font-display text-lg font-semibold leading-snug mb-1">{pub.title}</h3>
-      <p className="text-sm text-muted-foreground mb-1">
+      <h3 className="card-title mb-1">{pub.title}</h3>
+      <p className="text-muted-foreground mb-1">
         {pub.authors.map((a, i) => (
           <span key={i}>
             {a.includes(lastName) || a === myName ? <strong className="text-foreground">{a}</strong> : a}
@@ -32,7 +32,7 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
           </span>
         ))}
       </p>
-      <p className="text-sm text-muted-foreground mb-3">
+      <p className="text-muted-foreground mb-3">
         <em>{pub.venue}</em> · {pub.year} · <span className="text-accent">{pub.type}</span>
       </p>
       <PublicationLinks publication={pub} />
@@ -50,7 +50,7 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
         </Button>
       </div>
       {open && (
-        <p className="mt-4 text-sm leading-relaxed text-muted-foreground max-w-3xl animate-fade-in">
+        <p className="mt-4 leading-[1.6] text-muted-foreground max-w-3xl animate-fade-in">
           {pub.abstract}
         </p>
       )}
@@ -92,8 +92,8 @@ const Publications = () => {
   }, [filtered]);
 
   return (
-    <div className="container py-12 md:py-16 max-w-4xl">
-      <h1 className="text-2xl md:text-3xl font-display font-semibold mb-3">Publications</h1>
+    <div className="container py-12 md:py-16 max-w-[calc(70ch+3rem)]">
+      <h1 className="section-heading mb-3">Publications</h1>
       <p className="text-muted-foreground mb-8">{all.length} entries</p>
 
       <div className="space-y-4 mb-8">

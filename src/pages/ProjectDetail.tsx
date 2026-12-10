@@ -28,8 +28,8 @@ const ProjectDetail = () => {
           {project.tags.map((t) => <Badge key={t} variant="outline" className="sticker">{t}</Badge>)}
         </div>
       )}
-      <h1 className="text-2xl md:text-3xl font-display font-semibold mb-4">{project.title}</h1>
-      <p className="text-xl text-muted-foreground mb-6 font-display">{project.summary}</p>
+      <h1 className="section-heading mb-4">{project.title}</h1>
+      <p className="text-[17px] leading-[1.6] max-w-[70ch] text-muted-foreground mb-6 font-display">{project.summary}</p>
 
       {project.collaborators && project.collaborators.length > 0 && (
         <p className="text-sm text-muted-foreground mb-6">

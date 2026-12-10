@@ -1,8 +1,7 @@
 # Current tasks
-- [x] Update profile header, affiliations, About copy, and readable email.
-- [x] Apply the site-wide palette, unified tags, and smaller headings.
-- [x] Combine paper versions and add verified publication links.
-- [x] Replace the CV page and home-page CV summary with the uploaded CV converted to PDF; preserve its contents.
-- [x] Verify desktop/mobile pages, run tests, and save changes.
+- [x] Remove Publications from desktop and mobile navigation.
+- [x] Update the displayed name, publication-name line, and search metadata.
+- [x] Apply Inter and consistent typography, readable line lengths, and sentence-case contact heading.
+- [x] Check desktop/mobile pages and save changes.
 
-The uploaded CV is preserved unchanged as a PDF; repeated talk entries remain in that document.
+The CV remains the uploaded PDF; the former Education/Experience/Awards/Recent talks cards are no longer on the site.

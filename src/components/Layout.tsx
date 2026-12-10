@@ -8,13 +8,11 @@ import { cn } from "@/lib/utils";
 const sectionAnchors = [
   { id: "about", label: "About" },
   { id: "projects", label: "Research" },
-  { id: "publications", label: "Publications" },
   { id: "cv", label: "CV" },
 ];
 
 const pageLinks = [
   { to: "/projects", label: "Research" },
-  { to: "/publications", label: "Publications" },
   { to: "/cv", label: "CV" },
 ];
 
@@ -30,13 +28,13 @@ export const Layout = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b border-border">
-        <div className="container flex h-16 items-center justify-between gap-4">
+        <div className="container flex min-h-24 py-3 items-center justify-between gap-4">
           <Link
             to="/"
-            className="font-display text-xl font-bold tracking-tight flex items-center gap-2 group"
+            className="flex flex-col gap-1 group"
           >
-            <span className="inline-block size-3 rounded-full bg-primary group-hover:bg-accent transition-colors" />
-            {about.name}
+            <span className="site-name text-[hsl(var(--heading))]">{about.name}</span>
+            <span className="text-xs text-muted-foreground font-normal">{about.publicationName}</span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
