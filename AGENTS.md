@@ -5,5 +5,5 @@
 - Read the Google Scholar URL from `getAbout().links.scholar`; use it for the home publications link and the legacy `/publications` redirect so both destinations stay consistent.
 - Use the CV asset pointer for navigation and downloads; `/cv` redirects to the same PDF to preserve existing bookmarks without a duplicate CV.
 
-- Keep Inter and shared heading/text classes; global paragraphs and list items use text-base/leading-relaxed, with an explicit text-lg tagline exception. Constrain prose to 70ch and keep shared links/buttons small to ensure consistent presentation.
+- Keep Inter and shared heading/text classes; global paragraphs and list items use text-base/leading-relaxed, with a text-lg tagline exception and text-sm items in the compact Interests/Education row to preserve its requested hierarchy. Constrain prose to 70ch and keep shared links/buttons small to ensure consistent presentation.
 - Render research media through `ResearchMedia` on all research views, so the Trophic Cascades movie stays consistent; use `ResourceLinks` for Code/Data, keeping placeholder destinations inactive until supplied.

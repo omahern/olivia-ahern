@@ -57,8 +57,22 @@ const Index = () => {
 
       <section id="about-me" className="container py-6 md:py-8" aria-labelledby="about-title">
         <h2 id="about-title" className="section-heading mb-4">About me</h2>
-        <div className="[&_p]:my-0 mb-6"><Markdown>{about.body}</Markdown></div>
-        <h3 id="questions-title" className="card-title mb-4">Central questions</h3>
+        <div className="[&_p]:my-0"><Markdown>{about.body}</Markdown></div>
+      </section>
+
+      <div className="container grid md:grid-cols-2 gap-4 md:gap-6 py-3 md:py-4">
+        <section aria-labelledby="interests-title">
+          <h2 id="interests-title" className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-2">Interests</h2>
+          <ul className="space-y-1">{about.interests.map((interest) => <li className="text-sm text-slate-700" key={interest}>{interest}</li>)}</ul>
+        </section>
+        <section aria-labelledby="education-title">
+          <h2 id="education-title" className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-2">Education</h2>
+          <ul className="space-y-1">{about.education.map((entry) => <li className="text-sm text-slate-700" key={entry}>{entry}</li>)}</ul>
+        </section>
+      </div>
+
+      <section id="research-questions" className="container py-6 md:py-8" aria-labelledby="questions-title">
+        <h2 id="questions-title" className="section-heading mb-4">Research questions</h2>
         <ol className="grid md:grid-cols-3 gap-6" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
             <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
@@ -69,24 +83,13 @@ const Index = () => {
         </ol>
       </section>
 
-      <div className="container grid md:grid-cols-2 gap-6 py-6 md:py-8">
-        <section className="bg-card rounded-2xl border border-border p-6" aria-labelledby="interests-title">
-          <h2 id="interests-title" className="section-heading mb-4">Interests</h2>
-          <ul className="space-y-1 text-muted-foreground">{about.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
-        </section>
-        <section className="bg-card rounded-2xl border border-border p-6" aria-labelledby="education-title">
-          <h2 id="education-title" className="section-heading mb-4">Education</h2>
-          <ul className="space-y-2 text-muted-foreground">{about.education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-        </section>
-      </div>
-
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
         <div className="container py-6 md:py-8">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
             <div>
               
-              <h2 className="section-heading">Research</h2>
+              <h2 className="section-heading">Research Projects</h2>
             </div>
             <Link to="/projects" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
