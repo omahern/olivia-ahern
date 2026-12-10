@@ -95,11 +95,12 @@ const Index = () => {
             </Link>
           </div>
           <div className="space-y-12">
-            {projects.map((p) => (
-              <article key={p.slug} className="flow-root">
-                <figure className="md:float-right md:ml-8 mb-4 md:w-[38%]">
+            {projects.map((p, i) => (
+              <article key={p.slug} className={`grid gap-4 md:gap-8 items-start ${i % 2 === 0 ? "md:grid-cols-[38%_1fr]" : "md:grid-cols-[1fr_38%]"}`}>
+                <figure className={`flex ${i % 2 === 0 ? "md:justify-start" : "md:order-2 md:justify-end"}`}>
                   <ResearchMedia project={p} natural />
                 </figure>
+                <div>
                 <h3 className="card-title mb-3">{p.title}</h3>
                 <p className="text-muted-foreground mb-3 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
                 {p.papers && p.papers.length > 0 && (
@@ -113,6 +114,7 @@ const Index = () => {
                   </p>
                 )}
                 <ResourceLinks code={p.links.github} data={p.links.data} />
+                </div>
               </article>
             ))}
           </div>
