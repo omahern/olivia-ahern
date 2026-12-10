@@ -14,8 +14,8 @@ export const ResearchMedia = ({ project }: { project: Project }) =>
       playsInline
       muted
       preload="metadata"
-      className="w-full h-[280px] object-cover bg-muted"
+      className="w-full aspect-[16/9] object-cover bg-muted"
     />
   ) : (
-    <img src={project.cover || "/placeholder.svg"} alt={project.title} className="w-full h-[280px] object-cover" />
+    <img src={project.cover || "/placeholder.svg"} alt={project.title} className="w-full aspect-[16/9] object-cover" />
   );

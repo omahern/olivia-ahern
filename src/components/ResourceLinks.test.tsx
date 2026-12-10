@@ -4,10 +4,9 @@ import { ResourceLinks } from "./ResourceLinks";
 
 afterEach(cleanup);
 describe("research resources", () => {
-  it("keeps placeholder URLs inactive until real destinations are supplied", () => {
+  it("hides placeholder URLs entirely", () => {
     render(<ResourceLinks code="#code-url" data="#data-url" />);
-    expect(screen.getByRole("button", { name: "Code" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Data" })).toBeDisabled();
+    expect(screen.queryByRole("button")).not.toBeInTheDocument();
     expect(screen.queryByRole("link")).not.toBeInTheDocument();
   });
   it("opens supplied Code and Data destinations as links", () => {

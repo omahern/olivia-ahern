@@ -86,8 +86,8 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="border-t border-border mt-8 bg-secondary/40">
-        <div className="container py-10 small-text text-muted-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
+      <footer className="mt-8 bg-[#0B2545] text-white">
+        <div className="container py-10 small-text text-white flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
           <p>
             © {new Date().getFullYear()} {about.name}
           </p>

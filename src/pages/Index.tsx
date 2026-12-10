@@ -20,6 +20,11 @@ const linkIcon = (key: string) => {
   }
 };
 
+const twoSentences = (html: string) => {
+  const parts = html.match(/[^.!?]+[.!?]+(\s|$)/g);
+  return parts && parts.length > 2 ? parts.slice(0, 2).join("").trim() : html;
+};
+
 const Index = () => {
   const about = getAbout();
   const projects = getProjects();
@@ -29,8 +34,8 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about">
         <div className="container py-6 md:py-8">
-          <div className="max-w-5xl">
-            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center gap-5 md:gap-10">
+          <div className="max-w-5xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-[256px_auto] md:justify-center justify-items-center md:justify-items-start items-center gap-5 md:gap-10 text-center md:text-left">
               <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
               <div>
                 <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
@@ -42,7 +47,7 @@ const Index = () => {
                 <p className="text-lg text-foreground">{about.tagline}</p>
               </div>
             </div>
-            <div className="flex flex-wrap items-center gap-3 mt-5">
+            <div className="flex flex-wrap items-center justify-center gap-3 mt-5">
               <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
               {Object.entries(about.links).map(([key, url]) => (
                 <Button key={key} variant="outline" size="icon" asChild aria-label={key} className="rounded-full text-primary">
@@ -71,42 +76,42 @@ const Index = () => {
         </section>
       </div>
 
-      <section id="research-questions" className="container py-6 md:py-8" aria-labelledby="questions-title">
+      <section id="research-questions" className="bg-[#F1F6F7] py-8 md:py-10 my-6" aria-labelledby="questions-title">
+        <div className="container">
         <h2 id="questions-title" className="section-heading mb-4">Research questions</h2>
-        <ol className="grid md:grid-cols-3 gap-6" aria-labelledby="questions-title">
+        <ol className="space-y-4 max-w-3xl" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
-            <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
+            <li key={question} className="flex gap-4 items-baseline">
               <span className="text-base font-semibold text-primary shrink-0 w-8" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <p className="text-lg leading-relaxed flex-1">{question}</p>
             </li>
           ))}
         </ol>
+        </div>
       </section>
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
         <div className="container py-6 md:py-8">
-          <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
-            <div>
-              
-              <h2 className="section-heading">Research Projects</h2>
-            </div>
+          <div className="flex items-center justify-between gap-4 mb-6">
+            <h2 className="section-heading">Research Projects</h2>
             <Link to="/projects" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
-          <div className="grid gap-8 md:grid-cols-2">
+          <div className="grid md:grid-cols-2 gap-6 items-stretch">
             {projects.map((p) => (
-              <div key={p.slug} className="group block">
-                <div className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 h-full flex flex-col">
+              <div key={p.slug} className="flex flex-col h-full">
+                <div className="bg-card rounded-3xl border border-border h-full flex flex-col overflow-hidden">
                   <div className="bg-muted">
                     <ResearchMedia project={p} />
                   </div>
-                  <div className="p-7 flex flex-col flex-1">
+                  <div className="p-6 flex flex-col flex-1">
                     <h3 className="card-title mb-3">{p.title}</h3>
-                    <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
+                    <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: twoSentences(p.summary) }} />
+                    <div className="mt-auto pt-2">
                     {p.papers && p.papers.length > 0 && (
-                      <div className="flex flex-wrap gap-2 mt-auto">
+                      <div className="flex flex-wrap gap-2">
                         {p.papers.map((paper) => (
                           <a
                             key={paper.url}
@@ -121,6 +126,7 @@ const Index = () => {
                       </div>
                     )}
                     <ResourceLinks code={p.links.github} data={p.links.data} />
+                    </div>
                   </div>
                 </div>
               </div>
