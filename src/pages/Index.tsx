@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mail, Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, MapPin } from "lucide-react";
+import { Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getPublications, getProjects } from "@/lib/content";
@@ -13,8 +13,8 @@ const linkIcon = (key: string) => {
     case "github": return <Github className="size-4" />;
     case "twitter": return <Twitter className="size-4" />;
     case "linkedin": return <Linkedin className="size-4" />;
-    case "orcid": return <span className="text-xs font-bold">iD</span>;
-    case "researchgate": return <span className="text-xs font-bold">RG</span>;
+    case "orcid": return <span className="">iD</span>;
+    case "researchgate": return <span className="">RG</span>;
     default: return null;
   }
 };
@@ -29,26 +29,24 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about">
         <div className="container py-6 md:py-8">
-          <div className="max-w-5xl mx-auto">
-            <div className="grid grid-cols-[7rem_1fr] md:grid-cols-[16rem_1fr] items-center gap-5 md:gap-10">
-              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full rounded-2xl object-cover" />
+          <div className="max-w-5xl">
+            <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] items-center gap-5 md:gap-10">
+              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-[180px] rounded-2xl object-cover" />
               <div>
                 <h1 className="site-name mb-2">{about.name}</h1>
-                <p className="text-xs text-muted-foreground mb-3">{about.publicationName}</p>
-                <div className="text-sm text-muted-foreground space-y-1 mb-4">
+                <p className="small-text text-muted-foreground mb-3">{about.publicationName}</p>
+                <div className="small-text text-muted-foreground space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
                   <p>Guest Investigator | Marine Chemistry &amp; Geochemistry | Woods Hole Oceanographic Institution</p>
                 </div>
-                <p className="text-lg md:text-2xl leading-snug font-medium text-foreground">{about.tagline}</p>
+                <p className="body-text text-foreground">{about.tagline}</p>
               </div>
             </div>
             <div className="flex flex-wrap gap-2 mt-6 mb-5">
               {about.interests.map((interest) => <span key={interest} className="sticker">{interest}</span>)}
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <Button asChild className="rounded-full font-semibold">
-                <a href={`mailto:${about.email}`}><Mail />{about.email}</a>
-              </Button>
+              <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
               {Object.entries(about.links).map(([key, url]) => (
                 <Button key={key} variant="outline" size="icon" asChild aria-label={key} className="rounded-full text-primary">
                   <a href={url} target="_blank" rel="noopener noreferrer">{linkIcon(key)}</a>
@@ -75,7 +73,7 @@ const Index = () => {
               
               <h2 className="section-heading">Research</h2>
             </div>
-            <Link to="/projects" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
+            <Link to="/projects" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
@@ -87,7 +85,7 @@ const Index = () => {
                     <img
                       src={p.cover || "/placeholder.svg"}
                       alt={p.title}
-                      className="w-full h-auto object-contain"
+                      className="w-full h-[280px] object-cover"
                     />
                   </div>
                   <div className="p-7 flex flex-col flex-1">
@@ -101,7 +99,7 @@ const Index = () => {
                             href={paper.url}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="sticker text-xs hover:opacity-80 transition-opacity"
+                            className="sticker hover:opacity-80 transition-opacity"
                           >
                             {paper.label}
                           </a>
@@ -123,7 +121,7 @@ const Index = () => {
             
             <h2 className="section-heading">Publications</h2>
           </div>
-          <Link to="/publications" className="text-sm font-bold text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
+          <Link to="/publications" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
             See all <ArrowRight className="size-4" />
           </Link>
         </div>
@@ -135,21 +133,21 @@ const Index = () => {
                 className="block bg-card rounded-2xl p-4 md:p-5 border border-border hover:-translate-y-0.5 hover:border-accent/40 transition-all"
               >
                 <div className="flex flex-wrap items-center gap-3 mb-2">
-                  <span className="sticker text-xs">{p.type}</span>
-                  <span className="text-sm font-bold text-muted-foreground">{p.year}</span>
+                  <span className="sticker ">{p.type}</span>
+                  <span className="small-text text-muted-foreground">{p.year}</span>
                 </div>
-                <h3 className="card-title mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
+                <h3 className="publication-title mb-1"><a href={p.links.doi || p.links.pdf} target="_blank" rel="noopener noreferrer" className="hover:text-primary">{p.title}</a></h3>
                 <p className="text-muted-foreground mb-1">
                   {p.authors.map((a, idx) => {
                     const me = a.includes(about.name.split(" ").pop()!);
                     return (
-                      <span key={idx} className={me ? "text-foreground font-semibold" : ""}>
+                      <span key={idx} className={me ? "text-foreground" : ""}>
                         {a}{idx < p.authors.length - 1 ? ", " : ""}
                       </span>
                     );
                   })}
                 </p>
-                <p className="italic text-muted-foreground">{p.venue}</p>
+                <p className="small-text text-muted-foreground">{p.venue}</p>
               <PublicationLinks publication={p} />
               </article>
             );
@@ -162,10 +160,10 @@ const Index = () => {
         <div className="max-w-5xl bg-card rounded-2xl p-5 border border-border flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="section-heading mb-1">CV</h2>
-            <p className="text-sm text-muted-foreground">Curriculum vitae · December 9, 2026</p>
+            <p className="small-text text-muted-foreground">Curriculum vitae · December 9, 2026</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <Button asChild><a href={cvAsset.url} target="_blank" rel="noopener noreferrer">View CV (PDF)</a></Button>
+            <a href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>
             <Button asChild variant="outline" className="text-primary"><a href={cvAsset.url} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
           </div>
         </div>
@@ -173,17 +171,13 @@ const Index = () => {
 
       {/* CONTACT */}
       <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="max-w-5xl bg-card rounded-2xl p-6 border border-border">
+        <div className="max-w-5xl bg-card rounded-2xl py-6 border-y border-border">
           <h2 className="section-heading mb-3">Get in touch</h2>
-          <p className="text-base mb-4 text-muted-foreground font-display max-w-2xl">
+          <p className="mb-4 text-muted-foreground max-w-2xl">
             Always open to collaborations, questions, and a good chat about ideas.
           </p>
           <div className="flex flex-wrap gap-3 items-center">
-            <Button asChild size="lg" className="rounded-full font-bold squish">
-              <a href={`mailto:${about.email}`}>
-                <Mail /> {about.email}
-              </a>
-            </Button>
+            <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
             {about.location && (
               <span className="sticker">
                 <MapPin className="size-4 mr-2" /> {about.location}

@@ -5,4 +5,4 @@
 - Render publication version links with `PublicationLinks` on both the home and publications pages to avoid nested anchors and keep labels consistent.
 - Use the CV asset pointer for navigation and downloads; `/cv` redirects to the same PDF to preserve existing bookmarks without a duplicate CV.
 
-- Use Inter through the global font tokens and shared `site-name`, `section-heading`, and `card-title` classes; constrain prose to 70ch to keep typography consistent across pages.
+- Use only the shared Inter `site-name`, `section-heading`, `card-title`, `body-text`/`publication-title`, and `small-text` styles for page typography; shared buttons and badges use `small-text`, and prose stays within 70ch to avoid inconsistent overrides.

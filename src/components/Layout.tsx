@@ -1,4 +1,4 @@
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 import { getAbout } from "@/lib/content";
@@ -28,16 +28,8 @@ export const Layout = () => {
   return (
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b border-border">
-        <div className="container flex min-h-24 py-3 items-center justify-between gap-4">
-          <Link
-            to="/"
-            className="flex flex-col gap-1 group"
-          >
-            <span className="site-name text-[hsl(var(--heading))]">{about.name}</span>
-            <span className="text-xs text-muted-foreground font-normal">{about.publicationName}</span>
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-1">
+        <div className="container hidden md:flex min-h-14 py-2 items-center justify-start gap-4">
+          <nav className="small-text hidden md:flex items-center gap-1">
             {onHome
               ? sectionAnchors.map((item) => (
                   <a
@@ -45,20 +37,20 @@ export const Layout = () => {
                     href={item.id === "cv" ? cvAsset.url : `#${item.id}`}
                     target={item.id === "cv" ? "_blank" : undefined}
                     rel={item.id === "cv" ? "noopener noreferrer" : undefined}
-                    className="px-3 py-2 text-sm font-semibold rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary squish"
+                    className="pr-6 py-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary squish"
                   >
                     {item.label}
                   </a>
                 ))
               : pageLinks.map((item) => item.to === "/cv" ? (
-                  <a key={item.to} href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="px-3 py-2 text-sm font-semibold text-primary">CV</a>
+                  <a key={item.to} href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="pr-6 py-2 text-primary">CV</a>
                 ) : (
                   <NavLink
                     key={item.to}
                     to={item.to}
                     className={({ isActive }) =>
                       cn(
-                        "px-3 py-2 text-sm font-semibold rounded-full squish",
+                        "pr-6 py-2 rounded-full squish",
                         isActive
                           ? "bg-primary text-primary-foreground"
                           : "text-muted-foreground hover:text-foreground hover:bg-secondary"
@@ -70,10 +62,10 @@ export const Layout = () => {
                 ))}
           </nav>
 
-          <div className="md:hidden" />
+
         </div>
 
-        <nav className="md:hidden border-t border-border overflow-x-auto">
+        <nav className="small-text md:hidden border-t border-border overflow-x-auto">
           <div className="container flex gap-1 py-2">
             {(onHome ? sectionAnchors.map(s => ({ to: `#${s.id}`, label: s.label })) : pageLinks.map(p => ({ to: p.to, label: p.label }))).map((item) => (
               <a
@@ -81,7 +73,7 @@ export const Layout = () => {
                 href={item.to === "#cv" || item.to === "/cv" ? cvAsset.url : item.to}
                 target={item.label === "CV" ? "_blank" : undefined}
                 rel={item.label === "CV" ? "noopener noreferrer" : undefined}
-                className="px-3 py-1.5 text-sm font-semibold rounded-full whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-secondary"
+                className="pr-6 py-1.5 rounded-full whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-secondary"
               >
                 {item.label}
               </a>
@@ -95,9 +87,8 @@ export const Layout = () => {
       </main>
 
       <footer className="border-t border-border mt-8 bg-secondary/40">
-        <div className="container py-10 text-sm text-muted-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
-          <p className="flex items-center gap-2">
-            <span className="inline-block size-2 rounded-full bg-primary" />
+        <div className="container py-10 small-text text-muted-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
+          <p>
             © {new Date().getFullYear()} {about.name}
           </p>
           <p>Made with curiosity ✦ updated {new Date().toLocaleDateString()}</p>

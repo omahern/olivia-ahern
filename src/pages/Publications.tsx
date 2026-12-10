@@ -23,16 +23,16 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
 
   return (
     <article className="py-6 border-b border-border last:border-0">
-      <h3 className="card-title mb-1">{pub.title}</h3>
+      <h3 className="publication-title mb-1">{pub.title}</h3>
       <p className="text-muted-foreground mb-1">
         {pub.authors.map((a, i) => (
           <span key={i}>
-            {a.includes(lastName) || a === myName ? <strong className="text-foreground">{a}</strong> : a}
+            {a.includes(lastName) || a === myName ? <span className="text-foreground">{a}</span> : a}
             {i < pub.authors.length - 1 ? ", " : ""}
           </span>
         ))}
       </p>
-      <p className="text-muted-foreground mb-3">
+      <p className="small-text text-muted-foreground mb-3">
         <em>{pub.venue}</em> · {pub.year} · <span className="text-accent">{pub.type}</span>
       </p>
       <PublicationLinks publication={pub} />
@@ -50,7 +50,7 @@ const PubItem = ({ pub, myName }: { pub: Publication; myName: string }) => {
         </Button>
       </div>
       {open && (
-        <p className="mt-4 leading-[1.6] text-muted-foreground max-w-3xl animate-fade-in">
+        <p className="mt-4 text-muted-foreground max-w-3xl animate-fade-in">
           {pub.abstract}
         </p>
       )}
@@ -111,7 +111,7 @@ const Publications = () => {
             <button
               key={t}
               onClick={() => setType(t)}
-              className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+              className={`small-text px-3 py-1 rounded-full border transition-colors ${
                 type === t ? "bg-primary text-primary-foreground border-primary" : "bg-secondary text-primary border-border hover:border-primary"
               }`}
             >
@@ -123,7 +123,7 @@ const Publications = () => {
           <div className="flex flex-wrap gap-2">
             <button
               onClick={() => setTag(null)}
-              className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+              className={`small-text px-3 py-1 rounded-full border transition-colors ${
                 !tag ? "bg-secondary text-primary border-primary" : "bg-secondary text-primary border-border hover:border-primary"
               }`}
             >
@@ -133,7 +133,7 @@ const Publications = () => {
               <button
                 key={t}
                 onClick={() => setTag(t === tag ? null : t)}
-                className={`px-3 py-1 rounded-full text-xs font-medium border transition-colors ${
+                className={`small-text px-3 py-1 rounded-full border transition-colors ${
                   tag === t ? "bg-secondary text-primary border-primary" : "bg-secondary text-primary border-border hover:border-primary"
                 }`}
               >
@@ -150,7 +150,7 @@ const Publications = () => {
 
       {grouped.map(([year, pubs]) => (
         <section key={year} className="mb-10">
-          <h2 className="text-2xl font-display font-semibold mb-2 text-accent">{year}</h2>
+          <h2 className="small-text mb-2 text-accent">{year}</h2>
           <div>
             {pubs.map((p) => (
               <PubItem key={p.slug} pub={p} myName={about.name} />

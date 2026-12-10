@@ -18,7 +18,7 @@ const Projects = () => {
           <Card key={p.slug} className="shadow-none overflow-hidden">
             {p.cover && (
               <div className="bg-gradient-hero">
-                <img src={p.cover} alt={p.title} className="w-full h-auto object-contain" />
+                <img src={p.cover} alt={p.title} className="w-full h-[280px] object-cover" />
               </div>
             )}
             <CardContent className="p-6 md:p-8">
@@ -26,7 +26,7 @@ const Projects = () => {
               <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
 
               {p.collaborators && p.collaborators.length > 0 && (
-                <p className="text-sm text-muted-foreground mb-4">
+                <p className="small-text text-muted-foreground mb-4">
                   With {p.collaborators.join(", ")}
                 </p>
               )}
@@ -34,7 +34,7 @@ const Projects = () => {
               {p.tags.length > 0 && (
                 <div className="flex flex-wrap gap-1.5 mb-4">
                   {p.tags.map((t) => (
-                    <Badge key={t} variant="secondary" className="sticker text-xs">{t}</Badge>
+                    <Badge key={t} variant="secondary" className="sticker ">{t}</Badge>
                   ))}
                 </div>
               )}
@@ -52,7 +52,7 @@ const Projects = () => {
                         href={it.url}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="sticker text-xs hover:opacity-80 transition-opacity"
+                        className="sticker hover:opacity-80 transition-opacity"
                       >
                         {it.label}
                       </a>
