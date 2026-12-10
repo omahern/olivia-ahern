@@ -28,7 +28,7 @@ const Projects = () => {
               <p className="text-muted-foreground mb-4 max-w-[70ch]" dangerouslySetInnerHTML={{ __html: p.summary }} />
 
               {p.collaborators && p.collaborators.length > 0 && (
-                <p className="small-text text-muted-foreground mb-4">
+                <p className="text-muted-foreground mb-4">
                   With {p.collaborators.join(", ")}
                 </p>
               )}

@@ -34,7 +34,7 @@ const ProjectDetail = () => {
       <p className="max-w-[70ch] text-muted-foreground mb-6 ">{project.summary}</p>
 
       {project.collaborators && project.collaborators.length > 0 && (
-        <p className="small-text text-muted-foreground mb-6">
+        <p className="text-muted-foreground mb-6">
           With {project.collaborators.join(", ")}
         </p>
       )}

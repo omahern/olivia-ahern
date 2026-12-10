@@ -6,7 +6,8 @@ export const ResearchMedia = ({ project }: { project: Project }) =>
     <video
       aria-label="Trophic Cascades movie"
       src={movie.url}
-      controls
+      autoPlay
+      loop
       playsInline
       muted
       preload="metadata"

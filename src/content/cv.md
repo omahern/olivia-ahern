@@ -9,7 +9,7 @@ education:
     institution: "College of Charleston"
     year: "2009 – 2013"
 positions:
-  - title: "Postdoctoral Scientist"
+  - title: "Research Scientist"
     institution: "Ecosystems Center, Marine Biological Laboratory (Advisors: Joseph Vallino, Julie Huber)"
     year: "2021 – present"
   - title: "Guest Investigator"

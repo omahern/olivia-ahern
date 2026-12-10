@@ -1,7 +1,7 @@
 ---
 name: "Dr. Olivia M. Ahern"
 publicationName: "Publishes as Olivia M. Ahern · Married name: Olivia Ahern Schmidt"
-role: "Postdoctoral Scientist"
+role: "Research Scientist"
 affiliation: "The Ecosystems Center | Marine Biological Laboratory"
 tagline: "Linking marine microbes to the rates that drive ocean carbon cycling."
 email: "oahern@mbl.edu"
@@ -27,4 +27,4 @@ links:
   researchgate: "https://www.researchgate.net/profile/Olivia-Ahern"
 ---
 
-I'm a microbial ecologist who uses stable isotope probing to link marine microbes to the rates that drive ocean carbon cycling. I'm a Postdoctoral Scientist at the MBL Ecosystems Center and Guest Investigator at WHOI.
+I am a microbial ecologist who links individual microbes to rates at which they consume, transform, and exchange substrates using RNA- and DNA-quantitative stable isotope probing (qSIP), 'omics, physiological measurements, and modeling.

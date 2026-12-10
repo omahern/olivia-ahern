@@ -5,7 +5,6 @@ import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import portrait from "@/assets/portrait.jpg";
-import microscopy from "@/assets/trotula.png";
 import { ResearchMedia } from "@/components/ResearchMedia";
 import { ResourceLinks } from "@/components/ResourceLinks";
 
@@ -31,16 +30,16 @@ const Index = () => {
       <section id="about">
         <div className="container py-6 md:py-8">
           <div className="max-w-5xl">
-            <div className="grid grid-cols-1 sm:grid-cols-[180px_1fr] items-center gap-5 md:gap-10">
-              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-[180px] rounded-2xl object-cover" />
+            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center gap-5 md:gap-10">
+              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
               <div>
-                <h1 className="site-name mb-2">{about.name}</h1>
-                <p className="small-text text-muted-foreground mb-3">{about.publicationName}</p>
-                <div className="small-text text-muted-foreground space-y-1 mb-4">
+                <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
+                <p className="text-base leading-relaxed text-slate-600 mb-3">{about.publicationName}</p>
+                <div className="text-base leading-relaxed text-slate-600 space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
                   <p>Guest Investigator | Marine Chemistry &amp; Geochemistry | Woods Hole Oceanographic Institution</p>
                 </div>
-                <p className="body-text text-foreground">{about.tagline}</p>
+                <p className="text-lg text-foreground">{about.tagline}</p>
               </div>
             </div>
             <div className="flex flex-wrap items-center gap-3 mt-5">
@@ -54,25 +53,13 @@ const Index = () => {
           </div>
         </div>
 
-        {/* About body */}
-        <div className="container pb-4">
-          <div className="grid md:grid-cols-[2fr_1fr_1fr] gap-6 bg-card rounded-3xl p-4 md:p-6 border border-border">
-            <div className="[&_p]:my-0"><Markdown>{about.body}</Markdown></div>
-            <div>
-              <h2 className="card-title mb-2">Interests</h2>
-              <ul className="space-y-1 small-text text-muted-foreground">{about.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
-            </div>
-            <div>
-              <h2 className="card-title mb-2">Education</h2>
-              <ul className="space-y-2 small-text text-muted-foreground">{about.education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
-            </div>
-          </div>
-        </div>
       </section>
 
-      <section className="container py-6 md:py-8" aria-labelledby="questions-title">
-        <h2 id="questions-title" className="section-heading mb-5">Central questions</h2>
-        <ol className="grid md:grid-cols-3 gap-6">
+      <section id="about-me" className="container py-6 md:py-8" aria-labelledby="about-title">
+        <h2 id="about-title" className="section-heading mb-4">About me</h2>
+        <div className="[&_p]:my-0 mb-6"><Markdown>{about.body}</Markdown></div>
+        <h3 id="questions-title" className="card-title mb-4">Central questions</h3>
+        <ol className="grid md:grid-cols-3 gap-6" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
             <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
               <span className="site-name text-primary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
@@ -82,7 +69,16 @@ const Index = () => {
         </ol>
       </section>
 
-      <img src={microscopy} alt="Diatom and FISH microscopy" className="w-full h-[240px] md:h-[320px] object-cover my-4" />
+      <div className="container grid md:grid-cols-2 gap-6 py-6 md:py-8">
+        <section className="bg-card rounded-2xl border border-border p-6" aria-labelledby="interests-title">
+          <h2 id="interests-title" className="section-heading mb-4">Interests</h2>
+          <ul className="space-y-1 text-muted-foreground">{about.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
+        </section>
+        <section className="bg-card rounded-2xl border border-border p-6" aria-labelledby="education-title">
+          <h2 id="education-title" className="section-heading mb-4">Education</h2>
+          <ul className="space-y-2 text-muted-foreground">{about.education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+        </section>
+      </div>
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
@@ -147,7 +143,7 @@ const Index = () => {
         <div className="max-w-5xl bg-card rounded-2xl p-5 border border-border flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="section-heading mb-1">CV</h2>
-            <p className="small-text text-muted-foreground">Curriculum vitae · December 9, 2026</p>
+            <p className="text-muted-foreground">Curriculum vitae · December 9, 2026</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>
