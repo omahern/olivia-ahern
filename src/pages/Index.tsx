@@ -5,6 +5,9 @@ import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import portrait from "@/assets/portrait.jpg";
+import microscopy from "@/assets/trotula.png";
+import { ResearchMedia } from "@/components/ResearchMedia";
+import { ResourceLinks } from "@/components/ResourceLinks";
 
 const linkIcon = (key: string) => {
   switch (key) {
@@ -40,10 +43,7 @@ const Index = () => {
                 <p className="body-text text-foreground">{about.tagline}</p>
               </div>
             </div>
-            <div className="flex flex-wrap gap-2 mt-6 mb-5">
-              {about.interests.map((interest) => <span key={interest} className="sticker">{interest}</span>)}
-            </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 mt-5">
               <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
               {Object.entries(about.links).map(([key, url]) => (
                 <Button key={key} variant="outline" size="icon" asChild aria-label={key} className="rounded-full text-primary">
@@ -56,12 +56,33 @@ const Index = () => {
 
         {/* About body */}
         <div className="container pb-4">
-          <div className="max-w-[calc(70ch+3rem)] mx-auto bg-card rounded-3xl p-4 md:p-6 border border-border [&_p]:my-2 [&_ul]:my-2 [&_li]:my-0">
-            
-            <Markdown>{about.body}</Markdown>
+          <div className="grid md:grid-cols-[2fr_1fr_1fr] gap-6 bg-card rounded-3xl p-4 md:p-6 border border-border">
+            <div className="[&_p]:my-0"><Markdown>{about.body}</Markdown></div>
+            <div>
+              <h2 className="card-title mb-2">Interests</h2>
+              <ul className="space-y-1 small-text text-muted-foreground">{about.interests.map((interest) => <li key={interest}>{interest}</li>)}</ul>
+            </div>
+            <div>
+              <h2 className="card-title mb-2">Education</h2>
+              <ul className="space-y-2 small-text text-muted-foreground">{about.education.map((entry) => <li key={entry}>{entry}</li>)}</ul>
+            </div>
           </div>
         </div>
       </section>
+
+      <section className="container py-6 md:py-8" aria-labelledby="questions-title">
+        <h2 id="questions-title" className="section-heading mb-5">Central questions</h2>
+        <ol className="grid md:grid-cols-3 gap-6">
+          {about.questions.map((question, index) => (
+            <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
+              <span className="site-name text-primary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <p>{question}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <img src={microscopy} alt="Diatom and FISH microscopy" className="w-full h-[240px] md:h-[320px] object-cover my-4" />
 
       {/* PROJECTS */}
       <section id="projects" className="scroll-mt-20">
@@ -80,11 +101,7 @@ const Index = () => {
               <div key={p.slug} className="group block">
                 <div className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 h-full flex flex-col">
                   <div className="bg-muted">
-                    <img
-                      src={p.cover || "/placeholder.svg"}
-                      alt={p.title}
-                      className="w-full h-[280px] object-cover"
-                    />
+                    <ResearchMedia project={p} />
                   </div>
                   <div className="p-7 flex flex-col flex-1">
                     <h3 className="card-title mb-3">{p.title}</h3>
@@ -104,6 +121,7 @@ const Index = () => {
                         ))}
                       </div>
                     )}
+                    <ResourceLinks code={p.links.github} data={p.links.data} />
                   </div>
                 </div>
               </div>

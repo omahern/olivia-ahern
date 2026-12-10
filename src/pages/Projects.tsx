@@ -2,6 +2,8 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Markdown } from "@/components/Markdown";
 import { getProjects } from "@/lib/content";
+import { ResearchMedia } from "@/components/ResearchMedia";
+import { ResourceLinks } from "@/components/ResourceLinks";
 
 const Projects = () => {
   const projects = getProjects();
@@ -18,7 +20,7 @@ const Projects = () => {
           <Card key={p.slug} className="shadow-none overflow-hidden">
             {p.cover && (
               <div className="bg-gradient-hero">
-                <img src={p.cover} alt={p.title} className="w-full h-[280px] object-cover" />
+                <ResearchMedia project={p} />
               </div>
             )}
             <CardContent className="p-6 md:p-8">
@@ -44,7 +46,6 @@ const Projects = () => {
                   {(() => {
                     const items: { label: string; url: string }[] = [];
                     if (p.links.website) items.push({ label: "Website", url: p.links.website });
-                    if (p.links.github) items.push({ label: "Code", url: p.links.github });
                     if (p.papers) items.push(...p.papers);
                     return items.map((it, i) => (
                       <a
@@ -60,6 +61,8 @@ const Projects = () => {
                   })()}
                 </div>
               )}
+
+              <ResourceLinks code={p.links.github} data={p.links.data} />
 
               {p.body.trim() && (
                 <div className="prose-content">

@@ -5,7 +5,9 @@ cover: "/bioreactors.jpg"
 tags: []
 status: "Completed"
 collaborators: ["Julie Huber", "Joseph Vallino"]
-links: {}
+links:
+  github: "#code-url"
+  data: "#data-url"
 papers:
   - label: "Modeling Paper"
     url: "https://royalsocietypublishing.org/rsfs/article/15/6/20250023/366159/Deriving-microbial-food-web-structure-by"

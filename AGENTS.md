@@ -6,3 +6,4 @@
 - Use the CV asset pointer for navigation and downloads; `/cv` redirects to the same PDF to preserve existing bookmarks without a duplicate CV.
 
 - Use only the shared Inter `site-name`, `section-heading`, `card-title`, `body-text`/`publication-title`, and `small-text` styles for page typography; shared buttons and badges use `small-text`, and prose stays within 70ch to avoid inconsistent overrides.
+- Render research media through `ResearchMedia` on all research views, so the Trophic Cascades movie stays consistent; use `ResourceLinks` for Code/Data, keeping placeholder destinations inactive until supplied.

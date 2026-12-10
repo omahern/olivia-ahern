@@ -15,6 +15,7 @@ export interface Publication {
     doi?: string;
     arxiv?: string;
     code?: string;
+    data?: string;
     bibtex?: string;
   };
   abstract: string;
@@ -28,7 +29,7 @@ export interface Project {
   tags: string[];
   status: string;
   collaborators?: string[];
-  links: { website?: string; github?: string };
+  links: { website?: string; github?: string; data?: string };
   papers?: { label: string; url: string }[];
   body: string;
 }
@@ -41,6 +42,8 @@ export interface About {
   email: string;
   location?: string;
   interests: string[];
+  education: string[];
+  questions: string[];
   links: Record<string, string>;
   body: string;
 }

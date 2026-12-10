@@ -1,7 +1,9 @@
 import { FileText, Link as LinkIcon } from "lucide-react";
 import type { Publication } from "@/lib/content";
+import { ResourceLinks } from "./ResourceLinks";
 
 export const PublicationLinks = ({ publication }: { publication: Publication }) => (
+  <>
   <div className="flex flex-wrap gap-3 mt-3 small-text ">
     {[
       { label: "DOI", url: publication.links.doi, icon: LinkIcon },
@@ -13,4 +15,6 @@ export const PublicationLinks = ({ publication }: { publication: Publication }) 
       </a>
     ))}
   </div>
+  <ResourceLinks code={publication.links.code} data={publication.links.data} />
+  </>
 );

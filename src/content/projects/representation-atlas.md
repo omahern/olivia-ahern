@@ -5,7 +5,9 @@ cover: "/trotula.png"
 tags: []
 status: "Active"
 collaborators: ["Tatiana Rynearson", "Dana Hunt"]
-links: {}
+links:
+  github: "#code-url"
+  data: "#data-url"
 papers:
   - label: "Journal article on diatom phycosphere and host genetics"
     url: "https://www.pnas.org/doi/10.1073/pnas.2105207118"
