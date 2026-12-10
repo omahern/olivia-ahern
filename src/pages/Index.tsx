@@ -57,7 +57,7 @@ const Index = () => {
 
       <section id="about-me" className="container py-6 md:py-8" aria-labelledby="about-title">
         <h2 id="about-title" className="section-heading mb-4">About me</h2>
-        <div className="[&_p]:my-0"><Markdown>{about.body}</Markdown></div>
+        <div className="[&_p]:my-0 [&_p]:mx-auto text-center"><Markdown>{about.body}</Markdown></div>
       </section>
 
       <div className="container grid md:grid-cols-2 gap-4 md:gap-6 py-3 md:py-4">
