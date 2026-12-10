@@ -22,9 +22,9 @@ links:
 
 I am a biological oceanographer studying the microscale interactions that shape life in the sea. My research uses molecular tools and modeling to understand
 
-- how bacteria interact with other microbes,
-- how those interactions structure microbial food webs, and
-- how they ultimately influence carbon and nutrient cycling in the ocean.
+- How do organisms interact, and how specific are these interactions? 
+- What drives these interactions and how do they evolve? 
+- Can we link these processes to biogeochemical rates?
 
 As a postdoctoral scientist working with both [Joseph Vallino](http://eco37.mbl.edu/) at the [MBL](https://www.mbl.edu/) and [Julie Huber](https://www2.whoi.edu/staff/jhuber/lab-group/) at [WHOI](https://www.whoi.edu/), I combine RNA stable isotope probing, metagenomics, and thermodynamic-based modeling to untangle predator–prey connectivity, consumer-resource dynamics, and substrate preferences in marine microbial communities.
 
