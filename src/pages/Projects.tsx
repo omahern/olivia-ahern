@@ -18,7 +18,7 @@ const Projects = () => {
       <div className="space-y-10 max-w-4xl">
         {projects.map((p) => (
           <Card key={p.slug} className="shadow-none overflow-hidden">
-            {p.cover && (
+            {(p.cover || p.video) && (
               <div className="bg-gradient-hero">
                 <ResearchMedia project={p} />
               </div>

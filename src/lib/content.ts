@@ -26,6 +26,8 @@ export interface Project {
   title: string;
   summary: string;
   cover?: string;
+  video?: string;
+  order?: number;
   tags: string[];
   status: string;
   collaborators?: string[];
@@ -129,6 +131,8 @@ export const getProjects = (): Project[] =>
       title: data.title,
       summary: data.summary,
       cover: data.cover,
+      video: data.video,
+      order: data.order,
       tags: data.tags || [],
       status: data.status,
       collaborators: data.collaborators,
@@ -136,7 +140,7 @@ export const getProjects = (): Project[] =>
       papers: data.papers || [],
       body: content,
     } as Project;
-  });
+  }).sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
 
 export const getProject = (slug: string) =>
   getProjects().find((p) => p.slug === slug);

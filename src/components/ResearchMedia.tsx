@@ -1,11 +1,14 @@
 import type { Project } from "@/lib/content";
-import movie from "@/assets/trophic-cascades.mp4.asset.json";
+import trophicMovie from "@/assets/trophic-cascades.mp4.asset.json";
+import chemostatMovie from "@/assets/chemostat-sip.mp4.asset.json";
+
+const videos: Record<string, string> = { trophic: trophicMovie.url, chemostat: chemostatMovie.url };
 
 export const ResearchMedia = ({ project }: { project: Project }) =>
-  project.slug === "grammar-induction" ? (
+  project.video && videos[project.video] ? (
     <video
-      aria-label="Trophic Cascades movie"
-      src={movie.url}
+      aria-label={`${project.title} movie`}
+      src={videos[project.video]}
       autoPlay
       loop
       playsInline

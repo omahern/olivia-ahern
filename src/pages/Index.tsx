@@ -22,7 +22,7 @@ const linkIcon = (key: string) => {
 
 const Index = () => {
   const about = getAbout();
-  const projects = getProjects().slice(0, 3);
+  const projects = getProjects();
 
   return (
     <>
@@ -30,8 +30,8 @@ const Index = () => {
       <section id="about">
         <div className="container py-6 md:py-8">
           <div className="max-w-5xl">
-            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center gap-5 md:gap-10">
-              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
+            <div className="grid grid-cols-1 md:grid-cols-[256px_1fr] items-center justify-items-center md:justify-items-start gap-5 md:gap-10">
+              <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl mx-auto" />
               <div>
                 <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
                 <p className="text-base leading-relaxed text-slate-600 mb-3">{about.publicationName}</p>
@@ -75,7 +75,7 @@ const Index = () => {
         <h2 id="questions-title" className="section-heading mb-4">Research questions</h2>
         <ol className="grid md:grid-cols-3 gap-6" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
-            <li key={question} className="flex gap-4 items-start border-t border-border pt-4">
+            <li key={question} className="flex flex-col items-center gap-2 border-t border-border pt-4">
               <span className="site-name text-primary" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <p>{question}</p>
             </li>
@@ -95,7 +95,7 @@ const Index = () => {
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
-          <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+          <div className="grid gap-8 md:grid-cols-2">
             {projects.map((p) => (
               <div key={p.slug} className="group block">
                 <div className="bg-card rounded-3xl overflow-hidden border border-border transition-all duration-300 h-full flex flex-col">

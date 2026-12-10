@@ -82,7 +82,7 @@ export const Layout = () => {
         </nav>
       </header>
 
-      <main className="flex-1 animate-fade-in">
+      <main className="flex-1 animate-fade-in text-center [&_.flex]:justify-center [&_.max-w-5xl]:mx-auto [&_.max-w-4xl]:mx-auto [&_.max-w-3xl]:mx-auto [&_.max-w-2xl]:mx-auto [&_p]:mx-auto [&_.prose-content]:mx-auto">
         <Outlet />
       </main>
 
