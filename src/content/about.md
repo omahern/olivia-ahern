@@ -2,7 +2,7 @@
 name: "Dr. Olivia M. Ahern"
 publicationName: "Publishes as Olivia M. Ahern · Married name: Olivia Ahern Schmidt"
 role: "Research Scientist"
-affiliation: "The Ecosystems Center | Marine Biological Laboratory"
+affiliation: "The Ecosystems Center | MBL"
 tagline: "Linking marine microbes to the rates that drive ocean carbon cycling."
 email: "oahern@mbl.edu"
 location: "Woods Hole, MA"

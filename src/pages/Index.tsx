@@ -37,7 +37,7 @@ const Index = () => {
                 <p className="text-base leading-relaxed text-slate-600 mb-3">{about.publicationName}</p>
                 <div className="text-base leading-relaxed text-slate-600 space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
-                  <p>Guest Investigator | Marine Chemistry &amp; Geochemistry | Woods Hole Oceanographic Institution</p>
+                  <p>Guest Investigator | MC&amp;G | WHOI</p>
                 </div>
                 <p className="text-lg text-foreground">{about.tagline}</p>
               </div>
