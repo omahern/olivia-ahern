@@ -100,7 +100,7 @@ const Index = () => {
           <div className="space-y-12">
             {projects.map((p, i) => (
               <article key={p.slug} className={`grid gap-4 md:gap-8 items-start ${i % 2 === 0 ? "md:grid-cols-[38%_1fr]" : "md:grid-cols-[1fr_38%]"}`}>
-                <figure className={`flex ${i % 2 === 0 ? "md:justify-start" : "md:order-2 md:justify-end"}`}>
+                <figure className={`flex md:justify-center ${i % 2 === 0 ? "" : "md:order-2"}`}>
                   <ResearchMedia project={p} natural />
                 </figure>
                 <div>
