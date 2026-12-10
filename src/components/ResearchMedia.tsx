@@ -1,14 +1,22 @@
 import { publicUrl, type Project } from "@/lib/content";
 import trophicMovie from "@/assets/trophic-cascades.mp4.asset.json";
 import chemostatMovie from "@/assets/chemostat-sip.mp4.asset.json";
+import { assetUrl } from "@/lib/assets";
+import { useState } from "react";
 
-const videos: Record<string, string> = { trophic: trophicMovie.url, chemostat: chemostatMovie.url };
+const videos = { trophic: trophicMovie, chemostat: chemostatMovie };
 
-export const ResearchMedia = ({ project, natural = false }: { project: Project; natural?: boolean }) =>
-  project.video && videos[project.video] ? (
+export const ResearchMedia = ({ project, natural = false }: { project: Project; natural?: boolean }) => {
+  const [paused, setPaused] = useState(true);
+  const movie = videos[project.video as keyof typeof videos];
+  return movie ? (
     <video
       aria-label={`${project.title} movie`}
-      src={videos[project.video]}
+      src={assetUrl(movie)}
+      poster={publicUrl(`/media/${movie.original_filename.replace(/\.mp4$/, ".jpg")}`)}
+      controls={paused}
+      onPlay={() => setPaused(false)}
+      onPause={() => setPaused(true)}
       autoPlay
       loop
       playsInline
@@ -19,3 +27,4 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
   ) : (
     <img src={project.cover || publicUrl("/placeholder.svg")} alt={project.title} className={natural ? "w-auto max-w-full max-h-[260px] h-auto rounded-lg" : "w-full aspect-[16/9] object-cover"} />
   );
+};

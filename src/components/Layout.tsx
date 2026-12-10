@@ -3,6 +3,9 @@ import { useEffect } from "react";
 
 import { getAbout } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
+import { assetUrl } from "@/lib/assets";
+
+const cvUrl = assetUrl(cvAsset);
 import { cn } from "@/lib/utils";
 
 const sectionAnchors = [
@@ -34,7 +37,7 @@ export const Layout = () => {
               ? sectionAnchors.map((item) => (
                   <a
                     key={item.id}
-                    href={item.id === "cv" ? cvAsset.url : `#${item.id}`}
+                    href={item.id === "cv" ? cvUrl : `#${item.id}`}
                     target={item.id === "cv" ? "_blank" : undefined}
                     rel={item.id === "cv" ? "noopener noreferrer" : undefined}
                     className="pr-6 py-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary squish"
@@ -43,7 +46,7 @@ export const Layout = () => {
                   </a>
                 ))
               : pageLinks.map((item) => item.to === "/cv" ? (
-                  <a key={item.to} href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="pr-6 py-2 text-primary">CV</a>
+                  <a key={item.to} href={cvUrl} target="_blank" rel="noopener noreferrer" className="pr-6 py-2 text-primary">CV</a>
                 ) : (
                   <NavLink
                     key={item.to}
@@ -70,7 +73,7 @@ export const Layout = () => {
             {(onHome ? sectionAnchors.map(s => ({ to: `#${s.id}`, label: s.label })) : pageLinks.map(p => ({ to: p.to, label: p.label }))).map((item) => (
               <a
                 key={item.to}
-                href={item.to === "#cv" || item.to === "/cv" ? cvAsset.url : item.to}
+                href={item.to === "#cv" || item.to === "/cv" ? cvUrl : item.to}
                 target={item.label === "CV" ? "_blank" : undefined}
                 rel={item.label === "CV" ? "noopener noreferrer" : undefined}
                 className="pr-6 py-1.5 rounded-full whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-secondary"

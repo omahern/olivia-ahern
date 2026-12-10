@@ -4,6 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
+import { assetUrl } from "@/lib/assets";
+
+const cvUrl = assetUrl(cvAsset);
 import portrait from "@/assets/portrait.jpg";
 import { ResearchMedia } from "@/components/ResearchMedia";
 import { ResourceLinks } from "@/components/ResourceLinks";
@@ -141,8 +144,8 @@ const Index = () => {
             <p className="text-muted-foreground">Curriculum vitae · December 9, 2026</p>
           </div>
           <div className="flex flex-wrap gap-3">
-            <a href={cvAsset.url} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>
-            <Button asChild variant="outline" className="text-primary"><a href={cvAsset.url} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
+            <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>
+            <Button asChild variant="outline" className="text-primary"><a href={cvUrl} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
           </div>
         </div>
       </section>
