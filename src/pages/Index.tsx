@@ -37,7 +37,6 @@ const Index = () => {
               <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
               <div>
                 <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
-                <p className="text-base leading-relaxed text-slate-600 mb-3">{about.publicationName}</p>
                 <div className="text-base leading-relaxed text-slate-600 space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
                   <p>Guest Investigator | MC&amp;G | WHOI</p>
@@ -60,7 +59,7 @@ const Index = () => {
 
       <section id="about-me" className="container py-6 md:py-8" aria-labelledby="about-title">
         <h2 id="about-title" className="section-heading mb-4">About me</h2>
-        <div className="[&_p]:my-0 [&_p]:mx-auto text-center"><Markdown>{about.body}</Markdown></div>
+        <div className="[&_p]:my-0"><Markdown>{about.body}</Markdown></div>
       </section>
 
       <div className="container grid md:grid-cols-2 gap-4 md:gap-6 py-3 md:py-4">
@@ -142,6 +141,7 @@ const Index = () => {
           <div>
             <h2 className="section-heading mb-1">CV</h2>
             <p className="text-muted-foreground">Curriculum vitae · December 9, 2026</p>
+            <p className="small-text text-muted-foreground mt-1">{about.publicationName}</p>
           </div>
           <div className="flex flex-wrap gap-3">
             <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>

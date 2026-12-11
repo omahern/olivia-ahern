@@ -2,9 +2,9 @@ import { describe, expect, it } from "vitest";
 import { getProjects, getPublications } from "./content";
 
 describe("research project media", () => {
-  it("shows the chemostat figure instead of the chemostat video", () => {
+  it("shows the experimental design figure instead of the chemostat video", () => {
     const sip = getProjects().find((project) => project.slug === "sip-methods");
-    expect(sip?.image).toBe("chemostat-figure");
+    expect(sip?.image).toBe("sip-figure");
     expect(sip?.video).toBeUndefined();
   });
 });

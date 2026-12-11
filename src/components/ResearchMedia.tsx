@@ -1,12 +1,12 @@
 import { publicUrl, type Project } from "@/lib/content";
 import trophicMovie from "@/assets/trophic-cascades.mp4.asset.json";
 import chemostatMovie from "@/assets/chemostat-sip.mp4.asset.json";
-import chemostatFigure from "@/assets/chemostat-sip-figure.jpg.asset.json";
+import sipFigure from "@/assets/sip-methods-figure.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 import { useState } from "react";
 
 const videos = { trophic: trophicMovie, chemostat: chemostatMovie };
-const figures = { "chemostat-figure": chemostatFigure };
+const figures = { "sip-figure": sipFigure };
 
 export const ResearchMedia = ({ project, natural = false }: { project: Project; natural?: boolean }) => {
   const [paused, setPaused] = useState(true);

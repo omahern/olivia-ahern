@@ -5,7 +5,7 @@ role: "Research Scientist"
 affiliation: "The Ecosystems Center | MBL"
 tagline: "Linking marine microbial interactions to the rates that drive ocean carbon cycling."
 email: "oahern@mbl.edu"
-location: "Woods Hole, MA"
+location: ""
 interests:
   - "stable isotope probing (qSIP)"
   - "microbial interactions"

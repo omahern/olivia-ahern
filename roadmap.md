@@ -8,3 +8,8 @@
 - [x] Replace the chemostat video with the uploaded experimental design figure.
 - [x] Improve the homepage portrait: tighter crop, light sharpening, matching link-preview image.
 - [x] Remove rounded corners from research project photos.
+- [x] Replace the SIP project image with the figure from for_website.pdf (figure only, no caption text).
+- [x] Uncrop the homepage portrait a bit so the clean bench behind shows.
+- [x] Left-align the About me paragraph (remove its centering).
+- [x] Move the "Publishes as Olivia M. Ahern · AKA Olivia Ahern Schmidt" line to the bottom of the page, near the CV.
+- [x] Remove the "Woods Hole, MA" location label from the page.
