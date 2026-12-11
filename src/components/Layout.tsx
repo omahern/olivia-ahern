@@ -94,7 +94,6 @@ export const Layout = () => {
           <p>
             © {new Date().getFullYear()} {about.name}
           </p>
-          <p>Made with curiosity ✦ updated {new Date().toLocaleDateString()}</p>
         </div>
       </footer>
     </div>
