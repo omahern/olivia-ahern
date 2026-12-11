@@ -15,3 +15,4 @@
 - [x] Remove the "Woods Hole, MA" location label from the page.
 - [x] Get in touch line -> "Open to collaborations, questions, and a coffee."
 - [x] og:image:height corrected to 750 to match the live preview picture
+- [x] Remove the whole Get in touch section from the home page

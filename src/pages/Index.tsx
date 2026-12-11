@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download, MapPin } from "lucide-react";
+import { Github, Twitter, Linkedin, GraduationCap, ArrowRight, Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
@@ -146,24 +146,6 @@ const Index = () => {
           <div className="flex flex-wrap gap-3">
             <a href={cvUrl} target="_blank" rel="noopener noreferrer" className="small-text text-primary underline underline-offset-4">View CV (PDF)</a>
             <Button asChild variant="outline" className="text-primary"><a href={cvUrl} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
-          </div>
-        </div>
-      </section>
-
-      {/* CONTACT */}
-      <section id="contact" className="container py-6 md:py-8 scroll-mt-20">
-        <div className="max-w-5xl">
-          <h2 className="section-heading mb-3">Get in touch</h2>
-          <p className="mb-4 text-muted-foreground max-w-2xl">
-            Open to collaborations, questions, and a coffee.
-          </p>
-          <div className="flex flex-wrap gap-3 items-center">
-            <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
-            {about.location && (
-              <span className="sticker">
-                <MapPin className="size-4 mr-2" /> {about.location}
-              </span>
-            )}
           </div>
         </div>
       </section>
