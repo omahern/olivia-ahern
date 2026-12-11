@@ -21,3 +21,4 @@
 - [x] Line the desktop hero photo and name up with the sections below
 - [x] Make the SIP figure clickable to open full size
 - [x] Put "Olivia M. Ahern" in the top menu bar
+- [x] Add the new paragraph to About me

@@ -28,3 +28,5 @@ links:
 ---
 
 I am a microbial ecologist who links individual microbes to rates at which they consume, transform, and exchange substrates using RNA- and DNA-quantitative stable isotope probing (qSIP), 'omics, physiological measurements, and modeling.
+
+At the Marine Biological Laboratory's Ecosystems Center, I work with Joe Vallino and Julie Huber (WHOI) to trace how carbon moves through microbial food webs. I earned my PhD at the University of Rhode Island's Graduate School of Oceanography, where I showed that a diatom's genotype shapes its bacterial microbiome. My fieldwork has taken me from Cape Cod ponds to the Southern Ocean.
