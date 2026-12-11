@@ -18,7 +18,9 @@
 - [x] Phone banner: taller crop with the whole porthole plus full height above and below, 359px on phones
 
 ## Open
-- [ ] Generate and check the GitHub Pages sitemap
-- [ ] Prerender public pages and verify content with JavaScript disabled
-- [ ] Submit the live sitemap to the verified Search Console property
+- [x] Generate and check the GitHub Pages sitemap
+- [x] Prerender public pages and verify content with JavaScript disabled
+- [x] Submit the sitemap address to the verified Search Console property (Google accepted submission)
+- [ ] Confirm Google can fetch the sitemap after GitHub Pages deploys this commit
 - [ ] Request indexing in Search Console (requires the user's direct action)
+- [x] Add the supplied WHOI, MBL and CBIOMES search references without hidden links
