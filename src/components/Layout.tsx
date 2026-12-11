@@ -38,7 +38,7 @@ export const Layout = () => {
                     href={item.id === "cv" ? cvUrl : `#${item.id}`}
                     target={item.id === "cv" ? "_blank" : undefined}
                     rel={item.id === "cv" ? "noopener noreferrer" : undefined}
-                    className="pr-6 py-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary squish"
+                    className="pr-6 py-2 rounded-full text-primary hover:bg-secondary squish"
                   >
                     {item.label}
                   </a>
@@ -54,7 +54,7 @@ export const Layout = () => {
                         "pr-6 py-2 rounded-full squish",
                         isActive
                           ? "bg-primary text-primary-foreground"
-                          : "text-muted-foreground hover:text-foreground hover:bg-secondary"
+                          : "text-primary hover:bg-secondary"
                       )
                     }
                   >
@@ -74,7 +74,7 @@ export const Layout = () => {
                 href={item.to === "#cv" || item.to === "/cv" ? cvUrl : item.to}
                 target={item.label === "CV" ? "_blank" : undefined}
                 rel={item.label === "CV" ? "noopener noreferrer" : undefined}
-                className="pr-6 py-1.5 rounded-full whitespace-nowrap text-muted-foreground hover:text-foreground hover:bg-secondary"
+                className="pr-6 py-1.5 rounded-full whitespace-nowrap text-primary hover:bg-secondary"
               >
                 {item.label}
               </a>
@@ -87,8 +87,8 @@ export const Layout = () => {
         <Outlet />
       </main>
 
-      <footer className="mt-8 bg-[#0B2545] text-white">
-        <div className="container py-10 small-text text-white flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
+      <footer className="mt-8 bg-heading text-primary-foreground">
+        <div className="container py-10 small-text text-primary-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
         </div>
       </footer>
     </div>

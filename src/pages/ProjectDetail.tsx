@@ -22,7 +22,7 @@ const ProjectDetail = () => {
 
   return (
     <article className="container py-12 md:py-16 max-w-3xl">
-      <Link to="/projects" className="small-text inline-flex items-center gap-1 text-muted-foreground hover:text-primary mb-6 transition-colors">
+      <Link to="/projects" className="small-text inline-flex items-center gap-1 text-primary mb-6 transition-colors">
         <ArrowLeft className="size-4" /> All research
       </Link>
       {project.tags.length > 0 && (

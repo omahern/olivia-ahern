@@ -37,7 +37,7 @@ const Index = () => {
               <img src={portrait} alt={`Portrait of ${about.name}`} className="w-64 h-64 object-cover rounded-2xl" />
               <div>
                 <h1 className="text-4xl font-bold mb-2">{about.name}</h1>
-                <div className="text-base leading-relaxed text-slate-600 space-y-1 mb-4">
+                <div className="text-base leading-relaxed text-foreground space-y-1 mb-4">
                   <p>{about.role} | {about.affiliation}</p>
                   <p>Guest Investigator | MC&amp;G | WHOI</p>
                 </div>
@@ -64,22 +64,22 @@ const Index = () => {
 
       <div className="container grid md:grid-cols-2 gap-4 md:gap-6 py-3 md:py-4">
         <section aria-labelledby="interests-title">
-          <h2 id="interests-title" className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-2">Interests</h2>
-          <ul className="space-y-1">{about.interests.map((interest) => <li className="text-sm text-slate-700" key={interest}>{interest}</li>)}</ul>
+          <h2 id="interests-title" className="text-sm font-semibold uppercase tracking-wide text-label mb-2">Interests</h2>
+          <ul className="space-y-1">{about.interests.map((interest) => <li className="text-sm text-foreground" key={interest}>{interest}</li>)}</ul>
         </section>
         <section aria-labelledby="education-title">
-          <h2 id="education-title" className="text-sm font-semibold uppercase tracking-wide text-slate-500 mb-2">Education</h2>
-          <ul className="space-y-1">{about.education.map((entry) => <li className="text-sm text-slate-700" key={entry}>{entry}</li>)}</ul>
+          <h2 id="education-title" className="text-sm font-semibold uppercase tracking-wide text-label mb-2">Education</h2>
+          <ul className="space-y-1">{about.education.map((entry) => <li className="text-sm text-foreground" key={entry}>{entry}</li>)}</ul>
         </section>
       </div>
 
-      <section id="research-questions" className="bg-[#F1F6F7] py-8 md:py-10 my-6" aria-labelledby="questions-title">
+      <section id="research-questions" className="bg-secondary py-8 md:py-10 my-6" aria-labelledby="questions-title">
         <div className="container">
         <h2 id="questions-title" className="section-heading mb-4">Research questions</h2>
         <ol className="space-y-4 max-w-3xl" aria-labelledby="questions-title">
           {about.questions.map((question, index) => (
             <li key={question} className="flex gap-4 items-baseline">
-              <span className="text-base font-semibold text-primary shrink-0 w-8" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <span className="text-base font-semibold text-label shrink-0 w-8" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <p className="text-lg leading-relaxed flex-1">{question}</p>
             </li>
           ))}
@@ -92,7 +92,7 @@ const Index = () => {
         <div className="container py-6 md:py-8">
           <div className="flex items-center justify-between gap-4 mb-6">
             <h2 className="section-heading">Research Projects</h2>
-            <Link to="/projects" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-primary/10 px-5 py-2.5 squish">
+            <Link to="/projects" className="small-text text-primary inline-flex items-center gap-1 hover:gap-2 transition-all rounded-full bg-secondary px-5 py-2.5 squish">
               See all <ArrowRight className="size-4" />
             </Link>
           </div>
