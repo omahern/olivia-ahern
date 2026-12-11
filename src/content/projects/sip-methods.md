@@ -2,7 +2,7 @@
 title: "Stable isotope probing methods development"
 order: 3
 summary: "I develop and test RNA- and DNA-qSIP methods for aquatic microbes. Comparing single-substrate batch, multi-substrate batch, and chemostat incubations of the same Siders Pond community, we showed that qSIP-derived metabolic rates depend on experimental design. I maintain an open RNA-SIP protocol and qSIP analysis code."
-video: "chemostat"
+image: "chemostat-figure"
 tags: []
 status: "Active"
 collaborators: []

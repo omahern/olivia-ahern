@@ -31,6 +31,7 @@ export interface Project {
   summary: string;
   cover?: string;
   video?: string;
+  image?: string;
   order?: number;
   tags: string[];
   status: string;
@@ -136,6 +137,7 @@ export const getProjects = (): Project[] =>
       summary: data.summary,
       cover: publicUrl(data.cover),
       video: data.video,
+      image: data.image,
       order: data.order,
       tags: data.tags || [],
       status: data.status,
