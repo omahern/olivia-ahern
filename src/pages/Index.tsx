@@ -5,7 +5,7 @@ import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import bannerAsset from "@/assets/antarctic-banner-hawsehole.jpg.asset.json";
-import bannerMobileAsset from "@/assets/antarctic-banner-sea-ice-phone.jpg.asset.json";
+import bannerMobileAsset from "@/assets/antarctic-banner-hawsehole-phone.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 
 const cvUrl = assetUrl(cvAsset);
