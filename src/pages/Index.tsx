@@ -4,11 +4,13 @@ import { Button } from "@/components/ui/button";
 import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
-import bannerAsset from "@/assets/antarctic-banner.jpg.asset.json";
+import bannerAsset from "@/assets/antarctic-banner-hawsehole.jpg.asset.json";
+import bannerMobileAsset from "@/assets/antarctic-banner-sea-ice-phone.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 
 const cvUrl = assetUrl(cvAsset);
 const bannerUrl = assetUrl(bannerAsset);
+const bannerMobileUrl = assetUrl(bannerMobileAsset);
 import portrait from "@/assets/portrait.jpg";
 import { ResearchMedia } from "@/components/ResearchMedia";
 import { ResourceLinks } from "@/components/ResourceLinks";
@@ -33,11 +35,14 @@ const Index = () => {
     <>
       {/* BANNER */}
       <section aria-label="Antarctic fieldwork" className="w-full overflow-hidden">
-        <img
-          src={bannerUrl}
-          alt="Olivia on a ridge above McMurdo Station and the sea ice, Antarctica"
-          className="w-full h-[200px] md:h-[340px] object-cover object-[70%_30%]"
-        />
+        <picture>
+          <source media="(max-width: 767px)" srcSet={bannerMobileUrl} />
+          <img
+            src={bannerUrl}
+            alt="Polar sea ice and distant snow-covered land seen through a ship's hawsehole in Antarctica"
+            className="w-full h-[200px] md:h-[340px] object-cover object-center"
+          />
+        </picture>
       </section>
 
       {/* HERO / ABOUT */}
