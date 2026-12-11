@@ -53,7 +53,7 @@ const ProjectDetail = () => {
       </div>
 
       <ResourceLinks code={project.links.github} data={project.links.data} />
-      <div className="rounded-lg overflow-hidden my-8"><ResearchMedia project={project} /></div>
+      <div className="my-8"><ResearchMedia project={project} /></div>
 
       <Markdown>{project.body}</Markdown>
     </article>

@@ -16,7 +16,7 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
       <img
         src={assetUrl(figure)}
         alt={`${project.title} figure`}
-        className={natural ? "w-auto max-w-full max-h-[260px] h-auto rounded-lg" : "w-full h-auto bg-white"}
+        className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full h-auto bg-white"}
       />
     );
   }
@@ -34,9 +34,9 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
       playsInline
       muted
       preload="metadata"
-      className={natural ? "w-auto max-w-full max-h-[260px] h-auto rounded-lg" : "w-full aspect-[16/9] object-cover bg-muted"}
+      className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full aspect-[16/9] object-cover bg-muted"}
     />
   ) : (
-    <img src={project.cover || publicUrl("/placeholder.svg")} alt={project.title} className={natural ? "w-auto max-w-full max-h-[260px] h-auto rounded-lg" : "w-full aspect-[16/9] object-cover"} />
+    <img src={project.cover || publicUrl("/placeholder.svg")} alt={project.title} className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full aspect-[16/9] object-cover"} />
   );
 };

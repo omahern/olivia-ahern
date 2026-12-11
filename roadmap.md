@@ -7,3 +7,4 @@
 - [x] Revert site-wide centering; enlarge Research question text and shrink its numerals
 - [x] Replace the chemostat video with the uploaded experimental design figure.
 - [x] Improve the homepage portrait: tighter crop, light sharpening, matching link-preview image.
+- [x] Remove rounded corners from research project photos.
