@@ -13,3 +13,5 @@
 - [x] Left-align the About me paragraph (remove its centering).
 - [x] Move the "Publishes as Olivia M. Ahern · AKA Olivia Ahern Schmidt" line to the bottom of the page, near the CV.
 - [x] Remove the "Woods Hole, MA" location label from the page.
+- [x] Get in touch line -> "Open to collaborations, questions, and a coffee."
+- [x] og:image:height corrected to 750 to match the live preview picture

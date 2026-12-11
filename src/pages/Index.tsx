@@ -155,7 +155,7 @@ const Index = () => {
         <div className="max-w-5xl">
           <h2 className="section-heading mb-3">Get in touch</h2>
           <p className="mb-4 text-muted-foreground max-w-2xl">
-            Always open to collaborations, questions, and a good chat about ideas.
+            Open to collaborations, questions, and a coffee.
           </p>
           <div className="flex flex-wrap gap-3 items-center">
             <a href={`mailto:${about.email}`} className="small-text text-primary underline underline-offset-4">{about.email}</a>
