@@ -18,4 +18,6 @@
 - [x] Phone banner: taller crop with the whole porthole plus full height above and below, 359px on phones
 
 ## Open
-- (none)
+- [x] Line the desktop hero photo and name up with the sections below
+- [x] Make the SIP figure clickable to open full size
+- [x] Put "Olivia M. Ahern" in the top menu bar

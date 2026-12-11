@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
@@ -30,6 +30,9 @@ export const Layout = () => {
     <div className="min-h-screen flex flex-col bg-background">
       <header className="sticky top-0 z-40 backdrop-blur-md bg-background/85 border-b border-border">
         <div className="container hidden md:flex min-h-14 py-2 items-center justify-start gap-4">
+          <Link to="/" className="small-text font-semibold text-heading squish">
+            Olivia M. Ahern
+          </Link>
           <nav className="small-text hidden md:flex items-center gap-1">
             {onHome
               ? sectionAnchors.map((item) => (
@@ -68,6 +71,9 @@ export const Layout = () => {
 
         <nav className="small-text md:hidden border-t border-border overflow-x-auto">
           <div className="container flex gap-1 py-2">
+            <Link to="/" className="pr-6 py-1.5 whitespace-nowrap font-semibold text-heading">
+              Olivia M. Ahern
+            </Link>
             {(onHome ? sectionAnchors.map(s => ({ to: `#${s.id}`, label: s.label })) : pageLinks.map(p => ({ to: p.to, label: p.label }))).map((item) => (
               <a
                 key={item.to}
@@ -86,11 +92,6 @@ export const Layout = () => {
       <main className="flex-1 animate-fade-in">
         <Outlet />
       </main>
-
-      <footer className="mt-8 bg-heading text-primary-foreground">
-        <div className="container py-10 small-text text-primary-foreground flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
-        </div>
-      </footer>
     </div>
   );
 };

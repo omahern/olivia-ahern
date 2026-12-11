@@ -33,22 +33,10 @@ const Index = () => {
 
   return (
     <>
-      {/* BANNER */}
-      <section aria-label="Antarctic fieldwork" className="w-full overflow-hidden">
-        <picture>
-          <source media="(max-width: 767px)" srcSet={bannerMobileUrl} />
-          <img
-            src={bannerUrl}
-            alt="Polar sea ice and distant snow-covered land seen through a ship's hawsehole in Antarctica"
-            className="w-full h-[359px] md:h-[340px] object-cover object-center"
-          />
-        </picture>
-      </section>
-
       {/* HERO / ABOUT */}
       <section id="about" className="py-10 md:py-12">
         <div className="container">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[320px_auto] md:justify-center justify-items-center md:justify-items-start items-center gap-5 md:gap-10 text-center md:text-left">
+          <div className="grid grid-cols-1 md:grid-cols-[320px_auto] justify-items-center md:justify-items-start items-center gap-5 md:gap-10 text-center md:text-left">
             <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full max-w-md md:w-80 h-auto object-contain" />
             <div>
               <h1 className="text-4xl md:text-5xl font-bold mb-2">{about.name}</h1>
@@ -164,6 +152,18 @@ const Index = () => {
             <Button asChild variant="outline" className="text-primary"><a href={cvUrl} download="Olivia-Ahern-CV.pdf"><Download />Download CV</a></Button>
           </div>
         </div>
+      </section>
+
+      {/* BANNER */}
+      <section aria-label="Antarctic fieldwork" className="w-full overflow-hidden">
+        <picture>
+          <source media="(max-width: 767px)" srcSet={bannerMobileUrl} />
+          <img
+            src={bannerUrl}
+            alt="Polar sea ice and distant snow-covered land seen through a ship's hawsehole in Antarctica"
+            className="w-full h-[359px] md:h-[340px] object-cover object-center"
+          />
+        </picture>
       </section>
     </>
   );
