@@ -1,7 +1,7 @@
 ---
 name: "Dr. Olivia M. Ahern"
 publicationName: "Publishes as Olivia M. Ahern · AKA Olivia Ahern Schmidt"
-role: "Research Scientist"
+role: "Postdoctoral Scientist"
 affiliation: "The Ecosystems Center | MBL"
 tagline: "Linking marine microbial interactions to the rates that drive ocean carbon cycling."
 email: "oahern@mbl.edu"
