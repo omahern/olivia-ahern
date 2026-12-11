@@ -5,3 +5,5 @@
 - [x] Add four research projects with media and links
 - [x] Center all page content
 - [x] Revert site-wide centering; enlarge Research question text and shrink its numerals
+- [x] Replace the chemostat video with the uploaded experimental design figure.
+- [x] Improve the homepage portrait: tighter crop, light sharpening, matching link-preview image.
