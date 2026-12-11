@@ -1,7 +1,7 @@
 import { publicUrl, type Project } from "@/lib/content";
 import trophicMovie from "@/assets/trophic-cascades.mp4.asset.json";
 import chemostatMovie from "@/assets/chemostat-sip.mp4.asset.json";
-import sipFigure from "@/assets/sip-methods-figure.jpg.asset.json";
+import sipFigure from "@/assets/sip-methods-figure.svg.asset.json";
 import { assetUrl } from "@/lib/assets";
 import { useState } from "react";
 
@@ -18,7 +18,7 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
       <img
         src={assetUrl(figure)}
         alt={`${project.title} figure`}
-        className={natural ? naturalMedia : "w-full h-auto bg-white"}
+        className={natural ? naturalMedia : "w-full h-auto"}
       />
     );
   }

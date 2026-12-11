@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 import { assetUrl } from "./assets";
-import sipFigure from "@/assets/sip-methods-figure.jpg.asset.json";
+import sipFigure from "@/assets/sip-methods-figure.svg.asset.json";
 import banner from "@/assets/antarctic-banner.jpg.asset.json";
 
 describe("portable media addresses", () => {
@@ -15,8 +15,8 @@ describe("portable media addresses", () => {
   });
 
   it("bundles the SIP figure next to its pointer for exported sites", () => {
-    expect(assetUrl(sipFigure, true)).toBe(`${import.meta.env.BASE_URL}media/sip-methods-figure.jpg`);
-    expect(existsSync(resolve(process.cwd(), "public/media/sip-methods-figure.jpg"))).toBe(true);
+    expect(assetUrl(sipFigure, true)).toBe(`${import.meta.env.BASE_URL}media/sip-methods-figure.svg`);
+    expect(existsSync(resolve(process.cwd(), "public/media/sip-methods-figure.svg"))).toBe(true);
     expect(assetUrl(sipFigure, false)).toBe(sipFigure.url);
   });
 
