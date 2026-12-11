@@ -1,7 +1,6 @@
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useEffect } from "react";
 
-import { getAbout } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import { assetUrl } from "@/lib/assets";
 
@@ -20,7 +19,6 @@ const pageLinks = [
 ];
 
 export const Layout = () => {
-  const about = getAbout();
   const { pathname, hash } = useLocation();
   const onHome = pathname === "/";
 
@@ -91,9 +89,6 @@ export const Layout = () => {
 
       <footer className="mt-8 bg-[#0B2545] text-white">
         <div className="container py-10 small-text text-white flex flex-col md:flex-row gap-3 justify-between items-start md:items-center">
-          <p>
-            © {new Date().getFullYear()} {about.name}
-          </p>
         </div>
       </footer>
     </div>

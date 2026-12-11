@@ -1,19 +1,3 @@
 # Current tasks
-- [x] Reorder About me, plain-text Interests/Education, Research questions, and Research Projects.
-- [x] Rename desktop and mobile Research navigation to Projects.
-- [x] Verify section order and compact list styling on desktop and mobile.
-- [x] Add four research projects with media and links
-- [x] Center all page content
-- [x] Revert site-wide centering; enlarge Research question text and shrink its numerals
-- [x] Replace the chemostat video with the uploaded experimental design figure.
-- [x] Improve the homepage portrait: tighter crop, light sharpening, matching link-preview image.
-- [x] Remove rounded corners from research project photos.
-- [x] Replace the SIP project image with the figure from for_website.pdf (figure only, no caption text).
-- [x] Uncrop the homepage portrait a bit so the clean bench behind shows.
-- [x] Left-align the About me paragraph (remove its centering).
-- [x] Move the "Publishes as Olivia M. Ahern · AKA Olivia Ahern Schmidt" line to the bottom of the page, near the CV.
-- [x] Remove the "Woods Hole, MA" location label from the page.
-- [x] Get in touch line -> "Open to collaborations, questions, and a coffee."
-- [x] og:image:height corrected to 750 to match the live preview picture
-- [x] Remove the whole Get in touch section from the home page
-- [x] Remove the "Made with curiosity ✦ updated ..." footer line
+- [x] Include missing URI and MBL pages as public profile/article metadata, without duplicate CBIOMES references or hidden links.
+- [x] Leave the footer blank and verify the page and metadata.
