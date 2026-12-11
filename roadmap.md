@@ -1,5 +1,17 @@
-# Current tasks
-- [x] Include missing URI and MBL pages as public profile/article metadata, without duplicate CBIOMES references or hidden links.
-- [x] Leave the footer blank and verify the page and metadata.
-- [x] Apply and verify the new cream, sandstone, sea teal, deep sea, diatom gold, and espresso palette.
-- [x] Check GitHub Pages deployment status and report when the new images appear.
+# Roadmap
+
+## Done
+- [x] Homepage restyle per uploaded notes (colors, typography, banner, hero, about, project cards, CV, spacing)
+- [x] Antarctic banner: full-width top of homepage, 200px mobile / 340px desktop, object-cover 70% 30%, requested alt text
+- [x] Colors: card/popover #FFFDF8, muted-foreground #655B52, accent #82601F, border/input #E5DDCF, questions band bg-secondary, numbers + Interests/Education labels text-accent, no text-slate-*
+- [x] Typography: body 18px/1.65, p+li text-lg, .prose-content 18px, .small-text 16px, headings text-3xl md:text-4xl, card titles text-2xl, h1 text-4xl md:text-5xl, role/affiliation text-lg muted, tagline text-xl, "Research projects"
+- [x] Hero: portrait 240px rounded left, text right; email + icons under tagline (left on desktop, centered on mobile)
+- [x] About: two columns 2fr/1fr with Interests + Education stacked right; list items text-base; stacked on mobile
+- [x] Projects: cards rounded-2xl, 1px border, bg-card, p-5 md:p-8, 24-32px apart; alternating 42% media column, vertically centered; media w-full h-auto max-h-300px object-contain rounded-xl; "See all" whitespace-nowrap
+- [x] CV: standalone Google Scholar section removed, Scholar link with icon added to the CV button row, thin top border
+- [x] Spacing: every homepage section py-10 md:py-12
+- [x] Memory updated for the new palette/typography/banner rules
+- [x] Verified: 15 tests pass, build OK, Playwright checks at 1280 and 390
+
+## Open
+- (none)

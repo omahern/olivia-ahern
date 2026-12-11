@@ -11,9 +11,9 @@
     --background: 42.0000 50.0000% 96.0784%; /* #FAF7F0 */
     --foreground: 26.6667 12.0000% 14.7059%; /* #2A2521 */
     --heading: 190.5882 58.6207% 17.0588%; /* #123C45 */
-    --card: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --card: 42.8571 100.0000% 98.6275%; /* #FFFDF8 */
     --card-foreground: 26.6667 12.0000% 14.7059%; /* #2A2521 */
-    --popover: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
+    --popover: 42.8571 100.0000% 98.6275%; /* #FFFDF8 */
     --popover-foreground: 26.6667 12.0000% 14.7059%; /* #2A2521 */
     --primary: 186.2069 65.4135% 26.0784%; /* #17656E */
     --primary-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
@@ -21,18 +21,17 @@
     --secondary: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
     --secondary-foreground: 186.2069 65.4135% 26.0784%; /* #17656E */
     --muted: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
-    --muted-foreground: 26.6667 12.0000% 14.7059%; /* #2A2521 */
-    --accent: 186.2069 65.4135% 26.0784%; /* #17656E */
+    --muted-foreground: 28.4211 10.3825% 35.8824%; /* #655B52 */
+    --accent: 39.3939 61.4907% 31.5686%; /* #82601F */
     --accent-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
-    --label: 39.3939 61.4907% 31.5686%; /* #82601F */
     --sun: 186.2069 65.4135% 26.0784%; /* #17656E */
     --grape: 186.2069 65.4135% 26.0784%; /* #17656E */
     --sky: 186.2069 65.4135% 26.0784%; /* #17656E */
     --lime: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
     --destructive: 4.2308 76.4706% 40.0000%; /* #B42318 */
     --destructive-foreground: 0.0000 0.0000% 100.0000%; /* #FFFFFF */
-    --border: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
-    --input: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
+    --border: 38.1818 29.7297% 85.4902%; /* #E5DDCF */
+    --input: 38.1818 29.7297% 85.4902%; /* #E5DDCF */
     --ring: 186.2069 65.4135% 26.0784%; /* #17656E */
     --sidebar-background: 42.0000 50.0000% 96.0784%; /* #FAF7F0 */
     --sidebar-foreground: 26.6667 12.0000% 14.7059%; /* #2A2521 */
@@ -66,9 +65,9 @@
   body {
     @apply bg-background text-foreground antialiased;
     font-family: 'Inter', sans-serif;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 400;
-    line-height: 1.625;
+    line-height: 1.65;
     letter-spacing: normal;
   }
 
@@ -81,13 +80,13 @@
 }
 
 @layer components {
-  p, li { @apply text-base leading-relaxed; }
+  p, li { @apply text-lg; line-height: 1.65; }
 
   .prose-content {
     @apply text-foreground;
-    font-size: 16px;
+    font-size: 18px;
     font-weight: 400;
-    line-height: 1.625;
+    line-height: 1.65;
     max-width: 70ch;
   }
   .prose-content h1 { @apply section-heading mt-10 mb-4; }
@@ -107,13 +106,13 @@
   .prose-content th, .prose-content td { @apply border border-border px-3 py-2 text-left; }
   .prose-content th { @apply bg-muted; }
 
-  .section-heading { @apply text-3xl font-semibold; }
-  .card-title { @apply text-xl font-semibold; }
+  .section-heading { @apply text-3xl md:text-4xl font-semibold; }
+  .card-title { @apply text-2xl font-semibold; }
   .site-name { font-size: 36px; font-weight: 700; line-height: 1.25; letter-spacing: normal; }
 
-  .body-text { font-size: 16px; font-weight: 400; line-height: 1.625; letter-spacing: normal; }
-  .publication-title { font-size: 16px; font-weight: 600; line-height: 1.625; letter-spacing: normal; }
-  .small-text { font-size: 15px; font-weight: 500; line-height: 1.625; letter-spacing: normal; }
+  .body-text { font-size: 18px; font-weight: 400; line-height: 1.65; letter-spacing: normal; }
+  .publication-title { font-size: 18px; font-weight: 600; line-height: 1.65; letter-spacing: normal; }
+  .small-text { font-size: 16px; font-weight: 500; line-height: 1.65; letter-spacing: normal; }
 
   .sticker {
     @apply inline-flex items-center rounded-full px-4 py-1.5 small-text border border-border bg-secondary text-primary;

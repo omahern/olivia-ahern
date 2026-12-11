@@ -8,6 +8,8 @@ import { useState } from "react";
 const videos = { trophic: trophicMovie, chemostat: chemostatMovie };
 const figures = { "sip-figure": sipFigure };
 
+const naturalMedia = "w-full h-auto max-h-[300px] object-contain rounded-xl";
+
 export const ResearchMedia = ({ project, natural = false }: { project: Project; natural?: boolean }) => {
   const [paused, setPaused] = useState(true);
   const figure = project.image ? figures[project.image as keyof typeof figures] : undefined;
@@ -16,7 +18,7 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
       <img
         src={assetUrl(figure)}
         alt={`${project.title} figure`}
-        className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full h-auto bg-white"}
+        className={natural ? naturalMedia : "w-full h-auto bg-white"}
       />
     );
   }
@@ -34,9 +36,9 @@ export const ResearchMedia = ({ project, natural = false }: { project: Project; 
       playsInline
       muted
       preload="metadata"
-      className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full aspect-[16/9] object-cover bg-muted"}
+      className={natural ? naturalMedia : "w-full aspect-[16/9] object-cover bg-muted"}
     />
   ) : (
-    <img src={project.cover || publicUrl("/placeholder.svg")} alt={project.title} className={natural ? "w-auto max-w-full max-h-[260px] h-auto" : "w-full aspect-[16/9] object-cover"} />
+    <img src={project.cover || publicUrl("/placeholder.svg")} alt={project.title} className={natural ? naturalMedia : "w-full aspect-[16/9] object-cover"} />
   );
 };
