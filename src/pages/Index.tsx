@@ -60,9 +60,9 @@ const Index = () => {
 
       {/* ABOUT ME + INTERESTS / EDUCATION */}
       <section id="about-me" className="container py-10 md:py-12" aria-labelledby="about-title">
+        <h2 id="about-title" className="section-heading mb-4">About me</h2>
         <div className="grid md:grid-cols-[2fr_1fr] gap-8 md:gap-12">
           <div>
-            <h2 id="about-title" className="section-heading mb-4">About me</h2>
             <div className="[&_p]:my-0 [&_p+p]:mt-4"><Markdown>{about.body}</Markdown></div>
           </div>
           <div className="space-y-6">
