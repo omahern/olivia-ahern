@@ -18,7 +18,7 @@
 - [x] Phone banner: taller crop with the whole porthole plus full height above and below, 359px on phones
 
 ## Open
-- [x] Line the desktop hero photo and name up with the sections below
-- [x] Make the SIP figure clickable to open full size
-- [x] Put "Olivia M. Ahern" in the top menu bar
-- [x] Add the new paragraph to About me
+- [ ] Generate and check the GitHub Pages sitemap
+- [ ] Prerender public pages and verify content with JavaScript disabled
+- [ ] Submit the live sitemap to the verified Search Console property
+- [ ] Request indexing in Search Console (requires the user's direct action)
