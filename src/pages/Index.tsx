@@ -5,7 +5,7 @@ import { Markdown } from "@/components/Markdown";
 import { getAbout, getProjects } from "@/lib/content";
 import cvAsset from "@/assets/olivia-ahern-cv.pdf.asset.json";
 import bannerAsset from "@/assets/antarctic-banner-hawsehole.jpg.asset.json";
-import bannerMobileAsset from "@/assets/antarctic-banner-hawsehole-phone.jpg.asset.json";
+import bannerMobileAsset from "@/assets/antarctic-banner-porthole-phone-tall.jpg.asset.json";
 import { assetUrl } from "@/lib/assets";
 
 const cvUrl = assetUrl(cvAsset);
@@ -40,7 +40,7 @@ const Index = () => {
           <img
             src={bannerUrl}
             alt="Polar sea ice and distant snow-covered land seen through a ship's hawsehole in Antarctica"
-            className="w-full h-[200px] md:h-[340px] object-cover object-center"
+            className="w-full h-[359px] md:h-[340px] object-cover object-center"
           />
         </picture>
       </section>
@@ -48,8 +48,8 @@ const Index = () => {
       {/* HERO / ABOUT */}
       <section id="about" className="py-10 md:py-12">
         <div className="container">
-          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[240px_auto] md:justify-center justify-items-center md:justify-items-start items-center gap-5 md:gap-10 text-center md:text-left">
-            <img src={portrait} alt={`Portrait of ${about.name}`} className="w-60 h-60 object-cover rounded-2xl" />
+          <div className="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-[320px_auto] md:justify-center justify-items-center md:justify-items-start items-center gap-5 md:gap-10 text-center md:text-left">
+            <img src={portrait} alt={`Portrait of ${about.name}`} className="w-full max-w-md md:w-80 h-auto object-contain" />
             <div>
               <h1 className="text-4xl md:text-5xl font-bold mb-2">{about.name}</h1>
               <div className="text-lg text-muted-foreground space-y-1 mb-4">
@@ -116,7 +116,7 @@ const Index = () => {
           </div>
           <div className="space-y-6 md:space-y-8">
             {projects.map((p, i) => (
-              <article key={p.slug} className="rounded-2xl border bg-card p-5 md:p-8">
+              <article key={p.slug} className="border bg-card p-5 md:p-8">
                 <div className={`grid gap-4 md:gap-8 items-center ${i % 2 === 0 ? "md:grid-cols-[42%_1fr]" : "md:grid-cols-[1fr_42%]"}`}>
                   <figure className={`flex md:justify-center ${i % 2 === 0 ? "" : "md:order-2"}`}>
                     <ResearchMedia project={p} natural />

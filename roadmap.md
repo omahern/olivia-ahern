@@ -12,6 +12,10 @@
 - [x] Spacing: every homepage section py-10 md:py-12
 - [x] Memory updated for the new palette/typography/banner rules
 - [x] Verified: 15 tests pass, build OK, Playwright checks at 1280 and 390
+- [x] Phone banner: whole porthole crop, 242px tall on phones, desktop unchanged at 340px
+- [x] Hero photo: uncropped full frame at natural 3:2 aspect, ~320px wide on desktop
+- [x] Square edges site-wide: radius scale set to zero, so photos, cards, buttons, icon links and pills are all square
+- [x] Phone banner: taller crop with the whole porthole plus full height above and below, 359px on phones
 
 ## Open
 - (none)

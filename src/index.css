@@ -41,7 +41,7 @@
     --sidebar-accent-foreground: 186.2069 65.4135% 26.0784%; /* #17656E */
     --sidebar-border: 41.0526 42.2222% 91.1765%; /* #F2ECDF */
     --sidebar-ring: 186.2069 65.4135% 26.0784%; /* #17656E */
-    --radius: 1rem;
+    --radius: 0px;
     --shadow-sm: none;
     --shadow-md: none;
     --shadow-lg: none;
@@ -97,10 +97,10 @@
   .prose-content ul { @apply list-disc pl-6 my-4 space-y-2; }
   .prose-content ol { @apply list-decimal pl-6 my-4 space-y-2; }
   .prose-content blockquote { @apply border-l-4 border-accent pl-5 italic text-muted-foreground my-6; }
-  .prose-content code { @apply bg-muted px-1.5 py-0.5 rounded font-sans; }
-  .prose-content pre { @apply bg-muted p-5 rounded-2xl overflow-x-auto my-6; }
+  .prose-content code { @apply bg-muted px-1.5 py-0.5 font-sans; }
+  .prose-content pre { @apply bg-muted p-5 overflow-x-auto my-6; }
   .prose-content pre code { @apply bg-transparent p-0; }
-  .prose-content img { @apply rounded-2xl my-8 shadow-elegant-md; }
+  .prose-content img { @apply my-8 shadow-elegant-md; }
   .prose-content hr { @apply my-10 border-border; }
   .prose-content table { @apply w-full my-6 border-collapse; }
   .prose-content th, .prose-content td { @apply border border-border px-3 py-2 text-left; }
@@ -115,13 +115,13 @@
   .small-text { font-size: 16px; font-weight: 500; line-height: 1.65; letter-spacing: normal; }
 
   .sticker {
-    @apply inline-flex items-center rounded-full px-4 py-1.5 small-text border border-border bg-secondary text-primary;
+    @apply inline-flex items-center px-4 py-1.5 small-text border border-border bg-secondary text-primary;
   }
   .squish {
     @apply transition-transform duration-200 hover:-translate-y-0.5 active:translate-y-0;
   }
   .blob {
-    border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+    border-radius: 0;
   }
 }
 

@@ -8,7 +8,7 @@ import { useState } from "react";
 const videos = { trophic: trophicMovie, chemostat: chemostatMovie };
 const figures = { "sip-figure": sipFigure };
 
-const naturalMedia = "w-full h-auto max-h-[300px] object-contain rounded-xl";
+const naturalMedia = "w-full h-auto max-h-[300px] object-contain";
 
 export const ResearchMedia = ({ project, natural = false }: { project: Project; natural?: boolean }) => {
   const [paused, setPaused] = useState(true);
